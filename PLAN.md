@@ -42,7 +42,7 @@ Contents: [Handoff](#handoff) · [Session procedure](#session-procedure) · [Dir
    - ~~Direction section~~ **updated 2026-11-28** (current contract: A6/A7/A9, 4,933 films; A8 noted as never adopted).
    - ~~Amendment A8~~ **closed 2026-11-28:** marked NOT ADOPTED in `A10_contract_amendments_PROPOSED.md` (A6, A7, A9 cover it).
    - ~~Unlogged AI transcripts~~ **exported 2026-11-28** (README rows 11–15, all 11-24, FINAL). The three 11-17/18 raw logs had Matt's Gmail in full (committed before redaction existed); redacted in the current files 2026-11-28; still in git history on the public repo. **Matt's decision (2026-11-28): accept it, no history rewrite**; may ask Tanner about a rewrite after Dec 4.
-   - Old branch `matt/integrate-cleaning-rules` (2 local commits) and the stash: review, then keep or delete.
+   - ~~Old branch and stash~~ **deleted 2026-11-28 by Matt's decision** (nothing to keep: CLAUDE.md rule dropped, 00_build fix superseded by Tanner's on main, stash = old outputs only). Recoverable for ~90 days: branch tip `be23818`, stash `1615875`.
 5. **Promote §6–11 to master** (§5c onward) by PR once #14 is reviewed.
 6. **Phase 6 (Dec 1–3):** report (≤ 10 pages + appendices: ledger, join check, Appendix D, AI correction), deck with speaker notes, traceability (every number → notebook cell).
 - Carried from Tanner: title matcher misses a few big films (*The Butler*); `audience_score` should prefer Rotten Tomatoes; distributor and company names not fully standardized.
