@@ -184,6 +184,16 @@ A running list of candidate model features for the A10 winner screen (winner = U
   - Pre-release proxies for "made for critics" that *could* be inputs: awards-season release (Oct–Dec), drama/history genre, festival premiere, a director's earlier critic scores (earlier films only).
   - Use the training years only, or all years since it's description, not modeling?
 
+### Pre-release critic reviews (early-review hypothesis, plan step 11)
+- **Added:** 2026-11-28 by Claude (from Matt's step 11 check)
+- **Status:** rejected (time order; Sorensen §14a, 2026-11-28)
+- **What:** Critic reviews dated before the film's US release, and their % fresh. Most are embargo reviews published the week of opening.
+- **Why it might predict a winner:** on training films, films with a pre-release review win 35.6% vs 16.6%, and the pre-release % fresh alone gives AUC 0.59 (films with 5+ such reviews).
+- **Possible representation:** `pre_reviews` (count), `pre_fresh` (share fresh), from `reviews_unified.csv` against `release_date`
+- **Data sources:** `review_date`, `fresh` in reviews_unified.csv; `release_date` in films_clean.csv. The file's `before_release` flag uses TMDB's date (first release anywhere) and undercounts.
+- **Time-order check:** ❌ Fails twice: reviews aren't controlled by the studio (A6), and the median one arrives 2 days before opening, long after the financing-stage decision.
+- **Open questions:** only useful for a different decision made the week before release (e.g. a last marketing push); listed as reopening evidence, not for this screen.
+
 ### Release-window competition (competitor budgets)
 - **Added:** 2026-11-26 by Claude (from feature-brainstorm chat)
 - **Status:** rejected (Edwards §15f: no gain, no consistent pattern inside budget tiers)
