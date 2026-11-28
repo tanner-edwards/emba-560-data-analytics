@@ -1,0 +1,11 @@
+film_uid,title,year,fin_budget,fin_budget_src,domestic_gross,domestic_gross_src,us_multiple,winner,outside_budget,outside_us_gross,outside_source,label_holds,note
+tmdb-429189,Wonder Wheel,2017,25000000.0,tmdb,1339954.0,bom_domestic_gross,0.05359816,False,,,,,
+tmdb-369557,Sing Street,2016,4000000.0,tmdb,3237118.0,tn_Domestic Gross (USD),0.8092795,False,,,,,
+tmdb-368006,24,2016,10000000.0,tmdb,1500000.0,rt_boxOffice_usd,0.15,False,,,,,
+tmdb-269149,Zootopia,2016,150000000.0,tmdb,341268248.0,tn_Domestic Gross (USD),2.275121653333333,True,,,,,
+tmdb-397567,Along with the Gods: The Two Worlds,2017,18300000.0,tmdb,224415.0,bom_domestic_gross,0.01226311475409836,False,,,,,
+tmdb-440298,Cold War,2018,4954500.0,tmdb,4580048.0,tn_Domestic Gross (USD),0.9244218387324654,False,,,,,
+tmdb-426030,Finding Your Feet,2017,7154497.0,tmdb,1418682.0,tn_Domestic Gross (USD),0.1982923467575708,False,,,,,
+tmdb-428836,Ophelia,2019,12000000.0,tmdb,44291.0,bom_domestic_gross,0.0036909166666666666,False,,,,,
+tmdb-431093,Everybody Loves Somebody,2017,2000000.0,tmdb,1915789.0,bom_domestic_gross,0.9578945,False,,,,,
+tmdb-259695,Live by Night,2016,108000000.0,tmdb,10378555.0,tn_Domestic Gross (USD),0.09609773148148149,False,,,,,
