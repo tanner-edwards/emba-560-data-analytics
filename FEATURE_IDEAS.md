@@ -223,3 +223,33 @@ A running list of candidate model features for the A10 winner screen (winner = U
 - **Data sources:** `distributor`, `production_companies`
 - **Time-order check:** OK. Distributor and producer are set before release (A6).
 - **Open questions:** Angel Studios has only 1 film in the population (*Sound of Freedom*, 2023, stress years); *His Only Son* (2023, $250K budget) is below the $1M floor and would only appear in the A2 $100K sensitivity check. A quick look (2000–15, faith keywords, description only) found a median of 0.95× and 35% winners: a few huge hits, but not a consistently better group. Too thin for the main model; maybe a sensitivity note. **Angel Studios check (2026-11-26, research agent):** 3 real features in 2000–2023: *Sound of Freedom* (in the population), *His Only Son* (under the $1M floor), and *The Shift* (Dec 2023, $6.4M budget per CNBC, $12.1M US gross ≈ 1.9×; missing because our TMDB snapshot predates its release). All three are 2021–23 (stress test), so none affect training. *After Death* (2023) has no reliable budget; The Chosen releases are TV events (correctly excluded). **Missed by the screen (Sorensen §7c, 2026-11-28):** among 2016–19 studio releases, two of the six biggest winners the model didn't pick are faith-based: *I Can Only Imagine* (2018, Roadside/Lionsgate, 11.9×) and *Overcomer* (2019, Affirm/Sony, 6.9×). Support for revisiting the flag in future work; not testable now (model frozen).
+
+### Marketing (P&A) budget
+- **Added:** 2026-11-28 by Matt (Claude Code, Sorensen §10b)
+- **Status:** idea (no data; reopening evidence)
+- **What:** the planned prints-and-advertising spend for each film, often as large as the production budget. *Example:* a $150M tentpole with a $100M+ campaign vs a $5M horror film with a $20M campaign.
+- **Why it might predict a winner:** marketing drives opening weekend; it may separate winners from losers **among studio releases**, where the current screen adds nothing over a simple rule (Sorensen §7).
+- **Possible representation:** `pa_budget` (float), `pa_to_budget_ratio` (float)
+- **Data sources:** none in films_unified.csv; industry or internal data (problem scan #7).
+- **Time-order check:** ✅ set by the studio before release (A6), as long as it's the *planned* spend, not the final one.
+- **Open questions:** where could a credible per-film source come from? Final vs planned spend.
+
+### Script quality and development signals
+- **Added:** 2026-11-28 by Matt (Claude Code, Sorensen §10b)
+- **Status:** idea (no data; reopening evidence)
+- **What:** measures of the screenplay before production: coverage scores, appearance on industry script lists (e.g. the Black List), number of rewrites. *Example:* a Black List script vs an unranked spec script.
+- **Why it might predict a winner:** insiders judge scripts; the public-data screen can't see this, which is part of why it can't be compared with expert judgment.
+- **Possible representation:** `on_script_list` (bool), `coverage_score` (float)
+- **Data sources:** none in films_unified.csv (problem scan #8).
+- **Time-order check:** ✅ known before production; list rankings must be dated before release.
+- **Open questions:** list coverage is mostly prestige dramas, so it may say little about wide releases.
+
+### Cast star power
+- **Added:** 2026-11-28 by Matt (Claude Code, Sorensen §10b)
+- **Status:** idea (needs the TMDB credits file, not obtained)
+- **What:** the lead actors' earlier box-office track record, built like the director and company track records (earlier films only). *Example:* a lead with three prior films over 1.25× vs a first-time lead.
+- **Why it might predict a winner:** the team's original "star power" question; cast is a studio choice made before release.
+- **Possible representation:** `lead_prior_films`, `lead_prior_hit_rate`, `lead_has_history`
+- **Data sources:** TMDB credits file (optional in the Direction section, not obtained); Wikidata cast (P161) could be pulled.
+- **Time-order check:** ✅ cast is set before release; use earlier films only.
+- **Open questions:** director track record turned out to add nothing once company record is in (S2, Sorensen §8); cast may overlap with budget and distributor the same way. Names are personal: report at the feature level only (contract prohibited use 1).
