@@ -7,48 +7,40 @@ Contents: [Handoff](#handoff) · [Session procedure](#session-procedure) · [Dir
 ## Handoff
 *Rewritten at every session end. Read this first when resuming.*
 
-**Last updated:** 2026-11-28 (evening), Matt's session 5ad8e970 (Claude Code). **Phase 5 (Evaluation & Decision) is done in substance: steps 21–25 in `Sorensen-A10.ipynb` §6–11, PR #14.** Next: loose ends before the report, then Phase 6 (Communicate, Dec 1–3).
+**Last updated:** 2026-11-28 (late evening), Matt's session 8f6bfb06 (Claude Code). **Phase 5 and every pre-report loose end are done** (Sorensen §6–14, PR #14). Next: Tanner reviews the PR stack; then promote §6–14 to master and start Phase 6 (Communicate, Dec 1–3).
 
 **Where we are**
-- Model **locked**: logistic regression, 12 features (`A10-master.ipynb` §4f). Label `winner` = US box office ≥ 1.25× budget (A7, A9); top 20% each year.
-- **Test 2016–19:** winners caught 45.1% vs 32.2% (+12.8 pts, CI +7.7 to +17.5); 80.1% of picks won; AUC 0.831. **Stress 2020–23:** ranking holds (+17.3 pts), chances run 18 pts high.
-- **New today (Sorensen §6–11):**
-  - §6 sensitivity: gain holds at 1×/1.25×/1.5× (weakest at 1× in 2020–23, CI includes 0); $100K floor sized, not run (disclosed); `_missing`-flag leak = +0.038 AUC; ablation: budget, distributor, company record, rating, sequel carry the model.
-  - §7 studio releases only: model ties a genre × budget rule relearned on studio films (0.0 pts); wins inside every budget tier.
-  - §8 **S2 triggered** (director record: −0.3 pts → null finding); blind spot: 2 of 37 specialty and 0 of 7 non-US winners picked; Launch Contract, impact assessment, caveats.
-  - §9 value: 39 extra winners = 4.6 per 100 films (CI 2.8–6.1); fill-in break-even, no dollars.
-  - §10 verdict (draft): **pilot** (shadow, broad slate), **satisfice** for studio-only slates, **stop** the director claim; reopening evidence.
-  - §11 Appendix D: D1–D5 reproduce; **D1 found a pipeline gap** (below); D6 outside source check of 10 films: no label flips, 2 value errors (*Along with the Gods* US gross, *Live by Night* budget).
+- Model **locked**: logistic regression, 12 features (`A10-master.ipynb` §4f). Label `winner` = US box office ≥ 1.25× budget (A7, A9); top 20% each year get priority review.
+- **Test 2016–19:** winners caught 45.1% vs 32.2% (+12.8 pts, CI +7.7 to +17.5); AUC 0.831. **Stress 2020–23:** +17.3 pts; chances run 18 pts high. Verdict (§10): pilot / satisfice (studio-only) / stop the director claim (S2 null finding).
+- **Done this session (all on PR #14 unless noted):**
+  - **D6 confirmed by Matt:** Zootopia US gross, Along with the Gods US gross, Live by Night budget; all match (§11, `appendixD_handcheck.csv`).
+  - **§8/§10 review fixes:** stop rule = under 5 pts over baseline (b) across two straight years, single-year owner review, one-year results lag; calibration limit 10 pts (set before the check); S2 sign corrected (+0.3 pts *without* director); every film still gets standard review; **group review lane** sized (new cell): ~21 extra films a year, 34 of 85 won. **Matt kept the lane at 20%.**
+  - **§12 material AI correction (step 20):** Claude's "votes ≥ 50" filter, **self-caught by the red-team step** (the plan wrongly said Matt caught it); it would drop 379 of 4,933 films, winner rate 10.8% vs 34.9%. §12b: this session's near miss (false "garbled characters" from a cp1252 misread).
+  - **§13 Data Preparation Log (step 13):** 15 rules in the textbook's columns, computed counts; `report/appendix_preparation_log.csv`.
+  - **§14 (steps 11–12):** early reviews come a median 2 days before opening, rejected by A6; readiness gate GO, narrowed; **S4 skew confirmed** (922 films with no US box office: 0.49× worldwide vs 1.68×), handled by A7's restriction. §8c S4 row updated.
+  - Notebook header updated to the amended contract; `FEATURE_IDEAS.md`: pre-release reviews (rejected).
+  - On #13: Direction section rewritten; **A8 closed as NOT ADOPTED**; 5 unlogged 11-24 transcripts exported (README rows 11–15); Matt's Gmail redacted in three 11-17/18 raw logs (**still in git history; Matt accepts that**); old branch and stash deleted.
 
 **Open PRs (Tanner to review; merge in order)**
 1. **#11** `matt/promote-modeling-to-master`: master §4 Modeling + §5a.
 2. **#12** `matt/master-stress-test` (on #11): stress test.
-3. **#14** `matt/sensitivity-checks` (on #12): Sorensen §6–11, `FEATURE_IDEAS.md` notes, `data/clean/appendixD_handcheck.csv`.
-4. **#13** `matt/session-2026-11-28`: PLAN/README/AI logs (this file). Independent of the others.
+3. **#14** `matt/sensitivity-checks` (on #12): Sorensen §6–14, `FEATURE_IDEAS.md`, `data/clean/appendixD_handcheck.csv`, `report/appendix_preparation_log.csv`.
+4. **#13** `matt/session-2026-11-28`: PLAN/README/AI logs, amendments file (A8 status). Independent of the others.
 
-**Note on branches:** `ai_logs/`, this PLAN and the README table live on `matt/session-2026-11-28` (and `main` once #13 merges). Notebook work lives on the #11 → #12 → #14 stack. Switching branches hides the other's files from the folder; nothing is lost.
+**Note on branches:** `ai_logs/`, this PLAN and the README table live on `matt/session-2026-11-28`. Notebook work lives on the #11 → #12 → #14 stack. **To see today's notebook work, check out `matt/sensitivity-checks` and click Run All once** (this session wrote it from a separate worktree; full runs there had 0 errors). Switching branches hides the other's files; nothing is lost.
 
-**Setup on a new machine or after pulling:** reinstall `requirements.txt`; rerun `00_build` → `01_clean`. Run notebooks with the `python3` kernel on Matt's machine (`jupyter nbconvert --execute --ExecutePreprocessor.kernel_name=python3 …`). `gh` is at `C:\Program Files\GitHub CLI\gh.exe` (not on the Bash PATH).
+**Setup on a new machine or after pulling:** reinstall `requirements.txt`; rerun `00_build` → `01_clean`. Run notebooks with the `python3` kernel (`jupyter nbconvert --execute --ExecutePreprocessor.kernel_name=python3 …`). `gh` is at `C:\Program Files\GitHub CLI\gh.exe` (not on the Bash PATH). Read notebooks from git as UTF-8; Windows' default cp1252 garbles them (the §12b near miss).
 
 **Next steps (start here)**
-1. **Matt: confirm D6.** Open 2–3 source links in `data/clean/appendixD_handcheck.csv` (the lookups were done by Claude Code; the rubric wants Matt to stand behind the source check).
-2. **Matt: review the §8 Launch Contract and §10 verdict** (drafts in Matt's name), especially the stop triggers.
-3. **Budget-floor pipeline gap (for Tanner, flagged in PR #14):** `00_build` sets `usable` (budget ≥ $1M) before `01_clean` §10b repairs budgets; 18 films are on the wrong side (5 in under $1M, 13 out at ≥ $1M). No conclusion changes. Fix = recompute the floor after the repair, by PR, then rerun.
-4. **Loose ends before the report:**
-   - ~~Step 20~~ **done 2026-11-28:** Sorensen §12 (PR #14): Claude's "votes ≥ 50" population filter, caught by Claude Code's own red-team in the decision-statement-builder step (not by Matt, as this plan said before), fixed before the contract froze; it would drop 379 of 4,933 films, winner rate 10.8% vs 34.9%. §12b: this session's cp1252 near miss.
-   - ~~Step 13~~ **done 2026-11-28:** Sorensen §13 + `report/appendix_preparation_log.csv` (PR #14).
-   - ~~Steps 11 and 12~~ **done 2026-11-28:** Sorensen §14 (PR #14).
-   - ~~Restore the "ask before acting" rule in `CLAUDE.md`~~ dropped by Matt, 2026-11-28.
-   - ~~Direction section~~ **updated 2026-11-28** (current contract: A6/A7/A9, 4,933 films; A8 noted as never adopted).
-   - ~~Amendment A8~~ **closed 2026-11-28:** marked NOT ADOPTED in `A10_contract_amendments_PROPOSED.md` (A6, A7, A9 cover it).
-   - ~~Unlogged AI transcripts~~ **exported 2026-11-28** (README rows 11–15, all 11-24, FINAL). The three 11-17/18 raw logs had Matt's Gmail in full (committed before redaction existed); redacted in the current files 2026-11-28; still in git history on the public repo. **Matt's decision (2026-11-28): accept it, no history rewrite**; may ask Tanner about a rewrite after Dec 4.
-   - ~~Old branch and stash~~ **deleted 2026-11-28 by Matt's decision** (nothing to keep: CLAUDE.md rule dropped, 00_build fix superseded by Tanner's on main, stash = old outputs only). Recoverable for ~90 days: branch tip `be23818`, stash `1615875`.
-5. **Promote §6–11 to master** (§5c onward) by PR once #14 is reviewed.
-6. **Phase 6 (Dec 1–3):** report (≤ 10 pages + appendices: ledger, join check, Appendix D, AI correction), deck with speaker notes, traceability (every number → notebook cell).
+1. **Tanner: review and merge #11 → #12 → #14, and #13.** Nudge him if nothing by Nov 30.
+2. **Budget-floor pipeline gap (for Tanner, in PR #14 and §13 P15):** `00_build` sets `usable` before `01_clean` §10b repairs budgets; 18 films on the wrong side (5 in, 13 out). No conclusion changes. Fix by PR, then rerun.
+3. **Promote Sorensen §6–14 to master** (§5c onward) by PR once #14 is reviewed.
+4. **Phase 6 (Dec 1–3):** report (≤ 10 pages + appendices: Data Preparation Log §13, join check, Appendix D §11, AI correction §12, readiness gate §14b), deck with speaker notes, traceability (every number → notebook cell). The §11a trace table still needs report sections and briefing times.
+- Optional, after Dec 4: six old local `matt/…` branches (only `amendment-a8-decision` is merged); ask Tanner about a history rewrite for the email if wanted.
 - Carried from Tanner: title matcher misses a few big films (*The Butler*); `audience_score` should prefer Rotten Tomatoes; distributor and company names not fully standardized.
 
 **Transcripts to finalize at the next start** (the repo is public: after each export, run `python -I tools/redact_emails.py ai_logs/<stem>.md ai_logs/raw/<stem>.jsonl`; it must print `left: 0` for both)
-- This session (Matt): `python -I tools/export_session.py 5ad8e970-cd65-4b6d-8ba2-cdce1064a8b0 Sorensen_ClaudeCode_sensitivity-policy-verdict-appendixD_2026-11-28 "Matt Sorensen - Claude Code - Phase 5: sensitivity checks, studio-only test, decision policy, value break-even, verdict, Appendix D (PR #14) (2026-11-28)"`
+- This session (Matt): `python -I tools/export_session.py 8f6bfb06-f2fe-4b0b-b391-5720684e6420 Sorensen_ClaudeCode_review-fixes-ledger-ai-correction_2026-11-28 "Matt Sorensen - Claude Code - D6 confirmation, Launch Contract and verdict review fixes, AI correction (§12), Data Preparation Log (§13), early reviews and readiness gate (§14), Direction and A8, transcript cleanup (2026-11-28)"`
 - Tanner's cae33d13 (row 7, PARTIAL) is on Tanner's machine; he finalizes it with the command in PR #10's PLAN.md version, then re-applies his redaction.
 
 ## Session procedure
@@ -174,3 +166,4 @@ Don't use **File → Open Recent** or double-click workspace files. Always use *
 - 2026-11-26 to 11-27: Tanner's session cae33d13 (PRs #9, #10, recorded by Matt from the commits): Box Office Mojo fix, engineered features, baseline and five model types, fit tests, final 12-feature logistic regression; A9 adopted (winner framing); test 2016–19 run once: AUC 0.831, winners caught 45.1% vs 31.9%. Tanner paused and handed over to Matt.
 - 2026-11-28: Matt's session f1a57453: pulled Tanner's work, rebuilt the pipeline and reproduced the test (logistic results identical; baseline differs by tie-breaking). Promoted Edwards §18–21 into master §4–5a with a stable tie-break (PR #11). COVID stress test 2020–23 in Sorensen §5 and master §5b (PR #12): ranking holds (+17.3 pts recall over baseline), probabilities run high. Plan checkboxes brought up to date. Next: sensitivity checks, then majors/mini-majors only.
 - 2026-11-28 (evening): Matt's session 5ad8e970: Phase 5 steps 21–25 in Sorensen §6–11 (PR #14): label sensitivity holds, $100K floor sized, `_missing` leak +0.038 AUC, ablation; studio-only releases: model ties a relearned genre × budget rule; S2 triggered (director record a null finding); specialty/foreign blind spot; Launch Contract and impact assessment; value 4.6 corrected picks per 100 films; verdict pilot / satisfice / stop director claim; Appendix D reproduces all key numbers and found the budget-floor pipeline gap. Next: Matt reviews §8/§10 and confirms D6; loose ends; Phase 6.
+- 2026-11-28 (late evening): Matt's session 8f6bfb06: Matt confirmed D6 (3 values); review fixes to the §8 Launch Contract and §10 verdict (stop-rule margin and lag, calibration limit, S2 sign, workload, group lane sized at ~21 films a year, kept at 20%); §12 material AI correction (votes filter, self-caught by the red-team); §13 Data Preparation Log; §14 early reviews (rejected, A6) and readiness gate (GO narrowed, S4 skew confirmed); Direction rewritten; A8 closed (not adopted); 5 unlogged transcripts exported; email redacted in 3 old raw logs (history kept, Matt's call); old branch and stash deleted. All on PR #14 / #13. Next: Tanner's review, promote §6–14, Phase 6.
