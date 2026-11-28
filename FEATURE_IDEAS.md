@@ -191,7 +191,7 @@ A running list of candidate model features for the A10 winner screen (winner = U
 - **Why it might predict a winner:** on training films, films with a pre-release review win 35.6% vs 16.6%, and the pre-release % fresh alone gives AUC 0.59 (films with 5+ such reviews).
 - **Possible representation:** `pre_reviews` (count), `pre_fresh` (share fresh), from `reviews_unified.csv` against `release_date`
 - **Data sources:** `review_date`, `fresh` in reviews_unified.csv; `release_date` in films_clean.csv. The file's `before_release` flag uses TMDB's date (first release anywhere) and undercounts.
-- **Time-order check:** ❌ Fails twice: reviews aren't controlled by the studio (A6), and the median one arrives 2 days before opening, long after the financing-stage decision.
+- **Time-order check:** ❌ A6 names pre-release reviews as prohibited: known before release but decided by critics, not the studio. They also arrive late (median 2 days before opening), when the release plan is mostly set.
 - **Open questions:** only useful for a different decision made the week before release (e.g. a last marketing push); listed as reopening evidence, not for this screen.
 
 ### Release-window competition (competitor budgets)
