@@ -5854,3 +5854,309 @@ ok
   "description": "Update README, export and redact transcript"
 }
 ````
+
+**Tool result** (2026-11-28T21:22:24.675Z)
+
+````
+ok
+wrote   ai_logs/Sorensen_ClaudeCode_sensitivity-policy-verdict-appendixD_2026-11-28.md  and  ai_logs/raw/Sorensen_ClaudeCode_sensitivity-policy-verdict-appendixD_2026-11-28.jsonl
+covers  2026-11-28T19:34:09.756Z  to  2026-11-28T21:22:23.300Z  (UTC)   user turns: 16
+ai_logs/Sorensen_ClaudeCode_sensitivity-policy-verdict-appendixD_2026-11-28.md redacted: 0 left: 0
+ai_logs/raw/Sorensen_ClaudeCode_sensitivity-policy-verdict-appendixD_2026-11-28.jsonl redacted: 9 left: 0
+  jsonl still valid
+````
+
+## Claude  (2026-11-28T21:22:27.332Z)
+
+The transcript is exported and the redaction check came back clean. Next I'll commit and push the session branch (PR #13).
+
+**Tool call: Bash** (2026-11-28T21:22:28.939Z)
+
+````json
+{
+  "command": "cd \"c:/Users/matts/Documents/Repos/emba-560-data-analytics\"; git add PLAN.md README.md ai_logs/ && git commit -q -m \"End Matt's 2026-11-28 session 2: handoff, plan status (Phase 5 steps 21-25), AI log\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && git push -q origin matt/session-2026-11-28 2>&1 | tail -1; git log --oneline -2; git status -s",
+  "description": "Commit end-session files and push"
+}
+````
+
+**Tool result** (2026-11-28T21:22:37.525Z)
+
+````
+warning: in the working copy of 'PLAN.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'ai_logs/raw/Sorensen_ClaudeCode_sensitivity-policy-verdict-appendixD_2026-11-28.jsonl', LF will be replaced by CRLF the next time Git touches it
+C:\Users\matts\Documents\Repos\emba-560-data-analytics\.venv\Lib\site-packages\nbformat\validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+9bcb14e End Matt's 2026-11-28 session 2: handoff, plan status (Phase 5 steps 21-25), AI log
+01bdeeb Start Matt's 2026-11-28 session 2: finalize f1a57453 and fb9b8a75 transcripts
+C:\Users\matts\Documents\Repos\emba-560-data-analytics\.venv\Lib\site-packages\nbformat\validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+ M notebooks/Sorensen-A10.ipynb
+````
+
+**Tool call: Bash** (2026-11-28T21:22:40.470Z)
+
+````json
+{
+  "command": "cd \"c:/Users/matts/Documents/Repos/emba-560-data-analytics\"; git fetch -q; git rev-parse --short origin/matt/session-2026-11-28 origin/matt/sensitivity-checks",
+  "description": "Confirm both branches are on GitHub"
+}
+````
+
+**Tool result** (2026-11-28T21:22:41.522Z)
+
+````
+Exit code 128
+fatal: Needed a single revision
+````
+
+**Tool call: Bash** (2026-11-28T21:22:44.099Z)
+
+````json
+{
+  "command": "cd \"c:/Users/matts/Documents/Repos/emba-560-data-analytics\"; git rev-parse --short origin/matt/session-2026-11-28; git rev-parse --short origin/matt/sensitivity-checks",
+  "description": "Confirm each branch on GitHub"
+}
+````
+
+**Tool result** (2026-11-28T21:22:44.838Z)
+
+````
+9bcb14e
+81a4d49
+````
+
+## Claude  (2026-11-28T21:22:54.113Z)
+
+I've closed out the session: this session's transcript is saved to `ai_logs`, and everything is pushed to GitHub. On GitHub, the session branch now ends at `9bcb14e` (PR #13) and the notebook work at `81a4d49` (PR #14).
+
+**End-of-session checklist**
+1. **Plan checkboxes and status log:**
+   - Steps 15 and 21–25 are marked done in `PLAN.md`, with notebook section references.
+   - The two items you still need to check are marked "Matt to review": the §8 Launch Contract and the §10 verdict.
+   - One dated status-log line is added.
+2. **Handoff rewritten:**
+   - where we are, and the open PRs in merge order (#11 → #12 → #14, plus #13)
+   - a note on why switching branches hides files
+   - next steps, the loose ends, and the command to finalize this transcript at your next start
+3. **README updated:**
+   - Your notebook's entry now lists §6–11.
+   - `appendixD_handcheck.csv` is added to the file list.
+   - Row 9 in the AI conversations table is filled in, marked PARTIAL until the next start finalizes it.
+4. **Transcript exported:** 16 of your messages, 19:34–21:22 UTC. The redaction check came back clean on both files.
+
+**Files written at this end:**
+- [ai_logs/Sorensen_ClaudeCode_sensitivity-policy-verdict-appendixD_2026-11-28.md](ai_logs/Sorensen_ClaudeCode_sensitivity-policy-verdict-appendixD_2026-11-28.md)
+- [ai_logs/raw/Sorensen_ClaudeCode_sensitivity-policy-verdict-appendixD_2026-11-28.jsonl](ai_logs/raw/Sorensen_ClaudeCode_sensitivity-policy-verdict-appendixD_2026-11-28.jsonl)
+- [PLAN.md](PLAN.md)
+- [README.md](README.md)
+
+The notebook, `FEATURE_IDEAS.md` and the hand-check sheet were committed earlier on the PR #14 branch.
+
+**Your steps:**
+- **claude.ai chats:** if you used claude.ai in the browser for A10 today, paste each whole chat into a new file in `ai_logs/` without changing anything.
+- **Next start:** first confirm D6 by opening 2–3 of the source links in the hand-check sheet. Then review §8 and §10.
+- **`Sorensen-A10.ipynb` shows as modified:** that's the known output-only difference, not real work, so leave it.
+- You can close VS Code now.
+
+## User  (2026-11-28T21:24:58.231Z)
+
+have you written the next start insturctions into the readme.md?
+
+## Claude  (2026-11-28T21:25:05.028Z)
+
+No, they're in `PLAN.md`, not `README.md`. The project keeps the plan and the handoff in one place, `PLAN.md`, and the README only points there.
+
+- **Your next steps:** [PLAN.md](PLAN.md), **Handoff** section at the top, "Next steps (start here)". First you confirm D6, then you review the Launch Contract and the verdict, and Tanner gets the pipeline fix.
+- **The command to finalize this transcript:** the same Handoff section, under "Transcripts to finalize at the next start".
+- **Your start routine:** `PLAN.md`, **Session procedure**, "Starting" steps 1–8. When you type **start A10 session**, I read the Handoff and run it.
+
+The README only gained today's file-list entries and row 9 of the AI conversations table.
+
+I can add a one-line pointer near the top of `README.md` ("Resuming work? Read the Handoff in PLAN.md") if you'd like. I'd keep the instructions themselves in one place, so the two files can't drift apart.
+
+## User  (2026-11-28T21:26:04.048Z)
+
+add it.
+
+**Tool call: Bash** (2026-11-28T21:26:07.438Z)
+
+````json
+{
+  "command": "cd \"c:/Users/matts/Documents/Repos/emba-560-data-analytics\"; sed -n 1,10p README.md",
+  "description": "Show top of README"
+}
+````
+
+**Tool result** (2026-11-28T21:26:09.220Z)
+
+````
+# emba-560-data-analytics
+
+EMBA 560 **A10** team project: a pre-release screen that picks the films most likely to be **winners** (US box office ≥ 1.25× budget).
+Due **Fri Dec 4, 2026, 3:30 PM**.
+
+- Frozen scope: [`A10_purpose_contract_FROZEN_2026-11-17.md`](A10_purpose_contract_FROZEN_2026-11-17.md)
+- Plan, status and session handoff: [`PLAN.md`](PLAN.md)
+
+## Setup (once per machine)
+````
+
+**Tool call: Bash** (2026-11-28T21:26:14.953Z)
+
+````json
+{
+  "command": "cd \"c:/Users/matts/Documents/Repos/emba-560-data-analytics\"; python -I - <<'EOF'\np='README.md'; s=open(p,encoding='utf-8').read()\na=\"- Plan, status and session handoff: [`PLAN.md`](PLAN.md)\\n\"\nassert s.count(a)==1\ns=s.replace(a,a+\"\\n**Resuming work?** Read the **Handoff** at the top of [`PLAN.md`](PLAN.md#handoff) first: it says where we are and the next steps. To start a Claude Code session, open this folder in VS Code and type **start A10 session**.\\n\",1)\nopen(p,'w',encoding='utf-8',newline='').write(s)\nEOF\ngit add README.md && git commit -q -m \"README: pointer to the PLAN.md handoff for resuming work\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && git push -q origin matt/session-2026-11-28 && git log --oneline -1",
+  "description": "Add handoff pointer to README, commit, push"
+}
+````
+
+**Tool result** (2026-11-28T21:26:20.139Z)
+
+````
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+C:\Users\matts\Documents\Repos\emba-560-data-analytics\.venv\Lib\site-packages\nbformat\validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+f53cab4 README: pointer to the PLAN.md handoff for resuming work
+````
+
+## Claude  (2026-11-28T21:26:23.016Z)
+
+I added the pointer near the top of [README.md](README.md), right under the link to `PLAN.md`:
+
+> **Resuming work?** Read the **Handoff** at the top of `PLAN.md` first: it says where we are and the next steps. To start a Claude Code session, open this folder in VS Code and type **start A10 session**.
+
+The "Handoff" words link straight to that section of `PLAN.md`. I committed the change (`f53cab4`) and pushed it to the session branch, so it's now part of PR #13.
+
+## User  (2026-11-28T21:26:58.008Z)
+
+is all work performed today safely written to a PR for Tanner?
+
+## Claude  (2026-11-28T21:27:00.753Z)
+
+I'll check every branch against GitHub rather than answer from memory.
+
+**Tool call: Bash** (2026-11-28T21:27:03.520Z)
+
+````json
+{
+  "command": "cd \"c:/Users/matts/Documents/Repos/emba-560-data-analytics\"; git fetch -q; for b in $(git for-each-ref --format='%(refname:short)' refs/heads/); do r=$(git rev-parse -q --verify origin/$b 2>/dev/null); if [ -z \"$r\" ]; then echo \"$b: NOT ON GITHUB ($(git log -1 --format='%cd' --date=short $b))\"; else a=$(git rev-list --count origin/$b..$b); echo \"$b: ahead of GitHub by $a\"; fi; done; git stash list; \"/c/Program Files/GitHub CLI/gh.exe\" pr list --state open; git log --since=2026-11-28T00:00 --all --format='%h %ad %s' --date=format:%H:%M | grep -v \"^$\" | head -30",
+  "description": "Compare local branches with GitHub and list PRs"
+}
+````
+
+**Tool result** (2026-11-28T21:27:06.932Z)
+
+````
+main: ahead of GitHub by 0
+matt/amendment-a8-decision: ahead of GitHub by 1
+matt/amendment-a9: NOT ON GITHUB (2026-11-24)
+matt/amendments-a1-a7: ahead of GitHub by 0
+matt/integrate-cleaning-rules: NOT ON GITHUB (2026-11-24)
+matt/master-stress-test: ahead of GitHub by 0
+matt/promote-modeling-to-master: ahead of GitHub by 0
+matt/sensitivity-checks: ahead of GitHub by 0
+matt/session-2026-11-28: ahead of GitHub by 0
+matt/stress-test: ahead of GitHub by 0
+matt/strip-notebook-outputs: NOT ON GITHUB (2026-11-24)
+matt/withdraw-a8: ahead of GitHub by 0
+stash@{0}: On matt/integrate-cleaning-rules: pre-pull notebook output edits 2026-11-28
+14	Phase 5: sensitivity checks, studio-only test, decision policy, value, verdict, Appendix D (Sorensen §6–11)	matt/sensitivity-checks	OPEN	2026-11-28T21:19:58Z
+13	Matt's 2026-11-28 session: handoff, plan status, AI log	matt/session-2026-11-28	OPEN	2026-11-28T18:56:14Z
+12	COVID stress test 2020–23: Sorensen §5 and master §5b	matt/master-stress-test	OPEN	2026-11-28T18:45:07Z
+11	Promote modeling and test-set evaluation into the master notebook (§4–5)	matt/promote-modeling-to-master	OPEN	2026-11-28T18:16:18Z
+f53cab4 14:26 README: pointer to the PLAN.md handoff for resuming work
+9bcb14e 14:22 End Matt's 2026-11-28 session 2: handoff, plan status (Phase 5 steps 21-25), AI log
+81a4d49 14:18 Appendix D6: outside source check of 10 test films (9 labels hold, 1 unverified; 2 value errors noted)
+e7b72c1 14:11 §11 Appendix D: independent rebuild of decision numbers (D1-D5 reproduce; budget-floor pipeline gap found); D6 hand-check sheet (plan step 25)
+2d4bfe9 13:48 Feature ideas: marketing budget, script signals, cast star power (reopening evidence, Sorensen §10b)
+fcf94fc 13:48 §10 verdict and reopening evidence: pilot (broad slate), satisfice (studio-only), stop director claim (plan step 24)
+d1bb145 13:40 §9 value: corrected-decision rate and fill-in break-even, no invented dollars (plan step 23)
+4b2c8e0 13:24 §8 decision policy and responsible use: stop conditions (S2 triggered), errors by group, Launch Contract, impact assessment, caveats (plan step 22)
+06f0ea0 13:13 §7 harder test: Major/Mini-major releases and budget tiers (Sorensen §7, plan step 21); feature-idea notes
+0618149 13:03 Pre-commit §7 subset definition: Major/Mini-major releases and budget tiers (before running)
+ee11c16 12:56 Sensitivity check 6d: feature ablation in training CV; fit_final takes optional cats/budget
+c91827e 12:51 Sensitivity check 6c: size of the _missing-flag leak in training CV (+0.038 AUC); fit_final takes optional feature list
+7ec543a 12:45 Sensitivity check 6b: size the $100K budget floor (A2); disclosed, not run (Matt's decision)
+8801eba 12:40 Sensitivity check 6a: label at 1x, 1.25x, 1.5x budget (Sorensen §6, plan step 21)
+01bdeeb 12:37 Start Matt's 2026-11-28 session 2: finalize f1a57453 and fb9b8a75 transcripts
+7a0a8bd 11:56 End Matt's 2026-11-28 session: handoff, plan status, AI log
+dd62d52 11:45 Promote the 2020-23 COVID stress test into the master notebook (§5b)
+f48520a 11:39 Add 2020-23 COVID stress test (Sorensen §5, plan step 21, A5)
+ee56b9a 11:39 Add 2020-23 COVID stress test (Sorensen §5, plan step 21, A5)
+65eb41e 11:16 Promote modeling and test-set evaluation into the master notebook (§4-5)
+1615875 10:45 On matt/integrate-cleaning-rules: pre-pull notebook output edits 2026-11-28
+49fa146 10:45 index on matt/integrate-cleaning-rules: be23818 Add session log entry for 2026-11-24 Matt session
+````
+
+**Tool call: Bash** (2026-11-28T21:27:12.447Z)
+
+````json
+{
+  "command": "cd \"c:/Users/matts/Documents/Repos/emba-560-data-analytics\"; git log -1 --format='%h %ad %s' --date=short origin/matt/amendment-a8-decision..matt/amendment-a8-decision; git diff --stat ee56b9a f48520a | tail -1; git branch -r --contains ee56b9a",
+  "description": "Check a8 branch commit and stress-test duplicate"
+}
+````
+
+**Tool result** (2026-11-28T21:27:12.938Z)
+
+````
+5007c37 2026-11-24 Merge pull request #6 from tanner-edwards/matt/amendment-a8-decision
+ 1 file changed, 547 insertions(+), 9 deletions(-)
+  origin/matt/stress-test
+````
+
+**Tool call: Bash** (2026-11-28T21:27:17.117Z)
+
+````json
+{
+  "command": "cd \"c:/Users/matts/Documents/Repos/emba-560-data-analytics\"; git diff --stat ee56b9a f48520a; git diff --stat ee56b9a f48520a -- notebooks/Sorensen-A10.ipynb | tail -1",
+  "description": "Compare old stress-test commit with PR version"
+}
+````
+
+**Tool result** (2026-11-28T21:27:17.481Z)
+
+````
+ notebooks/A10-master.ipynb | 556 ++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 547 insertions(+), 9 deletions(-)
+````
+
+## Claude  (2026-11-28T21:27:24.613Z)
+
+Yes. Everything from today is on GitHub and in an open PR for Tanner. I checked every local branch against GitHub just now.
+
+| Today's work | PR | Status |
+|---|---|---|
+| Master notebook: modeling and test set (§4–5a) | **#11** | Open, up to date |
+| Stress test 2020–23 (Sorensen §5, master §5b) | **#12** (on #11) | Open, up to date |
+| This afternoon: Sorensen §6–11, `FEATURE_IDEAS.md` notes, `appendixD_handcheck.csv` | **#14** (on #12) | Open, up to date (`81a4d49`) |
+| Both sessions' handoffs, `PLAN.md`, `README.md` (incl. the new pointer), all transcripts in `ai_logs/` | **#13** | Open, up to date (`f53cab4`) |
+
+**Checked and fine:**
+- **Old stress-test branch:** `matt/stress-test` holds an earlier copy of the stress-test commit. Its version of your notebook is identical to the one in PR #12, so nothing is lost if it's ignored.
+- **The "modified" notebook in your folder:** it's the known output-only difference, not real work.
+- **The `matt/amendment-a8-decision` branch:** it shows one commit not on GitHub, but that's only an old local copy of Tanner's 11/24 merge of PR #6, not today's work.
+
+**Not from today, and not in any PR** (these are already on the Handoff's loose-ends list):
+- `matt/integrate-cleaning-rules`, `matt/amendment-a9` and `matt/strip-notebook-outputs` are local-only branches from 11/24.
+- A stash from this morning holds stray notebook outputs.
+
+The only open dependency is Tanner merging in order: #11, then #12, then #14. #13 can merge any time.
+
+## User  (2026-11-28T21:28:06.980Z)
+
+end session
+
+## Claude  (2026-11-28T21:28:10.787Z)
+
+I already ran the full end checklist earlier this session, and nothing in the plan or handoff has changed since. So I'll just re-export the transcript to capture the last few turns, then commit and push.
+
+**Tool call: Bash** (2026-11-28T21:28:13.748Z)
+
+````json
+{
+  "command": "cd \"c:/Users/matts/Documents/Repos/emba-560-data-analytics\"; s=Sorensen_ClaudeCode_sensitivity-policy-verdict-appendixD_2026-11-28; python -I tools/export_session.py 5ad8e970-cd65-4b6d-8ba2-cdce1064a8b0 $s \"Matt Sorensen - Claude Code - Phase 5: sensitivity checks, studio-only test, decision policy, value break-even, verdict, Appendix D (PR #14) (2026-11-28)\" 2>&1 | tail -1; python -I tools/redact_emails.py ai_logs/$s.md ai_logs/raw/$s.jsonl; git add ai_logs/ && git commit -q -m \"Re-export Matt's 2026-11-28 session 2 transcript at session end\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && git push -q origin matt/session-2026-11-28 && git log --oneline -1 && git rev-parse --short origin/matt/session-2026-11-28",
+  "description": "Re-export transcript, redact, commit, push"
+}
+````
