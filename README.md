@@ -6,6 +6,8 @@ Due **Fri Dec 4, 2026, 3:30 PM**.
 - Frozen scope: [`A10_purpose_contract_FROZEN_2026-11-17.md`](A10_purpose_contract_FROZEN_2026-11-17.md)
 - Plan, status and session handoff: [`PLAN.md`](PLAN.md)
 
+**Resuming work?** Read the **Handoff** at the top of [`PLAN.md`](PLAN.md#handoff) first: it says where we are and the next steps. To start a Claude Code session, open this folder in VS Code and type **start A10 session**.
+
 ## Setup (once per machine)
 
 Requires Python 3.12. [`uv`](https://docs.astral.sh/uv/) is recommended, but plain `venv` + `pip` works too.
