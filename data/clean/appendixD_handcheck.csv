@@ -1,11 +1,11 @@
 film_uid,title,year,fin_budget,fin_budget_src,domestic_gross,domestic_gross_src,us_multiple,winner,outside_budget,outside_us_gross,outside_source,label_holds,note
-tmdb-429189,Wonder Wheel,2017,25000000.0,tmdb,1339954.0,bom_domestic_gross,0.05359816,False,,,,,
-tmdb-369557,Sing Street,2016,4000000.0,tmdb,3237118.0,tn_Domestic Gross (USD),0.8092795,False,,,,,
-tmdb-368006,24,2016,10000000.0,tmdb,1500000.0,rt_boxOffice_usd,0.15,False,,,,,
-tmdb-269149,Zootopia,2016,150000000.0,tmdb,341268248.0,tn_Domestic Gross (USD),2.275121653333333,True,,,,,
-tmdb-397567,Along with the Gods: The Two Worlds,2017,18300000.0,tmdb,224415.0,bom_domestic_gross,0.01226311475409836,False,,,,,
-tmdb-440298,Cold War,2018,4954500.0,tmdb,4580048.0,tn_Domestic Gross (USD),0.9244218387324654,False,,,,,
-tmdb-426030,Finding Your Feet,2017,7154497.0,tmdb,1418682.0,tn_Domestic Gross (USD),0.1982923467575708,False,,,,,
-tmdb-428836,Ophelia,2019,12000000.0,tmdb,44291.0,bom_domestic_gross,0.0036909166666666666,False,,,,,
-tmdb-431093,Everybody Loves Somebody,2017,2000000.0,tmdb,1915789.0,bom_domestic_gross,0.9578945,False,,,,,
-tmdb-259695,Live by Night,2016,108000000.0,tmdb,10378555.0,tn_Domestic Gross (USD),0.09609773148148149,False,,,,,
+tmdb-429189,Wonder Wheel,2017,25000000.0,tmdb,1339954.0,bom_domestic_gross,0.05359816,False,25000000,1404061,BOM tt5825380; Wikipedia,yes,"Checked by Claude Code (web lookup) for Matt, 2026-11-28. US gross 1.40M vs ours 1.34M (BOM total updated); multiple ~0.06 either way."
+tmdb-369557,Sing Street,2016,4000000.0,tmdb,3237118.0,tn_Domestic Gross (USD),0.8092795,False,4000000,3237118,BOM tt3544112; Wikipedia,yes,"Checked by Claude Code (web lookup) for Matt, 2026-11-28. Both values match."
+tmdb-368006,24,2016,10000000.0,tmdb,1500000.0,rt_boxOffice_usd,0.15,False,INR 70 crore (~10M USD),1600000 (Wikipedia; BOM has no domestic),Wikipedia 24_(2016_film); BOM tt4981966,yes,"Checked by Claude Code (web lookup) for Matt, 2026-11-28. US gross secondary source (Wikipedia/Forbes); multiple ~0.15 either way."
+tmdb-269149,Zootopia,2016,150000000.0,tmdb,341268248.0,tn_Domestic Gross (USD),2.275121653333333,True,150000000,341268248,BOM tt2948356; Wikipedia,yes,"Checked by Claude Code (web lookup) for Matt, 2026-11-28. Both values match."
+tmdb-397567,Along with the Gods: The Two Worlds,2017,18300000.0,tmdb,224415.0,bom_domestic_gross,0.01226311475409836,False,KRW 20bn (18.3M USD) or KRW 40bn (36.6M USD),1908823,BOM tt7160070; Wikipedia,yes,"Checked by Claude Code (web lookup) for Matt, 2026-11-28. VALUE ERROR: our US gross 224,415 vs BOM 1,908,823 (8.5x low). Multiple 0.05-0.10 either way, so label holds."
+tmdb-440298,Cold War,2018,4954500.0,tmdb,4580048.0,tn_Domestic Gross (USD),0.9244218387324654,False,EUR 4.3M (~4.8M USD),4580048,BOM tt6543652; Wikipedia,yes,"Checked by Claude Code (web lookup) for Matt, 2026-11-28. Gross matches; budget within 3%."
+tmdb-426030,Finding Your Feet,2017,7154497.0,tmdb,1418682.0,tn_Domestic Gross (USD),0.1982923467575708,False,7000000,1418682,BOM tt4538916; Wikipedia,yes,"Checked by Claude Code (web lookup) for Matt, 2026-11-28. Both values match (budget within 2%)."
+tmdb-428836,Ophelia,2019,12000000.0,tmdb,44291.0,bom_domestic_gross,0.0036909166666666666,False,not found,50722,BOM tt5690810,yes,"Checked by Claude Code (web lookup) for Matt, 2026-11-28. Budget not found; gross 50.7K vs ours 44.3K. Loser for any budget over 41K."
+tmdb-431093,Everybody Loves Somebody,2017,2000000.0,tmdb,1915789.0,bom_domestic_gross,0.9578945,False,not found,1915789,BOM tt5537228; The Numbers,unverified,"Checked by Claude Code (web lookup) for Matt, 2026-11-28. Gross matches. Budget not found outside; label would flip only if budget < 1.53M (ours 2M)."
+tmdb-259695,Live by Night,2016,108000000.0,tmdb,10378555.0,tn_Domestic Gross (USD),0.09609773148148149,False,65000000 (The Numbers) / 90000000 (Wikipedia),10378555,BOM tt2361317; The Numbers; Wikipedia,yes,"Checked by Claude Code (web lookup) for Matt, 2026-11-28. Budget ours 108M vs 65-90M outside; gross matches. Multiple 0.10-0.16 either way."
