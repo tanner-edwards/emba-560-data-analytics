@@ -41,7 +41,7 @@ Contents: [Handoff](#handoff) · [Session procedure](#session-procedure) · [Dir
    - ~~Restore the "ask before acting" rule in `CLAUDE.md`~~ dropped by Matt, 2026-11-28.
    - ~~Direction section~~ **updated 2026-11-28** (current contract: A6/A7/A9, 4,933 films; A8 noted as never adopted).
    - ~~Amendment A8~~ **closed 2026-11-28:** marked NOT ADOPTED in `A10_contract_amendments_PROPOSED.md` (A6, A7, A9 cover it).
-   - Unlogged AI transcripts on Matt's machine: `4197a19c…`, `c08f31b6…` (11/24), `1603a6c0…`, `8b91e2a8…` (11/24, Repos folder), `cef042d7…` (11/28 morning). Check each is A10; export and add rows.
+   - ~~Unlogged AI transcripts~~ **exported 2026-11-28** (README rows 11–15, all 11-24, FINAL). The three 11-17/18 raw logs had Matt's Gmail in full (committed before redaction existed); redacted in the current files 2026-11-28, **still in git history** on the public repo.
    - Old branch `matt/integrate-cleaning-rules` (2 local commits) and the stash: review, then keep or delete.
 5. **Promote §6–11 to master** (§5c onward) by PR once #14 is reviewed.
 6. **Phase 6 (Dec 1–3):** report (≤ 10 pages + appendices: ledger, join check, Appendix D, AI correction), deck with speaker notes, traceability (every number → notebook cell).
