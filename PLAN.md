@@ -7,43 +7,48 @@ Contents: [Handoff](#handoff) · [Session procedure](#session-procedure) · [Dir
 ## Handoff
 *Rewritten at every session end. Read this first when resuming.*
 
-**Last updated:** 2026-11-28, Matt's session f1a57453 (Claude Code). Matt has taken over from Tanner (Tanner's full handoff: PR #10 description). **Phase 5 (Evaluation), step 21 in progress**, a day ahead of the plan's Nov 29 start.
+**Last updated:** 2026-11-28 (evening), Matt's session 5ad8e970 (Claude Code). **Phase 5 (Evaluation & Decision) is done in substance: steps 21–25 in `Sorensen-A10.ipynb` §6–11, PR #14.** Next: loose ends before the report, then Phase 6 (Communicate, Dec 1–3).
 
 **Where we are**
-- Phases 1–4 done in substance; model **locked**: logistic regression, 12 features (`A10-master.ipynb` §4f). Label `winner` = US box office ≥ 1.25× budget (A7, A9); the screen picks the top 20% each year.
-- **Test 2016–19** (run once by Tanner 11/27, reproduced 11/28): AUC 0.831 vs baseline 0.621; winners caught 45.1% vs 32.2% (+12.8 pts, 95% CI +7.7 to +17.5); 80% of picks won. Evidence standard met. (Tanner's +13.2 differed only by tie-breaking; master now uses a stable sort.)
-- **Stress test 2020–23** (Matt, 11/28): ranking holds (recall 44.9% vs 27.6%, +17.3 pts, CI +9.9 to +28.4; AUC 0.779 vs 0.588; beats baseline every year) but predicted chances run high (44% predicted vs 26% actual). Use ranks, recalibrate yearly. Main misses: 2023 franchise tentpoles. Refit on 2000–19 no better.
+- Model **locked**: logistic regression, 12 features (`A10-master.ipynb` §4f). Label `winner` = US box office ≥ 1.25× budget (A7, A9); top 20% each year.
+- **Test 2016–19:** winners caught 45.1% vs 32.2% (+12.8 pts, CI +7.7 to +17.5); 80.1% of picks won; AUC 0.831. **Stress 2020–23:** ranking holds (+17.3 pts), chances run 18 pts high.
+- **New today (Sorensen §6–11):**
+  - §6 sensitivity: gain holds at 1×/1.25×/1.5× (weakest at 1× in 2020–23, CI includes 0); $100K floor sized, not run (disclosed); `_missing`-flag leak = +0.038 AUC; ablation: budget, distributor, company record, rating, sequel carry the model.
+  - §7 studio releases only: model ties a genre × budget rule relearned on studio films (0.0 pts); wins inside every budget tier.
+  - §8 **S2 triggered** (director record: −0.3 pts → null finding); blind spot: 2 of 37 specialty and 0 of 7 non-US winners picked; Launch Contract, impact assessment, caveats.
+  - §9 value: 39 extra winners = 4.6 per 100 films (CI 2.8–6.1); fill-in break-even, no dollars.
+  - §10 verdict (draft): **pilot** (shadow, broad slate), **satisfice** for studio-only slates, **stop** the director claim; reopening evidence.
+  - §11 Appendix D: D1–D5 reproduce; **D1 found a pipeline gap** (below); D6 outside source check of 10 films: no label flips, 2 value errors (*Along with the Gods* US gross, *Live by Night* budget).
 
 **Open PRs (Tanner to review; merge in order)**
-1. **#11** `matt/promote-modeling-to-master`: master §4 Modeling + §5a test set, standalone code from Edwards §18–21, stable tie-break.
-2. **#12** `matt/master-stress-test` (stacked on #11): Sorensen §5 + master §5b stress test.
-3. This session's PLAN/README update (`matt/session-2026-11-28`).
+1. **#11** `matt/promote-modeling-to-master`: master §4 Modeling + §5a.
+2. **#12** `matt/master-stress-test` (on #11): stress test.
+3. **#14** `matt/sensitivity-checks` (on #12): Sorensen §6–11, `FEATURE_IDEAS.md` notes, `data/clean/appendixD_handcheck.csv`.
+4. **#13** `matt/session-2026-11-28`: PLAN/README/AI logs (this file). Independent of the others.
 
-**Setup on a new machine or after pulling:** reinstall `requirements.txt`; rerun `00_build` → `01_clean`. Notebooks request kernel `emba560-a10` (Tanner's machine only); on Matt's machine run with the `python3` kernel (`jupyter nbconvert --execute --ExecutePreprocessor.kernel_name=python3 …`). Windows Smart App Control once blocked a scikit-learn DLL; it cleared on retry.
+**Note on branches:** `ai_logs/`, this PLAN and the README table live on `matt/session-2026-11-28` (and `main` once #13 merges). Notebook work lives on the #11 → #12 → #14 stack. Switching branches hides the other's files from the folder; nothing is lost.
+
+**Setup on a new machine or after pulling:** reinstall `requirements.txt`; rerun `00_build` → `01_clean`. Run notebooks with the `python3` kernel on Matt's machine (`jupyter nbconvert --execute --ExecutePreprocessor.kernel_name=python3 …`). `gh` is at `C:\Program Files\GitHub CLI\gh.exe` (not on the Bash PATH).
 
 **Next steps (start here)**
-1. **Sensitivity checks (step 21, then step 15).** New standalone section in `Sorensen-A10.ipynb` (§6), same frozen §4f specification, nothing tuned on 2016–19; report next to the main result, then promote to master §5c by PR:
-   - **Label at 1× and at 1.5× budget** (`us_multiple`): refit the same specification on 2000–15 with the new label, evaluate once on 2016–19 (and 2020–23), vs a baseline relearned on the same label. Does the gain over the baseline hold?
-   - **$100K budget floor (A2):** rebuild the population with budget ≥ $100K (check whether `01_clean` exposes it, e.g. `usable`/`exclude_reason` with `fin_budget`; if not, propose a pipeline change via PR rather than re-cleaning in the notebook). Report how many films are added and whether results hold.
-   - **With `_missing` flags:** add them to the final model to show the size of the leak (Tanner: +0.041 AUC in CV); reported as a sensitivity check only, never the model.
-   - **Ablation:** drop each feature group from the final model (CV on training years) to show how much each adds; reuse the §4d likelihood-ratio results where they already answer it.
-2. **Test among major and mini-major releases only (step 21, §5d).** The screen mostly flags obvious small, foreign, limited releases; the harder decision is among wide studio releases. Restrict 2016–19 (and 2020–23) to `distributor_group` in {Major, Mini-major}, keep the frozen model (trained on all films), pick the top 20% within that subset each year, and compare with the baseline (and a baseline relearned on the subset). Also report results within budget tiers. Pre-commit the subset definition in the notebook before running.
-3. Then steps 22–25: decision policy and responsible use (rank, don't read chances literally; human review; never cancels a film), value break-even, verdict and reopening evidence, Appendix D (independent rebuild of 3–5 key numbers, not a rerun of the same code).
-
-**Loose ends to fix (before the report)**
-- **Update this file's checkboxes and the "Direction" section:** Direction still describes the old 2.5× money-loser label and 5,766-film population; it should state A7/A9 (winner ≥ 1.25× US box office, 4,933 films). Checkboxes were updated 11/28 (see Plan and status); keep them current.
-- **Restore Matt's operating rule in `CLAUDE.md`:** Tanner's 11/27 rewrite dropped "Before taking any action beyond answering the question asked, state the next step you propose and ask me to confirm … Do not assume. If you skip, merge or reorder a step … say so before you do it. Wait for my yes." Add it back alongside Tanner's instructions.
-- **Close or reconcile amendment A8** (`A10_contract_amendments_PROPOSED.md`); A7 and A9 cover its question and label.
-- **Decide on formal write-ups for steps 11, 12, 13 and 20:** step 11 (were RT reviews dated before release?) and step 12 (readiness gate) were never written as steps; step 13 needs a Ch 7 cleaning-ledger appendix (rules are in `01_clean`, reported in master §3); step 20 needs the material AI correction written up (candidates: Claude's "votes ≥ 50" post-release filter caught in step 6; Tanner's blank-data leak). Either do them or note in the report where each is covered.
-- **Unpushed 11/24 work:** branch `matt/integrate-cleaning-rules` has two local-only commits (pipeline verification, a session-log line); Tanner's 11/26–27 work superseded most of it. Review, then keep or delete the branch. A stash ("pre-pull notebook output edits 2026-11-28") holds stray notebook outputs; safe to drop after a look.
-- **`Sorensen-A10.ipynb` shows as modified on branches where it still has saved outputs** (Windows line endings + nbstripout). It is not real work; resolved once PR #12 merges.
-- **Unlogged AI transcripts on Matt's machine** (not yet in the README table or `ai_logs/`): `4197a19c…`, `c08f31b6…` (emba repo folder, 11/24), `1603a6c0…`, `8b91e2a8…` (Repos folder, 11/24), `cef042d7…` (Repos folder, 11/28 morning). Check each is A10, then export with `tools/export_session.py` and add rows.
-- **Workspace rule:** this session was launched from `Documents\Repos`, not the repo folder. Next time open `emba-560-data-analytics` itself (Session procedure, Starting step 3).
-- Carried from Tanner: title matcher misses a few big films (*The Butler*; *F9* now matches); `audience_score` should prefer Rotten Tomatoes; distributor and company names not fully standardized.
+1. **Matt: confirm D6.** Open 2–3 source links in `data/clean/appendixD_handcheck.csv` (the lookups were done by Claude Code; the rubric wants Matt to stand behind the source check).
+2. **Matt: review the §8 Launch Contract and §10 verdict** (drafts in Matt's name), especially the stop triggers.
+3. **Budget-floor pipeline gap (for Tanner, flagged in PR #14):** `00_build` sets `usable` (budget ≥ $1M) before `01_clean` §10b repairs budgets; 18 films are on the wrong side (5 in under $1M, 13 out at ≥ $1M). No conclusion changes. Fix = recompute the floor after the repair, by PR, then rerun.
+4. **Loose ends before the report:**
+   - Step 20: write up the material AI correction (best candidate: Claude's "votes ≥ 50" post-release filter, caught by Matt in step 6).
+   - Step 13: Ch 7 cleaning-ledger appendix (rules in `01_clean`, reported in master §3).
+   - Steps 11 and 12: write up, or note in the report where each is covered.
+   - Restore Matt's operating rule in `CLAUDE.md` ("state the next step you propose and ask me to confirm … wait for my yes").
+   - Update the **Direction** section below (still says the old 2.5× money-loser label and 5,766 films; should be A7/A9 winner ≥ 1.25× US box office, 4,933 films).
+   - Close or reconcile amendment A8 (A7 and A9 cover it).
+   - Unlogged AI transcripts on Matt's machine: `4197a19c…`, `c08f31b6…` (11/24), `1603a6c0…`, `8b91e2a8…` (11/24, Repos folder), `cef042d7…` (11/28 morning). Check each is A10; export and add rows.
+   - Old branch `matt/integrate-cleaning-rules` (2 local commits) and the stash: review, then keep or delete.
+5. **Promote §6–11 to master** (§5c onward) by PR once #14 is reviewed.
+6. **Phase 6 (Dec 1–3):** report (≤ 10 pages + appendices: ledger, join check, Appendix D, AI correction), deck with speaker notes, traceability (every number → notebook cell).
+- Carried from Tanner: title matcher misses a few big films (*The Butler*); `audience_score` should prefer Rotten Tomatoes; distributor and company names not fully standardized.
 
 **Transcripts to finalize at the next start** (the repo is public: after each export, run `python -I tools/redact_emails.py ai_logs/<stem>.md ai_logs/raw/<stem>.jsonl`; it must print `left: 0` for both)
-- This session (Matt): `python -I tools/export_session.py f1a57453-a131-4d74-b763-520873978545 Sorensen_ClaudeCode_eval-master-stress-test_2026-11-28 "Matt Sorensen - Claude Code - Picked up Tanner's work, reproduced the test set, promoted modeling and evaluation to master (PR #11), COVID stress test (PR #12) (2026-11-28)"`
-- Matt's fb9b8a75 (still PARTIAL): `python -I tools/export_session.py fb9b8a75-3b2f-4715-8305-2e18a342c311 Sorensen_ClaudeCode_profile-and-join_2026-11-18 "Matt Sorensen - Claude Code - A10 procedure test, wrong-folder fix, univariate profile (step 9), TMDB-RT join and hand-check (step 10), team summary (2026-11-18 to 11-19)"`
+- This session (Matt): `python -I tools/export_session.py 5ad8e970-cd65-4b6d-8ba2-cdce1064a8b0 Sorensen_ClaudeCode_sensitivity-policy-verdict-appendixD_2026-11-28 "Matt Sorensen - Claude Code - Phase 5: sensitivity checks, studio-only test, decision policy, value break-even, verdict, Appendix D (PR #14) (2026-11-28)"`
 - Tanner's cae33d13 (row 7, PARTIAL) is on Tanner's machine; he finalizes it with the command in PR #10's PLAN.md version, then re-applies his redaction.
 
 ## Session procedure
@@ -118,7 +123,7 @@ Don't use **File → Open Recent** or double-click workspace files. Always use *
 **Phase 3: Preparation (Nov 21–23) → 8 pts**
 - [~] 13. Cleaning ledger (Ch 7): $1–2 budgets, dup ids, placeholder dates, exclusions, row counts. Rules built by Tanner in `01_clean_dataset.ipynb` (C1–C18, exclusion and fill rules), reported in master §3; the ledger appendix still needs writing.
 - [x] 14. Features with time-order discipline (director/company track record from prior films only, release month, genre…). Tanner, 11/26 (`01_clean` §12b; master §3f).
-- [~] 15. Reconciliation raw→final + one sensitivity check. Funnel in master §3d (Tanner); sensitivity checks are next (Handoff, next step 1).
+- [x] 15. Reconciliation raw→final + one sensitivity check. Funnel in master §3d (Tanner); sensitivity checks Sorensen §6 (Matt, 11/28, PR #14); independent population rebuild in Appendix D (§11 D1) found the budget-floor gap (Handoff).
 
 **Phase 4: Modeling (Nov 23–25) → 16 pts**
 - [x] 16. Temporal split: train 2000–15, test 2016–19, stress 2020–23. Tanner (A5).
@@ -130,11 +135,11 @@ Don't use **File → Open Recent** or double-click workspace files. Always use *
 **Thanksgiving buffer (Nov 26–29):** light; fresh Run all, catch up
 
 **Phase 5: Evaluation & Decision (Nov 29–Dec 1) → 12 + 8 + 7 pts**
-- [~] 21. Test-period eval vs baseline (A9: winners caught, precision), calibration, stress period. Test 2016–19: Tanner 11/27, reproduced and promoted by Matt 11/28 (master §5a, PR #11). Stress test 2020–23: Matt 11/28 (Sorensen §5, master §5b, PR #12). **Open:** sensitivity (1×, 1.5×, $100K, `_missing` flags), ablation, majors and mini-majors only.
-- [ ] 22. Decision policy + responsible use (selection bias, gross-revenue caveat)
-- [ ] 23. Value: fill-in break-even, no invented dollars
-- [ ] 24. Verdict (continue/pilot/redirect/satisfice/stop) + reopening evidence
-- [ ] 25. Appendix D: independent rebuild of 3–5 key numbers
+- [x] 21. Test-period eval vs baseline (A9: winners caught, precision), calibration, stress period. Test 2016–19: Tanner 11/27, reproduced and promoted by Matt 11/28 (master §5a, PR #11). Stress test 2020–23: Matt 11/28 (Sorensen §5, master §5b, PR #12). Sensitivity, ablation and studio-only test: Matt 11/28 (Sorensen §6–7, PR #14).
+- [x] 22. Decision policy + responsible use (selection bias, gross-revenue caveat). Sorensen §8 (11/28): S1–S4 (S2 triggered), errors by group, Launch Contract, impact assessment, caveats. Matt to review.
+- [x] 23. Value: fill-in break-even, no invented dollars. Sorensen §9 (11/28): 4.6 corrected picks per 100 films; owner fill-in cell.
+- [x] 24. Verdict (continue/pilot/redirect/satisfice/stop) + reopening evidence. Sorensen §10 (11/28, draft): pilot / satisfice for studio-only / stop director claim. Matt to review.
+- [x] 25. Appendix D: independent rebuild of 3–5 key numbers. Sorensen §11 (11/28): D1–D5 reproduce; D6 outside source check (Claude web lookup; Matt to confirm 2–3).
 
 **Phase 6: Communicate (Dec 1–3) → 7 + 15 pts**
 - [ ] 26. Report .docx ≤ 10 main pages; appendices: ledger, join check, App D, AI correction
@@ -163,3 +168,4 @@ Don't use **File → Open Recent** or double-click workspace files. Always use *
 - 2026-11-24: Matt's session (branch `matt/integrate-cleaning-rules`, not pushed): verified the pipeline (4,933 films) and amendments A1–A7. Superseded by Tanner's 11/26–27 work.
 - 2026-11-26 to 11-27: Tanner's session cae33d13 (PRs #9, #10, recorded by Matt from the commits): Box Office Mojo fix, engineered features, baseline and five model types, fit tests, final 12-feature logistic regression; A9 adopted (winner framing); test 2016–19 run once: AUC 0.831, winners caught 45.1% vs 31.9%. Tanner paused and handed over to Matt.
 - 2026-11-28: Matt's session f1a57453: pulled Tanner's work, rebuilt the pipeline and reproduced the test (logistic results identical; baseline differs by tie-breaking). Promoted Edwards §18–21 into master §4–5a with a stable tie-break (PR #11). COVID stress test 2020–23 in Sorensen §5 and master §5b (PR #12): ranking holds (+17.3 pts recall over baseline), probabilities run high. Plan checkboxes brought up to date. Next: sensitivity checks, then majors/mini-majors only.
+- 2026-11-28 (evening): Matt's session 5ad8e970: Phase 5 steps 21–25 in Sorensen §6–11 (PR #14): label sensitivity holds, $100K floor sized, `_missing` leak +0.038 AUC, ablation; studio-only releases: model ties a relearned genre × budget rule; S2 triggered (director record a null finding); specialty/foreign blind spot; Launch Contract and impact assessment; value 4.6 corrected picks per 100 films; verdict pilot / satisfice / stop director claim; Appendix D reproduces all key numbers and found the budget-floor pipeline gap. Next: Matt reviews §8/§10 and confirms D6; loose ends; Phase 6.
