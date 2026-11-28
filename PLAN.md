@@ -35,12 +35,12 @@ Contents: [Handoff](#handoff) · [Session procedure](#session-procedure) · [Dir
 2. **Matt: review the §8 Launch Contract and §10 verdict** (drafts in Matt's name), especially the stop triggers.
 3. **Budget-floor pipeline gap (for Tanner, flagged in PR #14):** `00_build` sets `usable` (budget ≥ $1M) before `01_clean` §10b repairs budgets; 18 films are on the wrong side (5 in under $1M, 13 out at ≥ $1M). No conclusion changes. Fix = recompute the floor after the repair, by PR, then rerun.
 4. **Loose ends before the report:**
-   - Step 20: write up the material AI correction (best candidate: Claude's "votes ≥ 50" post-release filter, caught by Matt in step 6).
-   - Step 13: Ch 7 cleaning-ledger appendix (rules in `01_clean`, reported in master §3).
-   - Steps 11 and 12: write up, or note in the report where each is covered.
-   - Restore Matt's operating rule in `CLAUDE.md` ("state the next step you propose and ask me to confirm … wait for my yes").
-   - Update the **Direction** section below (still says the old 2.5× money-loser label and 5,766 films; should be A7/A9 winner ≥ 1.25× US box office, 4,933 films).
-   - Close or reconcile amendment A8 (A7 and A9 cover it).
+   - ~~Step 20~~ **done 2026-11-28:** Sorensen §12 (PR #14): Claude's "votes ≥ 50" population filter, caught by Claude Code's own red-team in the decision-statement-builder step (not by Matt, as this plan said before), fixed before the contract froze; it would drop 379 of 4,933 films, winner rate 10.8% vs 34.9%. §12b: this session's cp1252 near miss.
+   - ~~Step 13~~ **done 2026-11-28:** Sorensen §13 + `report/appendix_preparation_log.csv` (PR #14).
+   - ~~Steps 11 and 12~~ **done 2026-11-28:** Sorensen §14 (PR #14).
+   - ~~Restore the "ask before acting" rule in `CLAUDE.md`~~ dropped by Matt, 2026-11-28.
+   - ~~Direction section~~ **updated 2026-11-28** (current contract: A6/A7/A9, 4,933 films; A8 noted as never adopted).
+   - ~~Amendment A8~~ **closed 2026-11-28:** marked NOT ADOPTED in `A10_contract_amendments_PROPOSED.md` (A6, A7, A9 cover it).
    - Unlogged AI transcripts on Matt's machine: `4197a19c…`, `c08f31b6…` (11/24), `1603a6c0…`, `8b91e2a8…` (11/24, Repos folder), `cef042d7…` (11/28 morning). Check each is A10; export and add rows.
    - Old branch `matt/integrate-cleaning-rules` (2 local commits) and the stash: review, then keep or delete.
 5. **Promote §6–11 to master** (§5c onward) by PR once #14 is reviewed.
@@ -94,11 +94,16 @@ Don't use **File → Open Recent** or double-click workspace files. Always use *
 6. List the files written. A Claude-written summary never replaces a transcript.
 
 ## Direction
-*Agreed 2026-11-17; details in `report/A10_purpose_contract_FROZEN_2026-11-17.md`.*
-- Pre-release profitability screen, predictive path with explanatory layer. Decision owner: financier/streamer acquisitions head (flag / review / pass), financing stage.
-- Outcome: money-loser = revenue < 2.5× budget (sensitivity 1×/2×/3×). Focal factor: director prior track record. Capacity: top 20%.
-- Population: budget ≥ $1M, revenue > 0, released 2000–2023 → 5,766 films (train 2000–15: 4,145 / test 2016–19: 1,086 / stress 2020–23: 535).
-- Data: `TMDB_movie_dataset_v11.csv` (1.54M rows; ODC-By 1.0), `rotten_tomatoes_movies.csv` (143,258 rows; CC0), `rotten_tomatoes_movie_reviews.csv` (1.44M reviews; CC0). Title + year(±1) + runtime join: 83% of 2000–2023 usable films matched 1:1. RT boxOffice vs TMDB revenue Spearman 0.895.
+*Contract frozen 2026-11-17 (`A10_purpose_contract_FROZEN_2026-11-17.md`); amendments A1–A7 agreed 2026-11-24 and A9 2026-11-27 (Tanner and Matt). Where an amendment conflicts with the frozen text, the amendment wins. A8 (Matt's 2026-11-24 draft: studio release review, worldwide 2.5×) was never adopted; A6, A7 and A9 cover the same ground. Updated 2026-11-28.*
+- **Decision:** before release (A6), rank each year's films and give the **20% most likely to be winners** priority review (A9); every film still gets standard review. Owner: a co-financier's Head of Acquisitions (stand-in role, no stakeholder interviews). Path: predictive, with an explanatory layer (odds ratios).
+- **Label:** `winner` = **US box office ≥ 1.25 × budget** (A7, A9; sensitivity 1× and 1.5×). Replaces the frozen money-loser = worldwide revenue < 2.5× budget.
+- **Inputs:** anything the studio controls before release (A4, A6). Prohibited: box office, scores, votes, popularity, all reviews (including pre-release), keywords as inputs.
+- **Population (A7):** released in the US (has US box office), budget ≥ $1M, revenue > 0, 2000–2023, after the `01_clean` rules → **4,933 films**: train 2000–15: 3,708 / test 2016–19: 855 / stress 2020–23: 370 (A5); 33.0% winners.
+- **Evidence standard (A9):** beat baseline (b) (genre × budget tier) by ≥ 5 points of winners caught in the top 20%, bootstrap 95% CI excluding 0.
+- **Focal factor:** director track record (earlier films only). Result: **S2 triggered, null finding** (Sorensen §8).
+- **Model (locked):** logistic regression, 12 features (master §4f). Test 2016–19: 45.1% of winners caught vs 32.2% (+12.8 pts, CI +7.7 to +17.5), AUC 0.831. Stress 2020–23: +17.3 pts; predicted chances 18 pts high.
+- **Verdict (draft, Sorensen §10):** pilot (shadow, broad slate) / satisfice (studio-only slate) / stop the director claim.
+- **Data:** TMDB (Kaggle, 1.54M titles), Rotten Tomatoes movies and reviews (two Kaggle sets: andrezaza and stefanoleone992), The Numbers, Box Office Mojo, Wikidata snapshots (financials 2026-11-21, people 2026-11-24). Assembled by `00_build` and cleaned by `01_clean` (Tanner) into `films_clean.csv`; licenses and access dates in the README file inventory and Data Receipt.
 - Optional, not obtained: TMDB credits file (actor star power).
 
 ## Plan and status
@@ -117,11 +122,11 @@ Don't use **File → Open Recent** or double-click workspace files. Always use *
 - [x] 8. Data Receipt COMPLETE 2026-11-18 (notebook §2, Run All saved): receipt table, SHA-256 fingerprints, grain check (TMDB 1,019 conflicting dup ids), zero-as-missing budget/revenue, date coverage, population funnel. 43.6% of budget ≥ $1M films lack revenue → S4 triggered. Disposition: FIT WITH CONDITIONS. Rights: academic use only; don't reproduce review text beyond short excerpts; credit TMDB (ODC-By).
 - [x] 9. All-field univariate profile COMPLETE 2026-11-18 (notebook §3, Run All saved): all 51 fields plus derived measures, profiled on the 5,766-film population (label by period), RT files whole. 66 flags in register §3i; 12 dispositions approved by Matt (§3k); gate CONTINUE. Key findings: 64.6% losers at 2.5× (capture ceiling ≈ 31% at 20% capacity); revenue entry errors (24 films < $1K, 244 < $100K); 6 possible double-id pairs; 66% of companies have one film (sparse track record).
 - [x] 10. Join COMPLETE 2026-11-19 (notebook §4, Run All saved): title + year ±1 + runtime, 1:1, plus rule 2b (streaming-only RT date later than release, runtime within 5 min; added after first pass, documented). 4,673 / 5,766 matched (81.0%). Hand-check by Matt: 0 / 50 random wrong (95% CI 0–7%) → **S3 not triggered**; rule 2b 0 / 11 wrong. Match rate 58% for $1–5M vs 91% for $60M+ → "director unknown" indicator needed. **New label risk:** 396 matched films (10.3%) have TMDB revenue = RT domestic (87% labelled losers vs 57%) → step 12.
-- [~] 11. Test early-review hypothesis (RT reviews dated before release?). Not done as a formal step; Tanner's reviews side study (`Edwards-A10-reviews.ipynb`) covers reviews vs return. Reviews are post-release and excluded from the model (A6). Write up or note in report.
-- [~] 12. Readiness gate (go / narrow), including S4 check via RT boxOffice on revenue-missing films. Effectively GO via Tanner's unified dataset (The Numbers, Box Office Mojo, Wikidata fill revenue gaps) and amendments A1–A7 (11/24); no formal gate written.
+- [x] 11. Early-review hypothesis: Sorensen §14a (PR #14, 2026-11-28, training years). 25.4% of critic reviews predate the US release, median 2 days early; AUC 0.59; rejected as an input (A6: not studio-controlled; arrives days before opening). FEATURE_IDEAS entry added.
+- [x] 12. Readiness gate: Sorensen §14b (PR #14, 2026-11-28, written after the fact). GO, narrowed. S4 skew confirmed (922 films with no US box office: 0.49× worldwide vs 1.68×); remedy = restrict the claim (A7).
 
 **Phase 3: Preparation (Nov 21–23) → 8 pts**
-- [~] 13. Cleaning ledger (Ch 7): $1–2 budgets, dup ids, placeholder dates, exclusions, row counts. Rules built by Tanner in `01_clean_dataset.ipynb` (C1–C18, exclusion and fill rules), reported in master §3; the ledger appendix still needs writing.
+- [x] 13. Cleaning ledger (Ch 7): Sorensen §13 (PR #14, 2026-11-28): 15 rules in the textbook's Data Preparation Log columns, counts computed from `films_clean.csv`, saved to `report/appendix_preparation_log.csv`; reconciliation 6,839 → 4,933. Rules built by Tanner in `00_build` / `01_clean`.
 - [x] 14. Features with time-order discipline (director/company track record from prior films only, release month, genre…). Tanner, 11/26 (`01_clean` §12b; master §3f).
 - [x] 15. Reconciliation raw→final + one sensitivity check. Funnel in master §3d (Tanner); sensitivity checks Sorensen §6 (Matt, 11/28, PR #14); independent population rebuild in Appendix D (§11 D1) found the budget-floor gap (Handoff).
 
@@ -130,7 +135,7 @@ Don't use **File → Open Recent** or double-click workspace files. Always use *
 - [x] 17. Baseline first (genre × budget-tier rule). Tanner, 11/26 (master §4b).
 - [x] 18. 1–2 models (logistic; optional tree). Tanner, 11/26–27: five model types compared; logistic regression final, XGBoost challenger (master §4c–4f). Promoted to master by Matt 11/28 (PR #11).
 - [x] 19. Explanatory layer with intervals. Tanner, 11/27: odds ratios with 95% CIs, likelihood-ratio and AIC tests (master §4d, §4f).
-- [~] 20. Capture one material AI correction (error, catch, fix). Candidates: Claude's "votes ≥ 50" post-release filter (Matt caught it, step 6); the blank-data leak (Tanner). Write-up pending.
+- [x] 20. Capture one material AI correction (error, catch, fix): Sorensen §12 (PR #14). Claude's "votes ≥ 50" post-release population filter, self-caught in the step 6 red-team; impact measured (379 films, winner rate 10.8% vs 34.9%). Near miss in §12b.
 
 **Thanksgiving buffer (Nov 26–29):** light; fresh Run all, catch up
 
