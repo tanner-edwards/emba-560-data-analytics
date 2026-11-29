@@ -11,7 +11,7 @@ Contents: [Handoff](#handoff) · [Session procedure](#session-procedure) · [Dir
 
 **Where we are**
 - Model **locked**: logistic regression, 12 features (`A10-master.ipynb` §4f). Label `winner` = US box office ≥ 1.25× budget (A7, A9); top 20% each year get priority review.
-- **Test 2016–19:** winners caught 45.1% vs 32.2% (+12.8 pts, CI +7.7 to +17.5); AUC 0.831. **Stress 2020–23:** +17.3 pts; chances run 18 pts high. Verdict (§10): pilot / satisfice (studio-only) / stop the director claim (S2 null finding).
+- **Test 2016–19:** winners caught 44.4% vs 32.0% (+12.4 pts, CI +7.9 to +16.5); AUC 0.829 (after the 2026-11-29 budget-floor population fix; was 45.1% vs 32.2%, +12.8, AUC 0.831). **Stress 2020–23:** +17.3 pts; chances run 18 pts high. Verdict (§10): pilot / satisfice (studio-only) / stop the director claim (S2 null finding).
 - **Done this session (all on PR #14 unless noted):**
   - **D6 confirmed by Matt:** Zootopia US gross, Along with the Gods US gross, Live by Night budget; all match (§11, `appendixD_handcheck.csv`).
   - **§8/§10 review fixes:** stop rule = under 5 pts over baseline (b) across two straight years, single-year owner review, one-year results lag; calibration limit 10 pts (set before the check); S2 sign corrected (+0.3 pts *without* director); every film still gets standard review; **group review lane** sized (new cell): ~21 extra films a year, 34 of 85 won. **Matt kept the lane at 20%.**
@@ -90,10 +90,10 @@ Don't use **File → Open Recent** or double-click workspace files. Always use *
 - **Decision:** before release (A6), rank each year's films and give the **20% most likely to be winners** priority review (A9); every film still gets standard review. Owner: a co-financier's Head of Acquisitions (stand-in role, no stakeholder interviews). Path: predictive, with an explanatory layer (odds ratios).
 - **Label:** `winner` = **US box office ≥ 1.25 × budget** (A7, A9; sensitivity 1× and 1.5×). Replaces the frozen money-loser = worldwide revenue < 2.5× budget.
 - **Inputs:** anything the studio controls before release (A4, A6). Prohibited: box office, scores, votes, popularity, all reviews (including pre-release), keywords as inputs.
-- **Population (A7):** released in the US (has US box office), budget ≥ $1M, revenue > 0, 2000–2023, after the `01_clean` rules → **4,933 films**: train 2000–15: 3,708 / test 2016–19: 855 / stress 2020–23: 370 (A5); 33.0% winners.
+- **Population (A7):** released in the US (has US box office), budget ≥ $1M, revenue > 0, 2000–2023, after the `01_clean` rules → **4,941 films** (4,933 before the 2026-11-29 budget-floor fix): train 2000–15: 3,714 / test 2016–19: 856 / stress 2020–23: 371 (A5); 33.0% winners.
 - **Evidence standard (A9):** beat baseline (b) (genre × budget tier) by ≥ 5 points of winners caught in the top 20%, bootstrap 95% CI excluding 0.
 - **Focal factor:** director track record (earlier films only). Result: **S2 triggered, null finding** (Sorensen §8).
-- **Model (locked):** logistic regression, 12 features (master §4f). Test 2016–19: 45.1% of winners caught vs 32.2% (+12.8 pts, CI +7.7 to +17.5), AUC 0.831. Stress 2020–23: +17.3 pts; predicted chances 18 pts high.
+- **Model (locked):** logistic regression, 12 features (master §4f). Test 2016–19: 44.4% of winners caught vs 32.0% (+12.4 pts, CI +7.9 to +16.5), AUC 0.829 (after the budget-floor fix). Stress 2020–23: +17.3 pts; predicted chances 18 pts high.
 - **Verdict (draft, Sorensen §10):** pilot (shadow, broad slate) / satisfice (studio-only slate) / stop the director claim.
 - **Data:** TMDB (Kaggle, 1.54M titles), Rotten Tomatoes movies and reviews (two Kaggle sets: andrezaza and stefanoleone992), The Numbers, Box Office Mojo, Wikidata snapshots (financials 2026-11-21, people 2026-11-24). Assembled by `00_build` and cleaned by `01_clean` (Tanner) into `films_clean.csv`; licenses and access dates in the README file inventory and Data Receipt.
 - Optional, not obtained: TMDB credits file (actor star power).
