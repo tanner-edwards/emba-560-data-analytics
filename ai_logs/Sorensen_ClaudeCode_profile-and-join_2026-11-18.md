@@ -4379,3 +4379,34 @@ Now exporting this session's transcript (step 4).
   "description": "Export this session transcript"
 }
 ````
+
+**Tool result** (2026-11-19T07:20:47.720Z)
+
+````
+wrote   ai_logs/Sorensen_ClaudeCode_profile-and-join_2026-11-18.md  and  ai_logs/raw/Sorensen_ClaudeCode_profile-and-join_2026-11-18.jsonl
+covers  2026-11-19T05:43:57.728Z  to  2026-11-19T07:20:44.852Z  (UTC)   user turns: 41
+````
+
+## Claude  (2026-11-19T07:20:54.869Z)
+
+The session is closed out. The transcript is exported and stays PARTIAL until the next session re-exports it to pick up this last reply.
+
+| # | Item | Done |
+|---|---|---|
+| 1 | Status | Steps 9 and 10 ticked in PLAN.md, with a dated line in the Status log. |
+| 2 | Handoff | Rewritten. Next is step 11, and the finalize command for this session is included. |
+| 3 | README | AI conversations row 5 filled in. The inventory now lists notebook §3–§4 and both `data/clean/` files. |
+| 4 | Transcript | Exported to `ai_logs/Sorensen_ClaudeCode_profile-and-join_2026-11-18.md`, with the raw copy in `ai_logs/raw/`. It runs from 05:43 to 07:20 UTC and has 41 of your messages. |
+| 5 | Reminder | **Did you use claude.ai in the browser for A10 today? If yes, paste that chat word for word into a new file in `ai_logs/`.** |
+
+**Files written this session:**
+- `PLAN.md`, `README.md`
+- `notebooks/Sorensen-A10.ipynb`: §3 (3a–3k) and §4 (4a–4e)
+- `data/clean/tmdb_rt_crosswalk.csv`, `data/clean/join_handcheck.csv` (with your answers)
+- `ai_logs/Sorensen_ClaudeCode_wrong-folder-start_2026-11-18.md`, plus its raw `.jsonl`
+- `ai_logs/Sorensen_ClaudeCode_session-procedure_2026-11-18.md`, re-exported, now FINAL
+- `ai_logs/Sorensen_ClaudeCode_profile-and-join_2026-11-18.md`, plus its raw `.jsonl`
+- Claude memory: a wrong-folder guard in A7's memory; in A10's, an update to the session-procedure note and a new notebook-editing note (close the tab before I write cells, and use Run All since there's no Restart button).
+- The executive summary, saved as a private page on your claude.ai account (not in the project folder): https://claude.ai/artifact/3tS4P4hM57G8gh3hnbGa3w
+
+Next time, open `A10_Group` with **File → Open Folder** and type **start A10 session**.

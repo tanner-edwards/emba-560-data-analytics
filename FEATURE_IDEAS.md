@@ -47,6 +47,7 @@ A running list of candidate model features for the A10 winner screen (winner = U
   - Coverage: how many usable films have franchise data from any source?
   - **Title rule (Edwards §13, 2026-11-26):** `sequel` = earlier franchise film in our data OR an installment number in the title ("2", "III", "Part 2"), accepted only with a franchise tag, an explicit installment word, or an earlier film under the base title. Adds 77 sequels (*Toy Story 3*, *Terminator 3*); added ones return 1.41× like other sequels. Remaining errors: *Super 8* accepted; some foreign sequels (*Ong Bak 2*) rejected.
   - **Pre-2000 predecessors (found 2026-11-26, Edwards §11f):** our data starts in 2000, so a sequel whose earlier films are pre-2000 looks like a first film (*Toy Story 3*, *Mission: Impossible II*). Counting earlier films only within our data undercounts sequels; use installment numbers from titles or Wikidata "follows" (P155).
+  - **Expensive late sequels (Sorensen §5d, §7c, 2026-11-28):** the frozen model's costliest misses among studio releases are big-budget late installments (*Transformers: The Last Knight* 0.60×, *X-Men: Apocalypse* 0.87×, *Cars 3* 0.87×; 2023: *Fast X*, *The Flash*, *Indiana Jones and the Dial of Destiny*). A `sequel × log_budget` interaction or `installment_number` (both known at financing) might catch fatigue. Not tested; the model is frozen, so this would be future work only.
 
 ### US / non-US production
 - **Added:** 2026-11-24 by Tanner
@@ -183,6 +184,16 @@ A running list of candidate model features for the A10 winner screen (winner = U
   - Pre-release proxies for "made for critics" that *could* be inputs: awards-season release (Oct–Dec), drama/history genre, festival premiere, a director's earlier critic scores (earlier films only).
   - Use the training years only, or all years since it's description, not modeling?
 
+### Pre-release critic reviews (early-review hypothesis, plan step 11)
+- **Added:** 2026-11-28 by Claude (from Matt's step 11 check)
+- **Status:** rejected (time order; Sorensen §14a, 2026-11-28)
+- **What:** Critic reviews dated before the film's US release, and their % fresh. Most are embargo reviews published the week of opening.
+- **Why it might predict a winner:** on training films, films with a pre-release review win 35.6% vs 16.6%, and the pre-release % fresh alone gives AUC 0.59 (films with 5+ such reviews).
+- **Possible representation:** `pre_reviews` (count), `pre_fresh` (share fresh), from `reviews_unified.csv` against `release_date`
+- **Data sources:** `review_date`, `fresh` in reviews_unified.csv; `release_date` in films_clean.csv. The file's `before_release` flag uses TMDB's date (first release anywhere) and undercounts.
+- **Time-order check:** ❌ A6 names pre-release reviews as prohibited: known before release but decided by critics, not the studio. They also arrive late (median 2 days before opening), when the release plan is mostly set.
+- **Open questions:** only useful for a different decision made the week before release (e.g. a last marketing push); listed as reopening evidence, not for this screen.
+
 ### Release-window competition (competitor budgets)
 - **Added:** 2026-11-26 by Claude (from feature-brainstorm chat)
 - **Status:** rejected (Edwards §15f: no gain, no consistent pattern inside budget tiers)
@@ -221,4 +232,34 @@ A running list of candidate model features for the A10 winner screen (winner = U
 - **Possible representation:** `faith_based` (bool) from distributor / producer names; not from TMDB keywords (banned as inputs).
 - **Data sources:** `distributor`, `production_companies`
 - **Time-order check:** OK. Distributor and producer are set before release (A6).
-- **Open questions:** Angel Studios has only 1 film in the population (*Sound of Freedom*, 2023, stress years); *His Only Son* (2023, $250K budget) is below the $1M floor and would only appear in the A2 $100K sensitivity check. A quick look (2000–15, faith keywords, description only) found a median of 0.95× and 35% winners: a few huge hits, but not a consistently better group. Too thin for the main model; maybe a sensitivity note. **Angel Studios check (2026-11-26, research agent):** 3 real features in 2000–2023: *Sound of Freedom* (in the population), *His Only Son* (under the $1M floor), and *The Shift* (Dec 2023, $6.4M budget per CNBC, $12.1M US gross ≈ 1.9×; missing because our TMDB snapshot predates its release). All three are 2021–23 (stress test), so none affect training. *After Death* (2023) has no reliable budget; The Chosen releases are TV events (correctly excluded).
+- **Open questions:** Angel Studios has only 1 film in the population (*Sound of Freedom*, 2023, stress years); *His Only Son* (2023, $250K budget) is below the $1M floor and would only appear in the A2 $100K sensitivity check. A quick look (2000–15, faith keywords, description only) found a median of 0.95× and 35% winners: a few huge hits, but not a consistently better group. Too thin for the main model; maybe a sensitivity note. **Angel Studios check (2026-11-26, research agent):** 3 real features in 2000–2023: *Sound of Freedom* (in the population), *His Only Son* (under the $1M floor), and *The Shift* (Dec 2023, $6.4M budget per CNBC, $12.1M US gross ≈ 1.9×; missing because our TMDB snapshot predates its release). All three are 2021–23 (stress test), so none affect training. *After Death* (2023) has no reliable budget; The Chosen releases are TV events (correctly excluded). **Missed by the screen (Sorensen §7c, 2026-11-28):** among 2016–19 studio releases, two of the six biggest winners the model didn't pick are faith-based: *I Can Only Imagine* (2018, Roadside/Lionsgate, 11.9×) and *Overcomer* (2019, Affirm/Sony, 6.9×). Support for revisiting the flag in future work; not testable now (model frozen).
+
+### Marketing (P&A) budget
+- **Added:** 2026-11-28 by Matt (Claude Code, Sorensen §10b)
+- **Status:** idea (no data; reopening evidence)
+- **What:** the planned prints-and-advertising spend for each film, often as large as the production budget. *Example:* a $150M tentpole with a $100M+ campaign vs a $5M horror film with a $20M campaign.
+- **Why it might predict a winner:** marketing drives opening weekend; it may separate winners from losers **among studio releases**, where the current screen adds nothing over a simple rule (Sorensen §7).
+- **Possible representation:** `pa_budget` (float), `pa_to_budget_ratio` (float)
+- **Data sources:** none in films_unified.csv; industry or internal data (problem scan #7).
+- **Time-order check:** ✅ set by the studio before release (A6), as long as it's the *planned* spend, not the final one.
+- **Open questions:** where could a credible per-film source come from? Final vs planned spend.
+
+### Script quality and development signals
+- **Added:** 2026-11-28 by Matt (Claude Code, Sorensen §10b)
+- **Status:** idea (no data; reopening evidence)
+- **What:** measures of the screenplay before production: coverage scores, appearance on industry script lists (e.g. the Black List), number of rewrites. *Example:* a Black List script vs an unranked spec script.
+- **Why it might predict a winner:** insiders judge scripts; the public-data screen can't see this, which is part of why it can't be compared with expert judgment.
+- **Possible representation:** `on_script_list` (bool), `coverage_score` (float)
+- **Data sources:** none in films_unified.csv (problem scan #8).
+- **Time-order check:** ✅ known before production; list rankings must be dated before release.
+- **Open questions:** list coverage is mostly prestige dramas, so it may say little about wide releases.
+
+### Cast star power
+- **Added:** 2026-11-28 by Matt (Claude Code, Sorensen §10b)
+- **Status:** idea (needs the TMDB credits file, not obtained)
+- **What:** the lead actors' earlier box-office track record, built like the director and company track records (earlier films only). *Example:* a lead with three prior films over 1.25× vs a first-time lead.
+- **Why it might predict a winner:** the team's original "star power" question; cast is a studio choice made before release.
+- **Possible representation:** `lead_prior_films`, `lead_prior_hit_rate`, `lead_has_history`
+- **Data sources:** TMDB credits file (optional in the Direction section, not obtained); Wikidata cast (P161) could be pulled.
+- **Time-order check:** ✅ cast is set before release; use earlier films only.
+- **Open questions:** director track record turned out to add nothing once company record is in (S2, Sorensen §8); cast may overlap with budget and distributor the same way. Names are personal: report at the feature level only (contract prohibited use 1).
