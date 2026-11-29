@@ -1,9 +1,11 @@
 # A10 Purpose Contract: proposed amendments (DRAFT)
 
-Proposed by Tanner Edwards, 2026-11-23. **All agreed by Tanner and Matt on 2026-11-24 and copied into the contract's Amendments section** (A5: keep the separate stress test). Kept as the evidence record. These are changes to `A10_purpose_contract_FROZEN_2026-11-17.md`, which was frozen by Matt alone. Each one takes effect only when Tanner and Matt both agree. Agreed items are then copied into the contract's **Amendments** section with the date and reason.
+Proposed by Tanner Edwards, 2026-11-23. **A1–A7 agreed by Tanner and Matt on 2026-11-24 and A9 on 2026-11-27, and copied into the contract's Amendments section** (A5: keep the separate stress test). **A8 (Matt's draft) was not adopted** (see its status note). Kept as the evidence record. These are changes to `A10_purpose_contract_FROZEN_2026-11-17.md`, which was frozen by Matt alone. Each one takes effect only when Tanner and Matt both agree. Agreed items are then copied into the contract's **Amendments** section with the date and reason.
 
 ## A8. Change the decision to the studio's pre-release review
-**Proposed by Matt, 2026-11-24. DRAFT, not in effect until Matt and Tanner both approve this wording.** Matt reports that Tanner agrees to the change of question.
+**Status (2026-11-28): NOT ADOPTED. Closed by Matt.** Kept as a record of the discussion. Its main ideas were adopted another way: the decision time moved to before release (A6), the outcome and population moved to US box office (A7, not A8's worldwide 2.5×), and the decision became picking likely winners (A9, not A8's money-loser review). A8's other changes (owner = the studio's release and marketing executive; value formula; rival framing) were never adopted; the contract's owner stays the co-financier's Head of Acquisitions. The table "Effect on the other proposals" below describes what A8 *would* have done and is not in force.
+
+*Original note:* **Proposed by Matt, 2026-11-24. DRAFT, not in effect until Matt and Tanner both approve this wording.** Matt reports that Tanner agrees to the change of question.
 
 **Question the model answers:** Will this movie be successful, meaning worldwide revenue of at least 2.5× its budget?
 
