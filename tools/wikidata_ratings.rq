@@ -1,0 +1,9 @@
+# Wikidata: MPA film rating (P1657) for films, looked up by TMDB id (P4947).
+# Run by tools/get_wikidata_ratings.py for films whose rating is missing in every other source.
+# Values are MPA rating items (G, PG, PG-13, R, NC-17, ...); their English label is returned.
+SELECT DISTINCT ?tmdb ?rating ?ratingLabel WHERE {
+  VALUES ?tmdb { {IDS} }
+  ?f wdt:P4947 ?tmdb ;
+     wdt:P1657 ?rating .
+  ?rating rdfs:label ?ratingLabel FILTER(LANG(?ratingLabel) = "en")
+}

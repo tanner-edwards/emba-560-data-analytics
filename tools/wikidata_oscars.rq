@@ -1,0 +1,19 @@
+# Wikidata: Academy Award nominations and wins in six main categories for films, looked up by TMDB id (P4947).
+# Run by tools/get_wikidata_oscars.py in batches; {IDS} is replaced with a VALUES list.
+# Film-side statements (the film is nominated for / received the award) and person-side statements
+# (an actor is nominated for / received the award "for work" P1686 = the film) are both collected.
+# Categories: Best Picture Q102427, Director Q103360, Actor Q103916, Actress Q103618,
+#             Supporting Actor Q106291, Supporting Actress Q106301.
+SELECT DISTINCT ?tmdb ?award ?awardLabel ?kind WHERE {
+  VALUES ?tmdb { {IDS} }
+  VALUES ?award { wd:Q102427 wd:Q103360 wd:Q103916 wd:Q103618 wd:Q106291 wd:Q106301 }
+  ?f wdt:P4947 ?tmdb .
+  {
+    { ?f p:P1411/ps:P1411 ?award . BIND("nominated" AS ?kind) }
+    UNION { ?f p:P166/ps:P166 ?award . BIND("won" AS ?kind) }
+  } UNION {
+    { ?person p:P1411 ?s1 . ?s1 ps:P1411 ?award ; pq:P1686 ?f . BIND("nominated" AS ?kind) }
+    UNION { ?person p:P166 ?s2 . ?s2 ps:P166 ?award ; pq:P1686 ?f . BIND("won" AS ?kind) }
+  }
+  ?award rdfs:label ?awardLabel FILTER(LANG(?awardLabel) = "en")
+}

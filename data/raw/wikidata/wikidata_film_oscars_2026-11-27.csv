@@ -1,0 +1,858 @@
+tmdb_id,award,awardLabel,kind
+19995,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+44214,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+121,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+122,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+98,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+16869,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+424694,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+49047,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+120,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+98,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+122,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+14160,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+10193,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+1422,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+1422,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+44214,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+16869,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+49047,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+120,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+1422,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+122,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+19995,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+122,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+49047,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+1422,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+98,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+350,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+38,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+22,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+49047,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+44214,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+155,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+44214,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,won
+98,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+155,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+424694,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+98,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+1422,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+424694,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+27205,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+4922,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+76341,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+398818,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+120,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+98,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+640,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+4922,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+76341,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+4922,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+398818,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+16869,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+16869,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+4922,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+120467,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+76203,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+68718,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+6977,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+120467,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+76203,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+6977,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+6977,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+6977,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+76203,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+76203,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+6977,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+76203,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+68718,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+68718,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+6977,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+76203,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+76203,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,won
+152601,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+37799,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+82693,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+37799,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+82693,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+82693,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+82693,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,won
+37799,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+82693,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+82693,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+273248,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+82693,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+87827,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+106646,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+332562,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+205596,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+87827,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+106646,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+205596,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+87827,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+332562,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+106646,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+205596,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+332562,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+332562,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+106646,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+205596,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+244786,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+286217,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+324786,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+324786,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+286217,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+324786,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+244786,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+244786,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+194662,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+284054,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+419430,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+530915,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+475557,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+313369,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+194662,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+313369,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+194662,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+419430,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+313369,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+194662,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+530915,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+475557,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+313369,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+313369,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,won
+313369,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+194662,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+419430,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+475557,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+475557,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+194662,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+194662,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+496243,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+399055,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+190859,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+281957,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+329865,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+496243,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+466272,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+374720,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+399055,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+281957,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+281957,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+374720,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+329865,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+466272,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+399055,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+496243,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+399055,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+210577,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+399055,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+190859,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+281957,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+281957,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+466272,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+399055,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+281957,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+466272,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+466272,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+399055,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+423,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+453,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+70,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+438631,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+68734,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+17654,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+12405,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+359940,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+381284,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+76600,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+423,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+453,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+70,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+453,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+70,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+423,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+12405,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+453,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+70,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+68734,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+12405,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+12405,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+4348,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+641,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+70,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,won
+359940,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+70,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+359940,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,won
+423,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+423,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+1402,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+359940,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+5915,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+68734,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+70,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+8358,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+453,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+359940,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+70,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+70,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+381284,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+453,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+453,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,won
+50014,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+50014,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+50014,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+50014,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,won
+45269,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+646380,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+45269,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+45269,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+45269,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+45269,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+45269,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+45269,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+45269,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+318846,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+391713,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+266856,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+487558,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+264644,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+318846,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+391713,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+264644,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+487558,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+391713,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+266856,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+264644,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+264644,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,won
+266856,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+266856,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+318846,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+391713,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+152532,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+314365,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+490132,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+314365,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+314365,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+490132,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+152532,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+152532,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+152532,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+314365,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+487558,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+490132,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+490132,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+152532,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+490132,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+314365,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+361743,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+515001,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+340666,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+515001,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+153,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+7326,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+142,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+3131,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+7345,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+22881,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+322,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+773,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+59436,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+142,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+59436,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+598,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+142,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+3131,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+7345,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+1018,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+322,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+153,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+7326,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+7326,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+22881,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+22881,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,won
+7345,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+3131,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+7345,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+142,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+322,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+1372,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+153,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+322,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+322,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+142,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+773,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+7446,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+773,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+1372,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+616,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+322,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+142,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+773,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+322,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+44115,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+44826,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+44826,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+44115,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+312221,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+65754,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+87502,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+359724,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+80278,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+109424,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+109424,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+492188,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+334543,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+296098,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+492188,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+306819,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+492188,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+334543,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+296098,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+296098,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+334543,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+306819,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+492188,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,won
+306819,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,won
+492188,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+168672,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+168672,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+168672,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+168672,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+168672,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+168672,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+398978,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+376867,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+331482,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+376867,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+376867,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+398978,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+331482,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+334533,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+376867,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+376867,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+398978,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+376867,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+331482,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+60308,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+2567,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+82695,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+2567,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+855,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+2567,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+2034,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+634,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+2034,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+82695,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+7980,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+60308,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+1538,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+2567,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+2034,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+82695,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+2567,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+4982,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+2567,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,won
+82695,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,won
+12162,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+44264,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+375262,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+12162,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+44264,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+375262,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,won
+12162,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+60308,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+12162,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+375262,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+375262,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+12162,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+44264,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+44264,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+375262,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+85350,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+399404,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+85350,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+13885,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+399404,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+399404,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+23168,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+389015,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+85350,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+389015,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+85350,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+85350,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,won
+389015,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,won
+334541,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+334541,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+334541,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+334541,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+334541,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+334541,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+545611,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+346698,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+545611,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+545611,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+545611,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+545611,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,won
+545611,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+545611,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+545611,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+346698,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+545611,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,won
+545611,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+346698,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+446354,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+446354,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+505642,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+4347,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+824,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+72976,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+72976,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+824,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+71,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+3580,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+72976,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+72976,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+22954,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+22954,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+4148,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+72976,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+72976,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+4347,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+71,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+205587,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+55721,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+872585,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+45317,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+872585,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+45317,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+872585,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+872585,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+321697,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+872585,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+872585,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+45317,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+872585,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+872585,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+45317,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+45317,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+321697,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+872585,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+45317,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,won
+97630,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+97630,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+59440,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+426426,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+426426,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+426426,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+426426,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+338766,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+274479,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+338766,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+224141,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+57212,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+866,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+392,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+146,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+1164,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+1640,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+146,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+1640,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+1164,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+1640,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+46705,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+2252,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+392,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+12163,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+866,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+1640,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+59,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+2288,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+4147,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+392,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+12163,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+1164,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+2288,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+22947,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+5038,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+5038,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,won
+22947,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+22947,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+22947,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+429197,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+429197,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+429197,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+429197,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+4771,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+429197,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+74643,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+74643,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+74643,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+74643,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+284293,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+160588,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+284293,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,won
+160588,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,won
+74643,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+74643,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+160588,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+74643,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+258480,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+785084,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+785084,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+258480,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+785084,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+400617,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+167073,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+400617,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+167073,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+400617,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+400617,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+8055,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+462,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+581734,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+8619,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+581734,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+8055,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+462,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+8619,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+462,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+69,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+205,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+69,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+8055,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+581734,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+69,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,won
+462,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,won
+581734,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+49517,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+8055,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,won
+470,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+581734,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,won
+462,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+205,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+470,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+786,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+68722,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+68722,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+68722,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+65057,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+8967,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+65057,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+8967,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+393457,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+65057,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+393457,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+393457,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+614934,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+393457,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,won
+614934,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+394117,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+600583,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+556984,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+600583,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+600583,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+600583,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+600583,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+600583,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+582014,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+597208,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+600354,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+580175,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+582014,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+582014,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+525661,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+600354,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+600354,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+556984,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+600354,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+525661,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+1574,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+612,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+1574,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+612,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+1574,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+504,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,won
+504,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+1574,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+2757,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+1574,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+2757,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+2757,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+4512,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+10139,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+1574,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+2757,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+1574,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,won
+10139,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+10950,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+10139,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+10139,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+10139,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+87492,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+87492,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+87492,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+376866,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+228970,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+228970,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+674324,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+502033,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+614917,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+273895,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+674324,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+674324,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+502033,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+674324,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+502033,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+674324,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+292011,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+614917,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+614917,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+446791,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+614917,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+1251,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+1900,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+12573,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+1677,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+1900,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,won
+1251,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+1900,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+1677,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+1677,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+1677,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+1523,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+1360,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+1523,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+1900,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+1900,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+921,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+24803,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+64685,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+64685,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+804095,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+804095,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+804095,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+804095,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+718032,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+776503,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+776503,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,won
+718032,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+776503,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+776503,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+590,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+4566,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+4566,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+25793,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+129670,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+590,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+590,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,won
+590,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+219,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+25793,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+25793,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+129670,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+4566,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+14359,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+2289,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+129670,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+4566,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+590,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+14359,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+14359,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+590,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+4566,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,won
+4566,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+129670,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+25793,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+2289,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+25793,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,won
+2289,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,won
+39013,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+39013,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+8489,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+8489,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+39013,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+71688,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+71688,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,won
+519010,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+497828,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+497828,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+337674,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+39781,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+398,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+398,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+440298,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+6964,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+398,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+398,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+39781,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+1407,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+9829,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+1407,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,won
+398,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+86837,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+1985,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+11023,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+39781,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+6538,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+1985,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,won
+501907,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+86837,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+86837,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+2251,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+152737,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+152737,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+614560,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+614560,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+294016,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+614560,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+614560,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+9675,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+9675,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+315664,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+9675,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+9675,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+205220,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+205220,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+34653,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+615643,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+615643,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+615643,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+615643,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+615643,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,won
+583406,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+511809,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+511809,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+716612,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+583406,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+583406,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+511809,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,won
+511809,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+1165,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+24684,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+1165,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+24684,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+4517,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+64,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+1165,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+1165,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,won
+414425,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+231,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+231,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+777270,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+777270,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+777270,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+777270,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+75900,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+413362,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+75900,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+401847,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+401847,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+5279,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+2013,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+5279,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+2755,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+2755,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+5279,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+84175,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+84175,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+84175,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+465914,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+465914,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,won
+45958,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+11499,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+11499,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+11499,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+491283,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+491283,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,won
+3291,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+3291,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+1365,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+25196,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+1365,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,won
+25196,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,won
+3291,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+25196,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+1440,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+1125,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+1440,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+1125,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,won
+1125,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+6973,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+221902,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+55347,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+55347,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+817758,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+817758,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+817758,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+339419,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+4464,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+1259,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+1259,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+44629,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+506528,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+592984,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+11093,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+11826,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+11093,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+3902,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+10712,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+27585,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+9701,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+10876,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+9701,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+10197,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+14976,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+10873,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+113947,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+11184,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+546,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+73873,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+12473,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+73873,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+28089,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+11109,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+11109,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+1088,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+8272,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+436,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+10476,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+1999,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+1999,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+10183,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+8198,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+1999,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+12509,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+1999,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+12509,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+12509,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,won
+14295,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+760099,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+10744,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+11889,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+55720,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+1919,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+10773,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+11889,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+11889,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,won
+11889,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+1444,http://www.wikidata.org/entity/Q106301,Academy Award for Best Supporting Actress,nominated
+36811,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+36811,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+6521,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+6521,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+666277,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+13771,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+18701,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+792307,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+466420,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+1056360,http://www.wikidata.org/entity/Q102427,Academy Award for Best Picture,nominated
+466420,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+792307,http://www.wikidata.org/entity/Q103360,Academy Award for Best Director,nominated
+466420,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+792307,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,won
+792307,http://www.wikidata.org/entity/Q103618,Academy Award for Best Actress,nominated
+466420,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+1056360,http://www.wikidata.org/entity/Q103916,Academy Award for Best Actor,nominated
+792307,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
+1056360,http://www.wikidata.org/entity/Q106291,Academy Award for Best Supporting Actor,nominated
