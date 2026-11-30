@@ -10,6 +10,7 @@ export function Layout() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
           <Link to="/" className="flex items-center gap-3 font-heading text-4xl leading-none tracking-wide"><span className="logo-lamp" aria-hidden />Greenlight</Link>
           <nav className="flex gap-4 text-sm">
+            <NavLink to="/explore" className={nav}>Explore the data</NavLink>
             <NavLink to="/build" className={nav}>Build a movie</NavLink>
             <NavLink to="/coming-soon" className={nav}>Coming soon</NavLink>
           </nav>
