@@ -13,6 +13,7 @@ export function Layout() {
             <NavLink to="/explore" className={nav}>Explore the data</NavLink>
             <NavLink to="/build" className={nav}>Build a movie</NavLink>
             <NavLink to="/coming-soon" className={nav}>Coming soon</NavLink>
+            <NavLink to="/worth-or-money" className={nav}>Worth or money</NavLink>
           </nav>
           <div className="w-full sm:ml-auto sm:w-auto sm:flex-1 sm:max-w-md"><SearchBox /></div>
         </div>

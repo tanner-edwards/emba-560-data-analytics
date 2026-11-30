@@ -7,6 +7,7 @@ import { BuildPage } from "@/pages/BuildPage"
 import { HomePage } from "@/pages/HomePage"
 import { MoviePage } from "@/pages/MoviePage"
 
+const SliderPage = lazy(() => import("@/pages/SliderPage").then((m) => ({ default: m.SliderPage })))
 const ExplorePage = lazy(() => import("@/pages/ExplorePage").then((m) => ({ default: m.ExplorePage })))
 
 export default function App() {
@@ -19,6 +20,7 @@ export default function App() {
             <Route path="movie/:id" element={<MoviePage />} />
             <Route path="build" element={<BuildPage />} />
             <Route path="explore" element={<Suspense fallback={<p className="text-muted-foreground">Loading charts…</p>}><ExplorePage /></Suspense>} />
+            <Route path="worth-or-money" element={<Suspense fallback={<p className="text-muted-foreground">Loading…</p>}><SliderPage /></Suspense>} />
             <Route path="coming-soon" element={<ComingSoonPage />} />
             <Route path="*" element={<p>Nothing showing on this screen. Try the search.</p>} />
           </Route>
