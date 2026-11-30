@@ -106,7 +106,7 @@ export function BuildPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-heading text-3xl font-bold">Build a movie</h1>
+        <h1 className="font-heading text-5xl leading-none">Build a movie</h1>
         <p className="text-muted-foreground">{start.title ? <>Starting from <b>{start.title}</b>. Change anything and watch the chance move.</> : "Pick the ingredients and see your chance of a winner."}</p>
       </div>
 

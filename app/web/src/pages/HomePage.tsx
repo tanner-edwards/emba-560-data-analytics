@@ -15,7 +15,7 @@ export function HomePage() {
   return (
     <div className="space-y-8">
       <section className="space-y-3 py-6">
-        <h1 className="font-heading text-4xl font-bold sm:text-5xl">Which movies will be winners?</h1>
+        <h1 className="font-heading text-6xl leading-none sm:text-7xl">Which movies will be winners?</h1>
         <p className="max-w-2xl text-lg text-muted-foreground">
           We built a model that picks likely box-office winners (US gross of at least 1.25× budget) using only what a studio knows before release.
           Search any movie, or build your own.
@@ -23,7 +23,7 @@ export function HomePage() {
         <Link to="/build" className={buttonVariants({ size: "lg" })}>Build a movie</Link>
       </section>
       <section>
-        <h2 className="mb-3 font-heading text-xl font-semibold">Movies that fooled the model</h2>
+        <h2 className="mb-3 font-heading text-3xl">Movies that fooled the model</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {surprises.map((f) => (
             <Link key={f.uid} to={`/movie/${f.id}`}>

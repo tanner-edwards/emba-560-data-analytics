@@ -64,7 +64,7 @@ export function MoviePage() {
         <div className="relative flex flex-col gap-6 p-5 sm:flex-row sm:p-8">
           {poster ? <img src={poster} alt={`${title} poster`} className="w-40 self-start rounded-xl shadow-xl sm:w-56" /> : <Skeleton className="h-60 w-40 sm:h-84 sm:w-56" />}
           <div className="flex-1 space-y-3">
-            <h1 className="font-heading text-3xl font-bold sm:text-4xl">{title ?? <Skeleton className="h-9 w-64" />} <span className="font-normal text-muted-foreground">{year}</span></h1>
+            <h1 className="font-heading text-5xl leading-none sm:text-6xl">{title ?? <Skeleton className="h-9 w-64" />} <span className="font-normal text-muted-foreground">{year}</span></h1>
             {tm?.tagline && <p className="italic text-muted-foreground">{tm.tagline}</p>}
             <div className="flex flex-wrap gap-2">
               {film ? <Badge variant="secondary">In our data</Badge> : <Badge variant="outline">Not in our dataset</Badge>}
@@ -126,7 +126,7 @@ export function MoviePage() {
 
       {cast.length > 0 && (
         <section>
-          <h2 className="mb-3 font-heading text-lg font-semibold">Cast <span className="text-sm font-normal text-muted-foreground">(for fun; the model doesn't use cast)</span></h2>
+          <h2 className="mb-3 font-heading text-3xl">Cast <span className="text-sm font-normal text-muted-foreground">(for fun; the model doesn't use cast)</span></h2>
           <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
             {cast.map((c) => (
               <div key={c.name} className="text-center text-xs">
