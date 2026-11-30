@@ -147,3 +147,8 @@
 .signal .lamp[data-on="red"] { background: var(--signal-red); box-shadow: 0 0 14px 2px color-mix(in oklch, var(--signal-red) 70%, transparent); }
 .signal .lamp[data-on="amber"] { background: var(--signal-amber); box-shadow: 0 0 14px 2px color-mix(in oklch, var(--signal-amber) 70%, transparent); }
 .signal .lamp[data-on="green"] { background: var(--signal-green); box-shadow: 0 0 16px 3px color-mix(in oklch, var(--signal-green) 75%, transparent); }
+
+/* Logo: one big glowing green traffic-light lens */
+.logo-lamp { position: relative; width: 30px; height: 30px; border-radius: 999px; flex: none;
+  background: radial-gradient(circle at 35% 32%, oklch(0.97 0.08 150) 0 12%, var(--signal-green) 45%, oklch(0.45 0.16 150) 100%);
+  box-shadow: 0 0 0 3px oklch(0.09 0.005 260), 0 0 0 4px oklch(1 0 0 / 10%), 0 0 18px 4px color-mix(in oklch, var(--signal-green) 70%, transparent), 0 0 44px 10px color-mix(in oklch, var(--signal-green) 30%, transparent); }

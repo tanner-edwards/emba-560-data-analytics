@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router-dom"
 import { ChanceMeter } from "@/components/ChanceMeter"
+import { ReturnMeter } from "@/components/ReturnMeter"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
-import { money, times } from "@/lib/format"
+import { money } from "@/lib/format"
 import { hasTmdbKey, img, movieDetails, type MovieDetails } from "@/lib/tmdb"
 import { useData } from "@/lib/useData"
 import { inputsFromTmdb, type Prepared } from "@/model/inputs"
@@ -62,12 +63,12 @@ export function MoviePage() {
       <section className="relative overflow-hidden rounded-2xl border">
         {tm?.backdrop_path && <img src={img(tm.backdrop_path, "w1280")} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />}
         <div className="relative flex flex-col gap-6 p-5 sm:flex-row sm:p-8">
-          {poster ? <img src={poster} alt={`${title} poster`} className="w-40 self-start rounded-xl shadow-xl sm:w-56" /> : <Skeleton className="h-60 w-40 sm:h-84 sm:w-56" />}
+          {/* The backdrop replaces the poster; the poster only shows when TMDB has no backdrop (or no key). */}
+          {poster && (hasTmdbKey ? tm != null && !tm.backdrop_path : true) && <img src={poster} alt={`${title} poster`} className="w-40 self-start rounded-xl shadow-xl sm:w-56" />}
           <div className="flex-1 space-y-3">
             <h1 className="font-heading text-5xl leading-none sm:text-6xl">{title ?? <Skeleton className="h-9 w-64" />} <span className="font-normal text-muted-foreground">{year}</span></h1>
             {tm?.tagline && <p className="italic text-muted-foreground">{tm.tagline}</p>}
             <div className="flex flex-wrap gap-2">
-              {film ? <Badge variant="secondary">In our data</Badge> : <Badge variant="outline">Not in our dataset</Badge>}
               {(tm?.genres.map((g) => g.name) ?? film?.genres?.split(", ") ?? []).map((g) => <Badge key={g} variant="outline">{g}</Badge>)}
               {film?.rating && <Badge variant="outline">{film.rating}</Badge>}
             </div>
@@ -82,22 +83,23 @@ export function MoviePage() {
 
       {film && (
         <Card>
-          <CardContent className="grid gap-6 sm:grid-cols-[1.2fr_2fr]">
-            <ChanceMeter chance={film.chance} label={film.chanceSrc === "oof" ? "What the model gave it" : "Model's chance"} />
-            <div className="space-y-4">
-              {s && (
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className={`rounded-full px-3 py-1 text-sm font-medium ${TONE[s.tone]}`}>{s.label}</span>
-                  <span className="text-lg">{s.phrase}</span>
-                </div>
-              )}
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-                <Stat label="Budget" value={money(film.budget)} />
-                <Stat label="US box office" value={money(film.gross)} />
-                <Stat label="Return" value={times(film.mult)} hint="US gross ÷ budget" />
-                <Stat label="Winner?" value={film.winner == null ? "—" : film.winner ? "Yes" : "No"} hint="≥ 1.25× budget" />
+          <CardContent className="space-y-6">
+            <div className="grid gap-6 sm:grid-cols-2">
+              <ChanceMeter chance={film.chance} label={film.chanceSrc === "oof" ? "What the model gave it" : "Model's chance"} />
+              {film.mult != null ? <ReturnMeter mult={film.mult} /> : <p className="self-center text-sm text-muted-foreground">No US box office in our data, so we can't say how it actually did.</p>}
+            </div>
+            {s && (
+              <div className="flex flex-wrap items-center gap-3">
+                <span className={`rounded-full px-3 py-1 text-sm font-medium ${TONE[s.tone]}`}>{s.label}</span>
+                <span className="text-lg">{s.phrase}</span>
               </div>
-              {!film.inPop && <p className="text-xs text-muted-foreground">No US box office in our data, so we can't say how it actually did.</p>}
+            )}
+            <div className="grid max-w-md grid-cols-2 gap-4">
+              <Stat label="Budget" value={money(film.budget)} />
+              <Stat label="US box office" value={money(film.gross)} />
+            </div>
+            <div className="space-y-2">
+              <Badge variant="secondary">In our data</Badge>
               {film.chanceSrc === "oof" && <p className="text-xs text-muted-foreground">Honest prediction: scored by a version of the model that never saw this film.</p>}
             </div>
           </CardContent>
@@ -109,6 +111,7 @@ export function MoviePage() {
           <CardContent className="grid gap-6 sm:grid-cols-[1.2fr_2fr]">
             {liveChance != null ? <ChanceMeter chance={liveChance} /> : <Skeleton className="h-24" />}
             <div className="space-y-3 text-sm">
+              <Badge variant="outline">Not in our dataset</Badge>
               <p>This film isn't in our 2000–2023 data, so we built its inputs from TMDB.</p>
               {prep && (
                 <ul className="space-y-1 text-muted-foreground">
