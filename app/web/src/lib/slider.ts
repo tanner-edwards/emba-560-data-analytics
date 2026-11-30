@@ -13,6 +13,10 @@ export type SliderData = {
   worth_model: FlatModel; money_model: FlatModel
   fixed: FlatInputs; directors: Record<string, FlatInputs>
   recipes: Recipe[]; real_keys: (string | number | null)[][]
+  /** Parallel to real_keys: [title, year, TMDB id, winner + worth seeing (0-2), US multiple] */
+  real_films: [string, number, number | null, number, number | null][]
+  /** Parallel to real_keys: [creative type, source, distributor, sequel, director level] */
+  real_more: [string, string, string, number, string][]
   options: Record<"primary_genre" | "mpaa_rating" | "creative_type" | "source_group" | "distributor_group", string[]>
 }
 
@@ -37,10 +41,38 @@ export function scoreMix(d: SliderData, mix: Mix, director: string) {
   return { worth: scoreFlat(d.worth_model, x), money: scoreFlat(d.money_model, x) }
 }
 
-/** How many real wide releases share all 5 recipe parts (genre, rating, budget tier, runtime band, month). */
-export function backing(d: SliderData, mix: Mix) {
+export type RealFilm = { title: string; year: number; id: number | null; mult: number | null }
+
+/** Real wide releases sharing all 5 recipe parts (genre, rating, budget tier, runtime band, month), best first like the notebook. */
+export function matches(d: SliderData, mix: Mix): RealFilm[] {
   const k = [mix.primary_genre, mix.mpaa_rating, budgetTier(mix.fin_budget), runtimeBand(mix.runtime_min), mix.release_month]
-  return d.real_keys.filter((r) => r.every((v, i) => v === k[i])).length
+  const out: { f: RealFilm; both: number }[] = []
+  d.real_keys.forEach((r, i) => {
+    if (!r.every((v, j) => v === k[j])) return
+    const [title, year, id, both, mult] = d.real_films[i]
+    out.push({ f: { title, year, id, mult }, both })
+  })
+  return out.sort((a, b) => b.both - a.both || (b.f.mult ?? 0) - (a.f.mult ?? 0)).map((x) => x.f)
+}
+
+export const backing = (d: SliderData, mix: Mix) => matches(d, mix).length
+
+export type CloseFilm = RealFilm & { match: number }
+
+/**
+ * Every real film scored by how many of the page's 10 factors it shares (genre, rating, budget size, runtime band,
+ * month, kind of story, source, distributor, sequel, director level), closest first.
+ */
+export function closest(d: SliderData, mix: Mix, director: string): CloseFilm[] {
+  const k = [mix.primary_genre, mix.mpaa_rating, budgetTier(mix.fin_budget), runtimeBand(mix.runtime_min), mix.release_month]
+  const more = [mix.creative_type, mix.source_group, mix.distributor_group, mix.sequel, director]
+  const out = d.real_keys.map((r, i) => {
+    const hits = r.filter((v, j) => v === k[j]).length + d.real_more[i].filter((v, j) => v === more[j]).length
+    const [title, year, id, both, mult] = d.real_films[i]
+    return { title, year, id, mult, match: hits / 10, both }
+  })
+  return out.sort((a, b) => b.match - a.match || b.both - a.both || (b.mult ?? 0) - (a.mult ?? 0))
+    .map(({ both: _both, ...f }) => f)
 }
 
 export const mixOf = (r: Recipe): Mix => ({

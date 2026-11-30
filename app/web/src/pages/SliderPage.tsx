@@ -5,8 +5,8 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
-import { money, pct } from "@/lib/format"
-import { backing, lean, loadSlider, mixOf, pickRecipe, sameMix, scoreMix, type Mix, type Recipe, type SliderData } from "@/lib/slider"
+import { money, pct, times } from "@/lib/format"
+import { backing, closest, lean, loadSlider, mixOf, pickRecipe, sameMix, scoreMix, type Mix, type Recipe, type SliderData } from "@/lib/slider"
 import { img } from "@/lib/tmdb"
 import { useData } from "@/lib/useData"
 
@@ -24,16 +24,6 @@ function Pick({ value, options, onChange, show = (o: string) => o }: { value: st
       <SelectTrigger className="w-full"><SelectValue>{show(value)}</SelectValue></SelectTrigger>
       <SelectContent>{options.map((o) => <SelectItem key={o} value={o}>{show(o)}</SelectItem>)}</SelectContent>
     </Select>
-  )
-}
-
-function Big({ label, value, range, hint }: { label: string; value: number; range?: [number, number]; hint: string }) {
-  return (
-    <div>
-      <div className="text-sm text-muted-foreground">{label}</div>
-      <div className="font-heading text-6xl leading-none tabular-nums">{pct(value)}</div>
-      <div className="text-xs text-muted-foreground">{range ? `90% range ${pct(range[0])}–${pct(range[1])}` : hint}</div>
-    </div>
   )
 }
 
@@ -55,7 +45,9 @@ function SliderBody({ d }: { d: SliderData }) {
   const s = scoreMix(d, mix, director)
   const l = lean(s)
   const recipe: Recipe | undefined = useMemo(() => d.recipes.find((r) => sameMix(mixOf(r), mix)), [d, mix])
-  const n = recipe ? recipe.films : backing(d, mix)
+  const n = useMemo(() => backing(d, mix), [d, mix])
+  const real = useMemo(() => closest(d, mix, director).slice(0, 40), [d, mix, director])
+  const [showAll, setShowAll] = useState(false)
   const sc = recipe?.scores[director]
   const set = (patch: Partial<Mix>) => setMix((m) => ({ ...m, ...patch }))
 
@@ -64,68 +56,50 @@ function SliderBody({ d }: { d: SliderData }) {
     : { text: "Guess: no real film matches this mix, so the model is extrapolating.", tone: "text-[var(--signal-red)]" }
 
   const pos = drag ?? Math.min(Math.max(l, LO), HI)
+  const frac = (pos - LO) / (HI - LO)
   const where = l < -0.15 ? "Leans worth seeing" : l > 0.15 ? "Leans makes money" : "Balanced"
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="font-heading text-5xl leading-none">Worth seeing or makes money?</h1>
-        <p className="max-w-2xl text-muted-foreground">
-          Slide between a movie critics and audiences love and one that makes its money back. The slider picks a real recipe; change any part below and the slider follows.
+        <p className="max-w-2xl text-sm text-muted-foreground">
+          Slide between a movie critics and audiences love and one that makes its money back. Drag the dot to get the formula for that kind of movie, or change the movie and see where the dot lands.
         </p>
       </div>
 
       <Card>
-        <CardContent className="space-y-6">
-          <div className="space-y-2">
-            <div className="flex justify-between font-heading text-2xl leading-none">
-              <span>Worth seeing</span>
-              <span className="text-base text-muted-foreground">{where}</span>
-              <span>Makes money</span>
-            </div>
-            <div className="relative">
-              <Slider min={LO} max={HI} step={0.01} value={[pos]} aria-label="Worth seeing to makes money"
-                className="py-3 [&_[data-slot=slider-range]]:bg-transparent [&_[data-slot=slider-track]]:h-2 [&_[data-slot=slider-track]]:bg-gradient-to-r [&_[data-slot=slider-track]]:from-[var(--signal-amber)] [&_[data-slot=slider-track]]:to-[var(--signal-green)]"
-                onValueChange={(v) => {
-                  const t = Array.isArray(v) ? v[0] : v
-                  setDrag(t)
-                  setMix(mixOf(pickRecipe(d, t, director)))
-                }}
-                onValueCommitted={() => setDrag(null)} />
-              <div className="pointer-events-none absolute top-0 h-full w-px bg-foreground/40" style={{ left: `${((0 - LO) / (HI - LO)) * 100}%` }} />
-            </div>
+        <CardContent className="space-y-3 pt-2">
+          <div className="flex justify-between font-heading text-2xl leading-none sm:text-3xl">
+            <span>Worth seeing</span>
+            <span>Makes money</span>
           </div>
-
-          <div className="grid grid-cols-2 gap-6">
-            <Big label="Worth seeing" value={s.worth} range={sc && [sc.worth_lo, sc.worth_hi]} hint="critics and audiences both 60%+" />
-            <Big label="Makes money" value={s.money} range={sc && [sc.money_lo, sc.money_hi]} hint="US box office ≥ 1.25× budget" />
-          </div>
-
-          <p className={`text-sm ${support.tone}`}>{support.text}</p>
-
-          {recipe && recipe.examples.length > 0 && (
-            <div>
-              <div className="mb-2 text-sm text-muted-foreground">Real films with this recipe</div>
-              <div className="flex gap-3 overflow-x-auto pb-1">
-                {recipe.examples.map((e) => {
-                  const f = e.id ? filmsById.get(e.id) : undefined
-                  const body = (
-                    <div className="w-24 shrink-0 text-xs">
-                      {f?.poster ? <img src={img(f.poster, "w185")} alt="" className="mb-1 aspect-[2/3] w-full rounded-md object-cover" /> : <div className="mb-1 aspect-[2/3] rounded-md bg-muted" />}
-                      <div className="font-medium leading-tight">{e.title}</div>
-                      <div className="text-muted-foreground">{e.year}</div>
-                    </div>
-                  )
-                  return e.id ? <Link key={e.title} to={`/movie/${e.id}`} className="hover:opacity-80">{body}</Link> : <div key={e.title}>{body}</div>
-                })}
+          <div className="relative pb-16">
+            <Slider min={LO} max={HI} step={0.01} value={[pos]} aria-label="Worth seeing to makes money" className="answer-slider py-4"
+              onValueChange={(v) => {
+                const t = Array.isArray(v) ? v[0] : v
+                setDrag(t)
+                setMix(mixOf(pickRecipe(d, t, director)))
+              }}
+              onValueCommitted={() => setDrag(null)} />
+            <div className="pointer-events-none absolute top-4 h-[34px] w-px bg-foreground/30" style={{ left: `${((0 - LO) / (HI - LO)) * 100}%` }} />
+            <div className="answer-readout absolute top-[68px] whitespace-nowrap text-center" style={{ left: `${frac * 100}%`, transform: `translateX(-${frac * 100}%)` }}>
+              <div className="font-heading text-2xl leading-none text-primary">{where}</div>
+              <div className="text-xs text-muted-foreground tabular-nums">
+                Worth seeing {pct(s.worth)} · Makes money {pct(s.money)}
               </div>
             </div>
-          )}
+          </div>
         </CardContent>
       </Card>
 
       <Card>
-        <CardContent className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <CardContent className="space-y-4">
+          <div>
+            <h2 className="font-heading text-3xl leading-none">The movie</h2>
+            <p className="text-xs text-muted-foreground">Change anything and watch where the dot lands.</p>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <Field label="Director">
             <div className="grid grid-cols-3 overflow-hidden rounded-md border text-xs">
               {Object.entries(DIRECTORS).map(([k, v]) => (
@@ -149,6 +123,50 @@ function SliderBody({ d }: { d: SliderData }) {
             <Slider min={75} max={180} step={1} value={[mix.runtime_min]} onValueChange={(v) => set({ runtime_min: Array.isArray(v) ? v[0] : v })} />
           </Field>
           <label className="flex items-center gap-2 text-sm"><Switch checked={!!mix.sequel} onCheckedChange={(c) => set({ sequel: c ? 1 : 0 })} /> Sequel</label>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardContent className="space-y-3">
+          <p className="text-xs text-muted-foreground">
+            <span className={support.tone}>{support.text}</span>
+            {sc && <> 90% ranges: worth seeing {pct(sc.worth_lo)}–{pct(sc.worth_hi)}, makes money {pct(sc.money_lo)}–{pct(sc.money_hi)}.</>}
+          </p>
+          {real.length > 0 && (
+            <div>
+              <div className="mb-2 text-sm text-muted-foreground">Closest real films, by how many of the 10 factors above they share</div>
+              <div className="flex gap-3 overflow-x-auto pb-1">
+                {real.slice(0, 8).map((e) => {
+                  const f = e.id ? filmsById.get(e.id) : undefined
+                  const body = (
+                    <div className="w-24 shrink-0 text-xs">
+                      {f?.poster ? <img src={img(f.poster, "w185")} alt="" className="mb-1 aspect-[2/3] w-full rounded-md object-cover" /> : <div className="mb-1 aspect-[2/3] rounded-md bg-muted" />}
+                      <div className="font-medium leading-tight">{e.title}</div>
+                      <div className="text-muted-foreground">{e.year} · <span className={e.match >= 0.8 ? "text-primary" : ""}>{pct(e.match)} match</span></div>
+                    </div>
+                  )
+                  return e.id ? <Link key={`${e.title}-${e.year}`} to={`/movie/${e.id}`} className="hover:opacity-80">{body}</Link> : <div key={`${e.title}-${e.year}`}>{body}</div>
+                })}
+              </div>
+              {real.length > 8 && (
+                <button onClick={() => setShowAll((v) => !v)} className="mt-2 text-sm text-primary hover:underline">
+                  {showAll ? "Show fewer" : `See the ${real.length} closest`}
+                </button>
+              )}
+              {showAll && real.length > 8 && (
+                <ul className="mt-2 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
+                  {real.map((e) => (
+                    <li key={`${e.title}-${e.year}`} className="flex justify-between gap-3 border-b border-border/50 py-1">
+                      {e.id ? <Link to={`/movie/${e.id}`} className="truncate hover:text-primary">{e.title} <span className="text-muted-foreground">({e.year})</span></Link>
+                        : <span className="truncate">{e.title} <span className="text-muted-foreground">({e.year})</span></span>}
+                      <span className="shrink-0 tabular-nums text-muted-foreground">{pct(e.match)} match · {times(e.mult)}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
         </CardContent>
       </Card>
 

@@ -152,3 +152,12 @@
 .logo-lamp { position: relative; width: 30px; height: 30px; border-radius: 999px; flex: none;
   background: radial-gradient(circle at 35% 32%, oklch(0.97 0.08 150) 0 12%, var(--signal-green) 45%, oklch(0.45 0.16 150) 100%);
   box-shadow: 0 0 0 3px oklch(0.09 0.005 260), 0 0 0 4px oklch(1 0 0 / 10%), 0 0 18px 4px color-mix(in oklch, var(--signal-green) 70%, transparent), 0 0 44px 10px color-mix(in oklch, var(--signal-green) 30%, transparent); }
+
+/* Worth-or-money slider: the answer. Neutral track, big glowing dot that glides when the formula changes. */
+.answer-slider [data-slot="slider-track"] { height: 6px; background: oklch(1 0 0 / 12%); }
+.answer-slider [data-slot="slider-range"] { background: transparent; }
+.answer-slider [data-slot="slider-thumb"] { width: 34px; height: 34px; border: 3px solid var(--background); background: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary), 0 0 22px 6px color-mix(in oklch, var(--primary) 45%, transparent); }
+.answer-slider:not([data-dragging]) [data-slot="slider-thumb"] { transition: left .45s cubic-bezier(.2,.8,.2,1), inset-inline-start .45s cubic-bezier(.2,.8,.2,1), box-shadow .2s; }
+.answer-readout { transition: left .45s cubic-bezier(.2,.8,.2,1), transform .45s cubic-bezier(.2,.8,.2,1); }
+.answer-slider[data-dragging] ~ .answer-readout { transition: none; }

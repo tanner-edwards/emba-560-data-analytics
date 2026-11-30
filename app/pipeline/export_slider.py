@@ -131,13 +131,25 @@ for i, rw in base.iterrows():
         r["scores"][d] = {k: round(float(s[k]), 4) for k in ["p_worth", "worth_lo", "worth_hi", "p_money", "money_lo", "money_hi"]}
     recipes.append(r)
 
+# Director level of each real film, matching the three presets: no earlier films = first-timer; earlier critic average at
+# or above the "proven" preset = proven with critics; everyone else = typical.
+proven_cut = DIRECTOR["proven with critics"]["director_prior_critic"]
+director_level = np.where(XA_["director_prior_films"].fillna(0).values == 0, "first-timer",
+                          np.where(XA_["director_prior_critic"].values >= proven_cut, "proven with critics", "typical")).tolist()
+
 out = {
     "source": "notebooks/Edwards-worth-seeing.ipynb §10 (wide releases 2000-19; side study, not the A10 model)",
     "worth_model": wm, "money_model": mm,
     "fixed": {k: num(v) if not isinstance(v, str) else v for k, v in fixed.items()},
     "directors": {d: {k: num(v) for k, v in p.items()} for d, p in DIRECTOR.items()},
     "recipes": recipes,
+    # Every real film: its 5 recipe keys, then title, year, TMDB id, and a sort score (winner + worth seeing, then US multiple)
     "real_keys": [[None if isinstance(v, float) and np.isnan(v) else v for v in row] for row in P2[KEY2].astype({"release_month": int}).astype(object).values.tolist()],
+    # Parallel list of the other 5 factors on the page: creative type, source, distributor, sequel, director level
+    "real_more": [[str(c), str(so), str(di), int(sq), lv] for c, so, di, sq, lv in
+                  zip(P2x["creative_type"], P2x["source_group"], P2x["distributor_group"], P2x["sequel"], director_level)],
+    "real_films": [[t, int(y), tmdb_id(u), float(b), None if np.isnan(m) else round(float(m), 2)] for t, y, u, b, m in
+                   P2x.assign(both=P2x["winner"] + P2x["worth"].fillna(0))[["title", "year", "film_uid", "both", "us_multiple"]].values],
     "options": {f: sorted(map(str, P2[f].dropna().unique())) for f in ["primary_genre", "mpaa_rating", "creative_type", "source_group", "distributor_group"]},
 }
 OUT.write_text(json.dumps(out, separators=(",", ":"), allow_nan=False, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
