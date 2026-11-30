@@ -46,6 +46,9 @@ export type MovieDetails = {
 export const movieDetails = (id: number) =>
   tmdb<MovieDetails>(`/movie/${id}`, { append_to_response: "credits,release_dates,videos" })
 
+/** Just the basics (poster, backdrop), for card grids. */
+export const movieBasic = (id: number) => tmdb<MovieDetails>(`/movie/${id}`)
+
 export const collectionParts = (id: number) =>
   tmdb<{ parts: { id: number; release_date?: string }[] }>(`/collection/${id}`).then((r) => r.parts)
 

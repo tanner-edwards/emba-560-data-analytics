@@ -11,6 +11,7 @@ export function Layout() {
           <Link to="/" className="flex items-center gap-3 font-heading text-4xl leading-none tracking-wide"><span className="logo-lamp" aria-hidden />Greenlight</Link>
           <nav className="flex gap-4 text-sm">
             <NavLink to="/build" className={nav}>Build a movie</NavLink>
+            <NavLink to="/coming-soon" className={nav}>Coming soon</NavLink>
           </nav>
           <div className="w-full sm:ml-auto sm:w-auto sm:flex-1 sm:max-w-md"><SearchBox /></div>
         </div>
