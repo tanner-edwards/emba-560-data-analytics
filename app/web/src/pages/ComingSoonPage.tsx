@@ -33,7 +33,7 @@ export function ComingSoonPage() {
       <div>
         <h1 className="font-heading text-5xl leading-none">Coming soon</h1>
         <p className="max-w-2xl text-muted-foreground">
-          20 films that haven't opened yet, scored before anyone knows how they'll do. Open one to change its inputs and see how the chance moves.
+          20 films that haven't opened yet, scored before anyone knows how they'll do. Open one to see what drives its chance.
         </p>
       </div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -43,7 +43,7 @@ export function ComingSoonPage() {
           const budget = u.budgetLow && u.budgetHigh && u.budgetLow !== u.budgetHigh
             ? `${money(u.budgetLow)}–${money(u.budgetHigh)}` : money(u.x.fin_budget)
           return (
-            <Link key={u.id} to={`/build?upcoming=${u.id}`}>
+            <Link key={u.id} to={`/coming-soon/${u.id}`}>
               <Card className="h-full overflow-hidden pt-0 transition hover:ring-2 hover:ring-primary">
                 {posters[u.id]
                   ? <img src={img(posters[u.id], "w342")} alt={`${u.title} poster`} className="aspect-[2/3] w-full object-cover" />

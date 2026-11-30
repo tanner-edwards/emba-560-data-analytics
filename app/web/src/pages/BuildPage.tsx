@@ -70,6 +70,7 @@ export function BuildPage() {
     if (up) {
       const ex: Partial<Record<Field, string>> = {}
       for (const [k, v] of Object.entries(up.expected)) if (v) ex[k as Field] = "best guess"
+      setDirector(up.director ?? ""); setCompany(up.companies ?? "")
       return apply({ x: up.x, expected: ex, title: up.title })
     }
     if (!from) return apply({ x: BLANK, expected: {} })

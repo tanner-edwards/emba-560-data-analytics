@@ -7,7 +7,8 @@ import { hasTmdbKey, img, searchMovies } from "@/lib/tmdb"
 
 type Hit = { id: number; title: string; year?: string; poster?: string | null; inData: boolean }
 
-export function SearchBox() {
+/** Movie search. `dropUp` opens results above the box (the phone's bottom bar); `onPick` runs after a film is chosen. */
+export function SearchBox({ dropUp = false, autoFocus = false, onPick }: { dropUp?: boolean; autoFocus?: boolean; onPick?: () => void }) {
   const { films, filmsById } = useData()
   const [q, setQ] = useState("")
   const [hits, setHits] = useState<Hit[]>([])
@@ -44,20 +45,22 @@ export function SearchBox() {
     return () => document.removeEventListener("mousedown", close)
   }, [])
 
-  const go = (id: number) => { setOpen(false); setQ(""); nav(`/movie/${id}`) }
+  const go = (id: number) => { setOpen(false); setQ(""); onPick?.(); nav(`/movie/${id}`) }
 
   return (
-    <div ref={box} className="relative w-full max-w-md">
+    <div ref={box} className="relative w-full">
       <Input
         value={q}
         placeholder="Search any movie…"
+        autoFocus={autoFocus}
+        className={dropUp ? "h-11 text-base" : undefined}
         aria-label="Search movies"
         onChange={(e) => { setQ(e.target.value); setOpen(true) }}
         onFocus={() => setOpen(true)}
         onKeyDown={(e) => { if (e.key === "Enter" && hits[0]) go(hits[0].id) }}
       />
       {open && hits.length > 0 && (
-        <ul className="absolute z-50 mt-1 w-full overflow-hidden rounded-lg border bg-popover shadow-lg">
+        <ul className={`absolute z-50 w-full overflow-hidden rounded-lg border bg-popover shadow-lg ${dropUp ? "bottom-full mb-2 flex flex-col-reverse" : "mt-1 min-w-80"}`}>
           {hits.map((h) => (
             <li key={h.id}>
               <button className="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-accent" onClick={() => go(h.id)}>

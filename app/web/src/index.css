@@ -148,10 +148,22 @@
 .signal .lamp[data-on="amber"] { background: var(--signal-amber); box-shadow: 0 0 14px 2px color-mix(in oklch, var(--signal-amber) 70%, transparent); }
 .signal .lamp[data-on="green"] { background: var(--signal-green); box-shadow: 0 0 16px 3px color-mix(in oklch, var(--signal-green) 75%, transparent); }
 
-/* Logo: one big glowing green traffic-light lens */
-.logo-lamp { position: relative; width: 30px; height: 30px; border-radius: 999px; flex: none;
-  background: radial-gradient(circle at 35% 32%, oklch(0.97 0.08 150) 0 12%, var(--signal-green) 45%, oklch(0.45 0.16 150) 100%);
-  box-shadow: 0 0 0 3px oklch(0.09 0.005 260), 0 0 0 4px oklch(1 0 0 / 10%), 0 0 18px 4px color-mix(in oklch, var(--signal-green) 70%, transparent), 0 0 44px 10px color-mix(in oklch, var(--signal-green) 30%, transparent); }
+/* Logo: "Green" in a green gradient, with a star-burst lens flare on the top of the G */
+.logo { display: inline-flex; align-items: baseline; }
+.logo-green { background: linear-gradient(180deg, oklch(0.93 0.14 150), var(--signal-green) 55%, oklch(0.62 0.19 150));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 8px color-mix(in oklch, var(--signal-green) 45%, transparent)); }
+.logo-g { position: relative; display: inline-block; }
+/* soft bloom: a bright center that melts into a wide green glow, no hard edges */
+.logo-g::before { content: ""; position: absolute; top: 2px; left: 45%; width: 46px; height: 46px; translate: -50% -50%; border-radius: 999px; pointer-events: none; z-index: 1;
+  background: radial-gradient(circle, oklch(1 0 0 / 95%) 0, oklch(0.97 0.06 150 / 80%) 8%, color-mix(in oklch, var(--signal-green) 45%, transparent) 26%, transparent 62%);
+  filter: blur(1.5px); }
+/* anamorphic streak: elongated radial glows (they fade smoothly in both directions), the vertical one faint */
+.logo-g::after { content: ""; position: absolute; top: 2px; left: 45%; width: 130px; height: 40px; translate: -50% -50%; pointer-events: none; z-index: 1;
+  background:
+    radial-gradient(50% 3px at 50% 50%, oklch(1 0 0 / 75%), color-mix(in oklch, var(--signal-green) 35%, transparent) 55%, transparent),
+    radial-gradient(2px 45% at 50% 50%, oklch(1 0 0 / 40%), transparent);
+  filter: blur(1.5px); mix-blend-mode: screen; }
 
 /* Worth-or-money slider: the answer. Neutral track, big glowing dot that glides when the formula changes. */
 .answer-slider [data-slot="slider-track"] { height: 6px; background: oklch(1 0 0 / 12%); }
@@ -161,3 +173,9 @@
 .answer-slider:not([data-dragging]) [data-slot="slider-thumb"] { transition: left .45s cubic-bezier(.2,.8,.2,1), inset-inline-start .45s cubic-bezier(.2,.8,.2,1), box-shadow .2s; }
 .answer-readout { transition: left .45s cubic-bezier(.2,.8,.2,1), transform .45s cubic-bezier(.2,.8,.2,1); }
 .answer-slider[data-dragging] ~ .answer-readout { transition: none; }
+
+/* Nav search: grows in place on desktop, rises above the tab bar on phones */
+@keyframes search-grow { from { width: 7rem; opacity: .4 } to { width: 18rem; opacity: 1 } }
+.search-grow { width: 18rem; animation: search-grow .25s ease-out; }
+@keyframes search-rise { from { transform: translateY(8px); opacity: 0 } to { transform: none; opacity: 1 } }
+.search-rise { animation: search-rise .2s ease-out; }
