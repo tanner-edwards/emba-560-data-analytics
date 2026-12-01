@@ -11,6 +11,9 @@ export type Film = {
   gross?: number
   /** Worldwide gross (post-release, display only) */
   world?: number
+  /** Rotten Tomatoes critic and audience scores, % positive (post-release, display only) */
+  critics?: number | null
+  audiences?: number | null
   mult?: number
   winner?: boolean
   inPop: boolean

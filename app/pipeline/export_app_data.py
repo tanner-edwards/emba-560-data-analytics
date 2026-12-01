@@ -149,6 +149,9 @@ for _, r in lookup.iterrows():
         "budget": r["fin_budget"], "gross": r["domestic_gross"], "mult": r["us_multiple"],
         # Worldwide gross (post-release; shown on the movie page's balance sheet only, never a model input)
         "world": r["fin_revenue"] if pd.notna(r["fin_revenue"]) and pd.notna(r["domestic_gross"]) and r["fin_revenue"] >= r["domestic_gross"] else None,
+        # Rotten Tomatoes scores (post-release; shown on the movie page only, never a model input)
+        "critics": r["critic_pct_fresh"] if pd.notna(r["critic_pct_fresh"]) else None,
+        "audiences": r["audience_score"] if pd.notna(r["audience_score"]) else None,
         "winner": bool(r["winner"]) if in_pop and pd.notna(r["winner"]) else None, "inPop": in_pop,
         "genre": r["primary_genre"], "genres": r["genres_all"], "rating": r["mpaa_rating"], "studio": r["distributor_studio"],
         "director": r["director"], "companies": r["production_companies"],
