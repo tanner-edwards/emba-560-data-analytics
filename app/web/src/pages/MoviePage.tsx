@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router-dom"
+import { BackButton } from "@/components/BackButton"
+import { BalanceSheet } from "@/components/BalanceSheet"
 import { ChanceMeter } from "@/components/ChanceMeter"
 import { ReturnMeter } from "@/components/ReturnMeter"
 import { Badge } from "@/components/ui/badge"
@@ -60,6 +62,7 @@ export function MoviePage() {
 
   return (
     <div className="space-y-6">
+      <BackButton />
       <section className="relative overflow-hidden rounded-2xl border">
         {tm?.backdrop_path && <img src={img(tm.backdrop_path, "w1280")} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />}
         <div className="relative flex flex-col gap-6 p-5 sm:flex-row sm:p-8">
@@ -94,10 +97,9 @@ export function MoviePage() {
                 <span className="text-lg">{s.phrase}</span>
               </div>
             )}
-            <div className="grid max-w-md grid-cols-2 gap-4">
-              <Stat label="Budget" value={money(film.budget)} />
-              <Stat label="US box office" value={money(film.gross)} />
-            </div>
+            {film.gross != null && film.budget > 0
+              ? <BalanceSheet budget={film.budget} us={film.gross} world={film.world} />
+              : <div className="grid max-w-md grid-cols-2 gap-4"><Stat label="Budget" value={money(film.budget)} /><Stat label="US box office" value={money(film.gross)} /></div>}
             <div className="space-y-2">
               <Badge variant="secondary">In our data</Badge>
               {film.chanceSrc === "oof" && <p className="text-xs text-muted-foreground">Honest prediction: scored by a version of the model that never saw this film.</p>}

@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react"
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { useSearchParams } from "react-router-dom"
-import { ChanceMeter } from "@/components/ChanceMeter"
+import { ChanceMeter, SignalLight } from "@/components/ChanceMeter"
+import { MatchList } from "@/components/MatchList"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -12,6 +13,8 @@ import { money, pct } from "@/lib/format"
 import { hasTmdbKey, movieDetails } from "@/lib/tmdb"
 import { useData } from "@/lib/useData"
 import { canonicalCompanies, inputsFromTmdb, trackRecord } from "@/model/inputs"
+import { closestFilms } from "@/model/match"
+import { HIGH_CHANCE, LOW_CHANCE } from "@/model/surprise"
 import { contributions, score, type ModelInputs } from "@/model/score"
 
 type Field = keyof ModelInputs
@@ -63,6 +66,16 @@ export function BuildPage() {
   const [x, setX] = useState<ModelInputs>(BLANK)
   const [expected, setExpected] = useState<Partial<Record<Field, string>>>({})
   const [director, setDirector] = useState("")
+  const cardRef = useRef<HTMLDivElement>(null)
+  const [cardVisible, setCardVisible] = useState(true)
+  useEffect(() => {
+    const el = cardRef.current
+    if (!el) return
+    // "Visible" = the card still reaches 260px below the top (header 60px + 200px early, so the bar shows before it covers inputs)
+    const io = new IntersectionObserver(([e]) => setCardVisible(e.isIntersecting), { rootMargin: "-260px 0px 0px 0px" })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
   const [company, setCompany] = useState("")
 
   useEffect(() => {
@@ -102,6 +115,7 @@ export function BuildPage() {
     f.budget >= budget / 2 && f.budget <= budget * 2).length
 
   const genres = [...model.keep_genres, "Other"]
+  const matches = useMemo(() => closestFilms(films, x, model.keep_genres, from), [films, x, model, from])
   const lb = Math.log10(budget)
 
   return (
@@ -109,6 +123,19 @@ export function BuildPage() {
       <div>
         <h1 className="font-heading text-5xl leading-none">Build a movie</h1>
         <p className="text-muted-foreground">{start.title ? <>Starting from <b>{start.title}</b>. Change anything and watch the chance move.</> : "Pick the ingredients and see your chance of a winner."}</p>
+      </div>
+
+      {/* Phones / narrow screens: once the chance card scrolls away, a slim version pins under the header */}
+      <div aria-hidden={cardVisible} className={`fixed inset-x-0 top-[60px] z-30 flex items-center gap-3 border-b bg-background/95 px-4 py-2 backdrop-blur transition-all duration-200 lg:hidden ${
+        cardVisible ? "pointer-events-none -translate-y-2 opacity-0" : "translate-y-0 opacity-100"}`}>
+        <SignalLight chance={chance} className="origin-left scale-[0.55] -my-3 -mr-4 [flex-direction:row]" />
+        <span className="font-heading text-4xl leading-none tabular-nums">{pct(chance)}</span>
+        <div className="relative h-2 flex-1 rounded-full bg-muted">
+          <div className="h-full rounded-full transition-all duration-300" style={{ width: `${chance * 100}%`, background: chance > HIGH_CHANCE ? "var(--signal-green)" : chance < LOW_CHANCE ? "var(--signal-red)" : "var(--signal-amber)" }} />
+        </div>
+        {start.title && Math.abs(chance - startChance) > 0.005 && (
+          <span className={`text-xs tabular-nums ${chance > startChance ? "text-[var(--signal-green)]" : "text-[var(--signal-red)]"}`}>{chance > startChance ? "▲" : "▼"}{pct(Math.abs(chance - startChance))}</span>
+        )}
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
@@ -161,8 +188,8 @@ export function BuildPage() {
           </CardContent>
         </Card>
 
-        <div className="space-y-4 lg:sticky lg:top-20 lg:self-start">
-          <Card>
+        <div className="contents lg:sticky lg:top-20 lg:block lg:space-y-4 lg:self-start">
+          <Card ref={cardRef} className="order-first lg:order-none">
             <CardContent className="space-y-4">
               <ChanceMeter chance={chance} />
               {start.title && Math.abs(chance - startChance) > 0.005 && (
@@ -177,7 +204,7 @@ export function BuildPage() {
             </CardContent>
           </Card>
           {movers.length > 0 && (
-            <Card>
+            <Card className="order-last lg:order-none">
               <CardContent>
                 <div className="mb-2 text-sm font-medium">Biggest pushes vs. a plain $30M PG-13 comedy</div>
                 <ul className="space-y-1 text-sm">
@@ -190,6 +217,12 @@ export function BuildPage() {
           )}
         </div>
       </div>
+
+      <Card>
+        <CardContent>
+          <MatchList items={matches} showResult note="Real films like yours, by how many of the 11 inputs above they share. Tap one to see how it did, or to find something to watch." />
+        </CardContent>
+      </Card>
     </div>
   )
 }

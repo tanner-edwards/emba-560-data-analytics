@@ -1,14 +1,12 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react"
-import { Link } from "react-router-dom"
+import { MatchList } from "@/components/MatchList"
 import { Card, CardContent } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
-import { money, pct, times } from "@/lib/format"
+import { money, pct } from "@/lib/format"
 import { backing, closest, lean, loadSlider, mixOf, pickRecipe, sameMix, scoreMix, type Mix, type Recipe, type SliderData } from "@/lib/slider"
-import { img } from "@/lib/tmdb"
-import { useData } from "@/lib/useData"
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 const DIRECTORS: Record<string, string> = { "first-timer": "First-timer", typical: "Typical", "proven with critics": "Proven with critics" }
@@ -37,7 +35,6 @@ export function SliderPage() {
 }
 
 function SliderBody({ d }: { d: SliderData }) {
-  const { filmsById } = useData()
   const [director, setDirector] = useState("typical")
   const [mix, setMix] = useState<Mix>(() => mixOf(pickRecipe(d, 0, "typical")))
   const [drag, setDrag] = useState<number | null>(null) // thumb position while dragging; snaps to the recipe's lean on release
@@ -47,7 +44,6 @@ function SliderBody({ d }: { d: SliderData }) {
   const recipe: Recipe | undefined = useMemo(() => d.recipes.find((r) => sameMix(mixOf(r), mix)), [d, mix])
   const n = useMemo(() => backing(d, mix), [d, mix])
   const real = useMemo(() => closest(d, mix, director).slice(0, 40), [d, mix, director])
-  const [showAll, setShowAll] = useState(false)
   const sc = recipe?.scores[director]
   const set = (patch: Partial<Mix>) => setMix((m) => ({ ...m, ...patch }))
 
@@ -133,40 +129,7 @@ function SliderBody({ d }: { d: SliderData }) {
             <span className={support.tone}>{support.text}</span>
             {sc && <> 90% ranges: worth seeing {pct(sc.worth_lo)}–{pct(sc.worth_hi)}, makes money {pct(sc.money_lo)}–{pct(sc.money_hi)}.</>}
           </p>
-          {real.length > 0 && (
-            <div>
-              <div className="mb-2 text-sm text-muted-foreground">Closest real films, by how many of the 10 factors above they share</div>
-              <div className="flex gap-3 overflow-x-auto pb-1">
-                {real.slice(0, 8).map((e) => {
-                  const f = e.id ? filmsById.get(e.id) : undefined
-                  const body = (
-                    <div className="w-24 shrink-0 text-xs">
-                      {f?.poster ? <img src={img(f.poster, "w185")} alt="" className="mb-1 aspect-[2/3] w-full rounded-md object-cover" /> : <div className="mb-1 aspect-[2/3] rounded-md bg-muted" />}
-                      <div className="font-medium leading-tight">{e.title}</div>
-                      <div className="text-muted-foreground">{e.year} · <span className={e.match >= 0.8 ? "text-primary" : ""}>{pct(e.match)} match</span></div>
-                    </div>
-                  )
-                  return e.id ? <Link key={`${e.title}-${e.year}`} to={`/movie/${e.id}`} className="hover:opacity-80">{body}</Link> : <div key={`${e.title}-${e.year}`}>{body}</div>
-                })}
-              </div>
-              {real.length > 8 && (
-                <button onClick={() => setShowAll((v) => !v)} className="mt-2 text-sm text-primary hover:underline">
-                  {showAll ? "Show fewer" : `See the ${real.length} closest`}
-                </button>
-              )}
-              {showAll && real.length > 8 && (
-                <ul className="mt-2 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
-                  {real.map((e) => (
-                    <li key={`${e.title}-${e.year}`} className="flex justify-between gap-3 border-b border-border/50 py-1">
-                      {e.id ? <Link to={`/movie/${e.id}`} className="truncate hover:text-primary">{e.title} <span className="text-muted-foreground">({e.year})</span></Link>
-                        : <span className="truncate">{e.title} <span className="text-muted-foreground">({e.year})</span></span>}
-                      <span className="shrink-0 tabular-nums text-muted-foreground">{pct(e.match)} match · {times(e.mult)}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          )}
+          <MatchList items={real} note="Closest real films, by how many of the 10 factors above they share" />
         </CardContent>
       </Card>
 

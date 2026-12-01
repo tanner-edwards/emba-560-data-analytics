@@ -9,6 +9,8 @@ export type Film = {
   poster?: string
   budget: number
   gross?: number
+  /** Worldwide gross (post-release, display only) */
+  world?: number
   mult?: number
   winner?: boolean
   inPop: boolean
