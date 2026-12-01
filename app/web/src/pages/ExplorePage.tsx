@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom"
 import {
   Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis,
 } from "recharts"
+import { ExploreTabs } from "@/components/ExploreTabs"
 import { Card, CardContent } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { money, pct, times } from "@/lib/format"
@@ -63,7 +64,7 @@ function rates(films: Scored[], key: (f: Scored) => string | number | undefined,
   return [...m].filter(([, r]) => r.n >= minN).map(([k, r]) => ({ key: k, n: r.n, rate: r.w / r.n }))
 }
 
-function Board({ title, note, films, value }: { title: string; note: string; films: Scored[]; value: (f: Scored) => ReactNode }) {
+function Board({ title, note, films, value, more }: { title: string; note: string; films: Scored[]; value: (f: Scored) => ReactNode; more: string }) {
   return (
     <Panel title={title} note={note}>
       <ol className="space-y-2">
@@ -81,6 +82,7 @@ function Board({ title, note, films, value }: { title: string; note: string; fil
           </li>
         ))}
       </ol>
+      <Link to={`/collection/${more}`} className="block text-sm text-primary hover:underline">See the full collection →</Link>
     </Panel>
   )
 }
@@ -120,6 +122,7 @@ export function ExplorePage() {
 
   return (
     <div className="space-y-6">
+      <ExploreTabs />
       <div>
         <h1 className="font-heading text-5xl leading-none">Explore the data</h1>
         <p className="max-w-2xl text-muted-foreground">
@@ -233,9 +236,9 @@ export function ExplorePage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <Board title="Biggest winners" note="Highest return, budget $10M or more." films={topWinners} value={(f) => <b>{times(f.mult)}</b>} />
-        <Board title="Biggest flops" note="Lowest return, budget $50M+, wide US release ($10M+ gross)." films={flops} value={(f) => <><b>{times(f.mult)}</b><div className="text-xs text-muted-foreground">US {money(f.gross)}</div></>} />
-        <Board title="Model surprises" note="Big returns the model didn't see coming." films={surprises} value={(f) => <><b>{times(f.mult)}</b><div className="text-xs text-muted-foreground">model gave {pct(f.chance)}</div></>} />
+        <Board title="Biggest winners" note="Highest return, budget $10M or more." more="biggest-returns" films={topWinners} value={(f) => <b>{times(f.mult)}</b>} />
+        <Board title="Biggest flops" note="Lowest return, budget $50M+, wide US release ($10M+ gross)." more="lowest-returns" films={flops} value={(f) => <><b>{times(f.mult)}</b><div className="text-xs text-muted-foreground">US {money(f.gross)}</div></>} />
+        <Board title="Model surprises" note="Big returns the model didn't see coming." more="fooled-the-model" films={surprises} value={(f) => <><b>{times(f.mult)}</b><div className="text-xs text-muted-foreground">model gave {pct(f.chance)}</div></>} />
       </div>
     </div>
   )
