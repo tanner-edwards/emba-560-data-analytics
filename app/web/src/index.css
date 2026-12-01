@@ -1,0 +1,181 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource/bebas-neue";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: 'Bebas Neue', 'Geist Variable', sans-serif;
+    --font-sans: 'Geist Variable', sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+    /* Greenlight: dark screening room, green signal light */
+    --background: oklch(0.13 0.008 260);
+    --foreground: oklch(0.96 0.005 90);
+    --card: oklch(0.18 0.01 260);
+    --card-foreground: oklch(0.96 0.005 90);
+    --popover: oklch(0.2 0.01 260);
+    --popover-foreground: oklch(0.96 0.005 90);
+    --primary: oklch(0.78 0.2 150);
+    --primary-foreground: oklch(0.16 0.03 150);
+    --secondary: oklch(0.26 0.012 260);
+    --secondary-foreground: oklch(0.96 0.005 90);
+    --muted: oklch(0.25 0.01 260);
+    --muted-foreground: oklch(0.7 0.01 260);
+    --accent: oklch(0.27 0.02 150);
+    --accent-foreground: oklch(0.96 0.005 90);
+    --destructive: oklch(0.66 0.22 25);
+    --border: oklch(1 0 0 / 9%);
+    --input: oklch(1 0 0 / 14%);
+    --ring: oklch(0.78 0.2 150);
+    --signal-red: oklch(0.64 0.23 25);
+    --signal-amber: oklch(0.82 0.17 80);
+    --signal-green: oklch(0.8 0.21 150);
+    --chart-1: oklch(0.8 0.21 150);
+    --chart-2: oklch(0.82 0.17 80);
+    --chart-3: oklch(0.64 0.23 25);
+    --chart-4: oklch(0.7 0.12 240);
+    --chart-5: oklch(0.6 0.02 260);
+    --sidebar: oklch(0.18 0.01 260);
+    --sidebar-foreground: oklch(0.96 0.005 90);
+    --sidebar-primary: oklch(0.78 0.2 150);
+    --sidebar-primary-foreground: oklch(0.16 0.03 150);
+    --sidebar-accent: oklch(0.26 0.012 260);
+    --sidebar-accent-foreground: oklch(0.96 0.005 90);
+    --sidebar-border: oklch(1 0 0 / 9%);
+    --sidebar-ring: oklch(0.78 0.2 150);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    /* screening-room glow: a faint green spill from the top, dark vignette at the edges */
+    background-image:
+      radial-gradient(ellipse 80% 40% at 50% -10%, oklch(0.8 0.21 150 / 9%), transparent 70%),
+      radial-gradient(ellipse at center, transparent 55%, oklch(0 0 0 / 35%));
+    background-attachment: fixed;
+    }
+  h1, h2, h3, .font-heading {
+    letter-spacing: 0.02em;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+/* Signal light: three lamps, the lit one glows */
+.signal { display: inline-flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 999px; background: oklch(0.09 0.005 260); box-shadow: inset 0 0 0 1px oklch(1 0 0 / 8%); }
+.signal .lamp { width: 18px; height: 18px; border-radius: 999px; background: oklch(0.3 0.01 260); transition: background-color .3s, box-shadow .3s; }
+.signal .lamp[data-on="red"] { background: var(--signal-red); box-shadow: 0 0 14px 2px color-mix(in oklch, var(--signal-red) 70%, transparent); }
+.signal .lamp[data-on="amber"] { background: var(--signal-amber); box-shadow: 0 0 14px 2px color-mix(in oklch, var(--signal-amber) 70%, transparent); }
+.signal .lamp[data-on="green"] { background: var(--signal-green); box-shadow: 0 0 16px 3px color-mix(in oklch, var(--signal-green) 75%, transparent); }
+
+/* Logo: "Green" in a green gradient, with a star-burst lens flare on the top of the G */
+.logo { display: inline-flex; align-items: baseline; }
+.logo-green { background: linear-gradient(180deg, oklch(0.93 0.14 150), var(--signal-green) 55%, oklch(0.62 0.19 150));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 8px color-mix(in oklch, var(--signal-green) 45%, transparent)); }
+.logo-g { position: relative; display: inline-block; }
+/* soft bloom: a bright center that melts into a wide green glow, no hard edges */
+.logo-g::before { content: ""; position: absolute; top: 2px; left: 45%; width: 46px; height: 46px; translate: -50% -50%; border-radius: 999px; pointer-events: none; z-index: 1;
+  background: radial-gradient(circle, oklch(1 0 0 / 95%) 0, oklch(0.97 0.06 150 / 80%) 8%, color-mix(in oklch, var(--signal-green) 45%, transparent) 26%, transparent 62%);
+  filter: blur(1.5px); }
+/* anamorphic streak: elongated radial glows (they fade smoothly in both directions), the vertical one faint */
+.logo-g::after { content: ""; position: absolute; top: 2px; left: 45%; width: 130px; height: 40px; translate: -50% -50%; pointer-events: none; z-index: 1;
+  background:
+    radial-gradient(50% 3px at 50% 50%, oklch(1 0 0 / 75%), color-mix(in oklch, var(--signal-green) 35%, transparent) 55%, transparent),
+    radial-gradient(2px 45% at 50% 50%, oklch(1 0 0 / 40%), transparent);
+  filter: blur(1.5px); mix-blend-mode: screen; }
+
+/* Worth-or-money slider: the answer. Neutral track, big glowing dot that glides when the formula changes. */
+.answer-slider [data-slot="slider-track"] { height: 6px; background: oklch(1 0 0 / 12%); }
+.answer-slider [data-slot="slider-range"] { background: transparent; }
+.answer-slider [data-slot="slider-thumb"] { width: 34px; height: 34px; border: 3px solid var(--background); background: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary), 0 0 22px 6px color-mix(in oklch, var(--primary) 45%, transparent); }
+.answer-slider:not([data-dragging]) [data-slot="slider-thumb"] { transition: left .45s cubic-bezier(.2,.8,.2,1), inset-inline-start .45s cubic-bezier(.2,.8,.2,1), box-shadow .2s; }
+.answer-readout { transition: left .45s cubic-bezier(.2,.8,.2,1), transform .45s cubic-bezier(.2,.8,.2,1); }
+.answer-slider[data-dragging] ~ .answer-readout { transition: none; }
+
+/* Nav search: grows in place on desktop, rises above the tab bar on phones */
+@keyframes search-grow { from { width: 7rem; opacity: .4 } to { width: 18rem; opacity: 1 } }
+.search-grow { width: 18rem; animation: search-grow .25s ease-out; }
+@keyframes search-rise { from { transform: translateY(8px); opacity: 0 } to { transform: none; opacity: 1 } }
+.search-rise { animation: search-rise .2s ease-out; }

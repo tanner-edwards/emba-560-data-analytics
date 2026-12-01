@@ -1,0 +1,103 @@
+new_name,canonical_name_in_our_data,kind,relationship,n_films_in_data,n_films_track_record,distributor_group,note,source_url
+87North Productions,87North Productions,production,same_name,3,3,,Violent Night 2,https://letterboxd.com/tmdb/1078446/
+Universal Pictures,Universal Pictures,production,same_name,381,344,,"Violent Night 2, Exorcist: Martyrs; major keyword",https://letterboxd.com/tmdb/1078446/
+Topic Studios,Topic Studios,production,same_name,10,6,,The Debut,https://letterboxd.com/tmdb/1391239/
+Fruit Tree,,production,new_company,0,0,,The Debut; no films in our data (founded by Emma Stone/Dave McCary),https://letterboxd.com/tmdb/1391239/
+Marvel Studios,Marvel Studios,production,same_name,39,36,,Avengers: Doomsday; Disney-owned but no major keyword,https://letterboxd.com/tmdb/1003596/
+Kevin Feige Productions,Kevin Feige Productions,production,same_name,5,5,,Avengers: Doomsday,https://letterboxd.com/tmdb/1003596/
+AGBO,AGBO,production,same_name,7,3,,Avengers: Doomsday (Russo brothers' company),https://letterboxd.com/tmdb/1003596/
+Legendary Pictures,Legendary Pictures,production,same_name,58,51,,"Dune 3, Animal Friends, GxK Supernova",https://letterboxd.com/tmdb/1170608/
+Image Nation Abu Dhabi,Image Nation,production,rename,2,1,,Dune 3; data has 'Image Nation' (2) and 'Parkes+MacDonald Image Nation' (separate co.),https://letterboxd.com/tmdb/1170608/
+Rovio Animation,Rovio Animation|Rovio Entertainment,production,division,2,2,,Angry Birds 3; Rovio Entertainment is the parent (Sega-owned since 2023),https://en.wikipedia.org/wiki/Rovio_Entertainment
+SEGA of America,SEGA,production,division,5,3,,"Angry Birds 3, Sonic 4; US arm of SEGA",https://en.wikipedia.org/wiki/Sega_of_America
+SEGA,SEGA,production,same_name,5,3,,Sonic 4,https://letterboxd.com/tmdb/1401586/
+Flywheel Media,,production,new_company,0,0,,"Angry Birds 3, CoComelon; no films in our data",https://letterboxd.com/tmdb/1300926/
+One Cool Pictures,One Cool Film Production,production,division,10,1,,Angry Birds 3; both Louis Koo's One Cool Group (verify on TMDB company page),https://en.wikipedia.org/wiki/One_Cool_Group
+dentsu,dentsu,production,same_name,73,44,,Angry Birds 3,https://letterboxd.com/tmdb/1300926/
+AB3 Investments,,production,new_company,0,0,,Angry Birds 3; financing vehicle,https://letterboxd.com/tmdb/1300926/
+Prime Focus Studios,Prime Focus,production,division,5,4,,"Angry Birds 3, Animal Friends, CoComelon; studio arm of Prime Focus Ltd (Namit Malhotra), also DNEG's parent",https://en.wikipedia.org/wiki/Prime_Focus
+DNEG,DNEG,production,same_name,2,1,,Angry Birds 3,https://letterboxd.com/tmdb/1300926/
+Matt Tolmach Productions,Matt Tolmach Productions,production,same_name,8,7,,Jumanji: Open World,https://letterboxd.com/tmdb/1260649/
+Seven Bucks Productions,Seven Bucks Productions,production,same_name,11,11,,Jumanji: Open World,https://letterboxd.com/tmdb/1260649/
+Columbia Pictures,Columbia Pictures,production,same_name,286,276,,Jumanji: Open World; major keyword,https://letterboxd.com/tmdb/1260649/
+The Detective Agency,The Detective Agency,production,same_name,1,1,,Jumanji: Open World,https://letterboxd.com/tmdb/1260649/
+TSG Entertainment,TSG Entertainment,production,same_name,73,67,,"Jumanji, The Nightingale",https://letterboxd.com/tmdb/1260649/
+Working Title Films,Working Title Films,production,same_name,87,71,,Werwulf,https://letterboxd.com/tmdb/1421903/
+Maiden Voyage Pictures,Maiden Voyage Pictures,production,same_name,3,3,,Werwulf,https://letterboxd.com/tmdb/1421903/
+Focus Features,Focus Features,production,same_name,159,118,,Werwulf,https://letterboxd.com/tmdb/1421903/
+Heyday Films,Heyday Films,production,same_name,28,25,,Artificial,https://letterboxd.com/tmdb/1492198/
+Jennifer Fox Productions,Jennifer Fox Productions,production,same_name,1,0,,Artificial (trade press calls it 'JF Films'),https://letterboxd.com/tmdb/1492198/
+Frenesy Film,Frenesy Film,production,same_name,6,3,,Artificial (Guadagnino's company),https://letterboxd.com/tmdb/1492198/
+Miramax,Miramax,production,same_name,130,108,,The Beekeeper 2,https://letterboxd.com/tmdb/1440769/
+Punch Palace Productions,,production,new_company,0,0,,The Beekeeper 2 (Jason Statham's company); no films in our data,https://letterboxd.com/tmdb/1440769/
+Longshot Productions,,production,new_company,0,0,,"The Beekeeper 2 (Chris Long); data's 'Long Shot Productions' (2) not confirmed to be the same company, so not aliased",https://letterboxd.com/tmdb/1440769/
+Temple Hill Entertainment,Temple Hill Entertainment,production,same_name,27,23,,Children of Blood and Bone,https://letterboxd.com/tmdb/621304/
+Sunswept Entertainment,Sunswept Entertainment,production,same_name,14,14,,Children of Blood and Bone,https://letterboxd.com/tmdb/621304/
+Paramount Pictures,Paramount,production,rename,260,241,,"CBB, Sonic 4. TMDB showed this company as 'Paramount' in our 2023 snapshot (260 films); now shown as 'Paramount Pictures'. Corporate parent is Paramount Skydance since Aug 7 2025",https://letterboxd.com/tmdb/1401586/
+Domain Entertainment,Domain Entertainment,production,same_name,1,0,,"CBB, Sonic 4",https://letterboxd.com/tmdb/621304/
+2.0 Entertainment,2.0 Entertainment,production,same_name,8,8,,Children of Blood and Bone,https://letterboxd.com/tmdb/621304/
+Maximum Effort,Maximum Effort,production,same_name,4,2,,Animal Friends (Ryan Reynolds),https://letterboxd.com/tmdb/1115030/
+Air Bud Entertainment,,production,new_company,0,0,,Air Bud Returns; earlier Air Bud films not usable in our data,https://letterboxd.com/tmdb/1518403/
+BondIt,BondIt|BondIt Media Capital,production,same_name,27,7,,Air Bud Returns; data also has 'BondIt Media Capital' (same company),https://letterboxd.com/tmdb/1518403/
+20th Century Animation,20th Century Fox Animation,production,rename,15,14,,Ice Age 6; renamed Jan 2020 after Disney bought Fox. Exact match gives 0 films,https://en.wikipedia.org/wiki/20th_Century_Animation
+Pascal Pictures,Pascal Pictures,production,same_name,12,12,,Narnia (Amy Pascal),https://letterboxd.com/tmdb/1147572/
+C.S. Lewis Company,C.S. Lewis Company,production,same_name,1,1,,Narnia,https://letterboxd.com/tmdb/1147572/
+NB/GG Pictures,NB/GG Pictures,production,same_name,2,2,,Narnia (Noah Baumbach/Greta Gerwig),https://letterboxd.com/tmdb/1147572/
+Midnight Road Entertainment,,production,new_company,0,0,,Narnia,https://letterboxd.com/tmdb/1147572/
+Netflix,Netflix,production,same_name,7,0,,Narnia,https://letterboxd.com/tmdb/1147572/
+Moonbug Entertainment,,production,new_company,0,0,,CoComelon; no films in our data,https://letterboxd.com/tmdb/1480503/
+DreamWorks Animation,DreamWorks Animation,production,same_name,45,43,,CoComelon; Universal-owned but no major keyword,https://letterboxd.com/tmdb/1480503/
+Outlier Society,Outlier Society Productions,production,rename,3,3,,Thomas Crown (Michael B. Jordan's company),https://letterboxd.com/tmdb/615121/
+Atlas Entertainment,Atlas Entertainment,production,same_name,23,18,,Thomas Crown,https://letterboxd.com/tmdb/615121/
+Amazon MGM Studios,Amazon Studios|Metro-Goldwyn-Mayer,production,merger,190,149,,Thomas Crown. Amazon bought MGM (2022); Amazon Studios renamed Amazon MGM Studios Oct 2023,https://en.wikipedia.org/wiki/Amazon_MGM_Studios
+Toberoff Productions,,production,new_company,0,0,,Thomas Crown,https://letterboxd.com/tmdb/615121/
+Red Room Pictures,,production,new_company,0,0,,"Exorcist: Martyrs (Mike Flanagan/Trevor Macy, post-Intrepid); no films under this name in our data",https://letterboxd.com/tmdb/1297467/
+Morgan Creek Entertainment,Morgan Creek,production,rename,23,22,,Exorcist: Martyrs,https://letterboxd.com/tmdb/1297467/
+Blumhouse Atomic Monster,Blumhouse Productions|Atomic Monster,production,merger,100,78,,Exorcist: Martyrs. Merger closed Jan 2 2024,https://en.wikipedia.org/wiki/Atomic_Monster
+The Cantillon Company,The Cantillon Company,production,same_name,4,4,,The Nightingale,https://letterboxd.com/tmdb/458896/
+TriStar Pictures,TriStar Pictures,production,same_name,41,36,,The Nightingale; Sony label but no major keyword,https://letterboxd.com/tmdb/458896/
+Lewellen Pictures,,production,new_company,0,0,,The Nightingale,https://letterboxd.com/tmdb/458896/
+Hello Sunshine,Hello Sunshine|Hello Sunshine Films,production,same_name,2,1,,The Nightingale,https://letterboxd.com/tmdb/458896/
+3000 Pictures,3000 Pictures,production,same_name,1,1,,The Nightingale,https://letterboxd.com/tmdb/458896/
+HarperCollins Publishers,HarperCollins Publishers,production,same_name,1,1,,The Nightingale,https://letterboxd.com/tmdb/458896/
+Original Film,Original Film,production,same_name,55,49,,Sonic 4,https://letterboxd.com/tmdb/1401586/
+Blur Studio,Blur Studio,production,same_name,2,2,,Sonic 4,https://letterboxd.com/tmdb/1401586/
+Marza Animation Planet,Marza Animation Planet,production,same_name,5,3,,Sonic 4,https://letterboxd.com/tmdb/1401586/
+Blumhouse Atomic,Blumhouse Productions|Atomic Monster,production,merger,100,78,,Nov 2026 rename of Blumhouse Atomic Monster,https://www.thewrap.com/creative-content/movies/jason-blum-james-wan-rebrand-as-blumhouse-atomic/
+20th Century Studios,20th Century Fox|20th Century Studios,production,rename,270,246,,Renamed Jan 2020; data has both names,https://en.wikipedia.org/wiki/20th_Century_Studios
+Searchlight Pictures,Fox Searchlight Pictures|Searchlight Pictures,production,rename,114,89,,Renamed Jan 2020; data has both names,https://en.wikipedia.org/wiki/Searchlight_Pictures
+Metro-Goldwyn-Mayer Pictures,Metro-Goldwyn-Mayer,production,rename,159,133,,Name variant used on recent Amazon MGM titles,https://en.wikipedia.org/wiki/Metro-Goldwyn-Mayer
+Skydance,Skydance,production,same_name,29,25,,Merged with Paramount Global Aug 7 2025 (Paramount Skydance); label still credited separately,https://ir.paramount.com/news-releases/news-release-details/skydance-media-and-paramount-global-complete-merger-creating
+Paramount Animation,Paramount Animation,production,same_name,7,7,,Paramount Skydance label,https://en.wikipedia.org/wiki/Paramount_Animation
+DC Studios,DC Films|DC Entertainment,production,rename,41,27,,DC Films reorganized as DC Studios (Nov 2022) under Warner Bros. Discovery,https://en.wikipedia.org/wiki/DC_Studios
+Warner Bros. Pictures,Warner Bros. Pictures,production,same_name,366,320,,Paramount Skydance agreed to buy Warner Bros. Discovery (Feb 2026; regulatory clearances reported Aug 2026; closing not confirmed). Studio name unchanged,https://www.npr.org/2026/06/12/nx-s1-5856563/justice-dept-approves-paramounts-acquisition-of-warner-bros-discovery
+Warner Bros. Pictures Animation,Warner Bros. Pictures Animation,production,same_name,10,10,,,https://en.wikipedia.org/wiki/Warner_Bros._Pictures_Animation
+New Line Cinema,New Line Cinema,production,same_name,177,163,,WB label,https://en.wikipedia.org/wiki/New_Line_Cinema
+Lionsgate,Lionsgate|Lions Gate Films,production,same_name,273,208,,Studio business separated from Starz May 2025 as Lionsgate Studios Corp; data has both spellings,https://au.variety.com/2025/tv/news/lionsgate-starz-officially-separate-public-companies-22380
+Lionsgate Studios,Lionsgate|Lions Gate Films,production,rename,273,208,,Post-Starz-split corporate name (May 2025),https://au.variety.com/2025/tv/news/lionsgate-starz-officially-separate-public-companies-22380
+Entertainment One,Entertainment One,production,division,42,26,,Acquired by Lionsgate Dec 2023; keep own history,https://en.wikipedia.org/wiki/Entertainment_One
+Walt Disney Pictures,Walt Disney Pictures,production,same_name,171,148,,,https://en.wikipedia.org/wiki/Walt_Disney_Pictures
+Pixar,Pixar,production,same_name,27,24,,TMDB name 'Pixar',https://en.wikipedia.org/wiki/Pixar
+Illumination,Illumination,production,same_name,15,14,,Universal label,https://en.wikipedia.org/wiki/Illumination_(company)
+Sony Pictures Animation,Sony Pictures Animation,production,same_name,25,20,,,https://en.wikipedia.org/wiki/Sony_Pictures_Animation
+A24,A24,production,same_name,29,19,,No change,https://en.wikipedia.org/wiki/A24
+Neon,Neon,production,same_name,2,1,,No change (rarely a producer),https://en.wikipedia.org/wiki/Neon_(company)
+Apple Studios,Apple Studios,production,same_name,4,2,,,https://en.wikipedia.org/wiki/Apple_Studios
+Universal Pictures,Universal Pictures,distributor,same_name,348,341,literal:Major / canonical:Major,-> Major,https://www.the-numbers.com/movie/Violent-Night-2-(2026)
+A24,A24,distributor,same_name,99,68,literal:Specialty / canonical:Specialty,-> Specialty,https://www.the-numbers.com/movie/Debut-The-(2026)
+Walt Disney Studios Motion Pictures,Walt Disney Studios Motion Pictures,distributor,same_name,11,11,literal:Major / canonical:Major,-> Major (pipeline maps to Disney),https://en.wikipedia.org/wiki/Avengers:_Doomsday
+Warner Bros. Pictures,Warner Bros. Pictures,distributor,same_name,339,328,literal:Major / canonical:Major,-> Major; parent sale to Paramount Skydance pending/closing,https://en.wikipedia.org/wiki/Dune:_Part_Three
+Paramount Pictures,Paramount Pictures,distributor,same_name,303,279,literal:Major / canonical:Major,-> Major; parent is Paramount Skydance,https://en.wikipedia.org/wiki/Paramount_Pictures
+Sony Pictures Releasing,Sony Pictures Entertainment,distributor,rename,253,248,literal:Major / canonical:Major,-> Major. Pipeline STUDIO dict maps both names to Sony; data mostly uses 'Sony Pictures Entertainment',https://en.wikipedia.org/wiki/Sony_Pictures_Releasing
+Focus Features,Focus Features,distributor,same_name,162,115,literal:Specialty / canonical:Specialty,-> Specialty,https://en.wikipedia.org/wiki/Focus_Features
+Neon,Neon,distributor,same_name,29,16,literal:Specialty / canonical:Specialty,-> Specialty only with exact 'Neon'; data variant 'NEON' (12) maps to Other in the pipeline,https://en.wikipedia.org/wiki/Neon_(company)
+NEON,Neon,distributor,rename,29,16,literal:Other / canonical:Specialty,Capitalization variant; pipeline literally maps it to Other,https://en.wikipedia.org/wiki/Neon_(company)
+Amazon MGM Studios,Amazon Studios,distributor,merger,31,18,literal:Other / canonical:Other,Literal pipeline -> Other (name not in any set). Alternative canonical 'Metro-Goldwyn-Mayer' (97 films) -> Mini-major: Amazon MGM's theatrical arm is the old MGM/UAR operation. DECISION NEEDED,https://en.wikipedia.org/wiki/Amazon_MGM_Studios
+Cineverse,Cinedigm,distributor,rename,17,1,literal:Other / canonical:Other,Cinedigm renamed Cineverse May 22 2023 -> Other either way,https://deadline.com/2023/05/cinedigm-renamed-cineverse-streaming-ceo-chris-mcgurk-1235373598
+20th Century Studios,20th Century Studios|20th Century Fox,distributor,rename,301,294,literal:Major / canonical:Major,-> Major (pipeline dict maps it to 20th Century Fox),https://en.wikipedia.org/wiki/20th_Century_Studios
+Netflix,Netflix,distributor,same_name,51,24,literal:Other / canonical:Other,-> Other,https://en.wikipedia.org/wiki/Narnia:_The_Magician%27s_Nephew
+Searchlight Pictures,Fox Searchlight,distributor,rename,69,56,literal:Other / canonical:Specialty,"Pipeline quirk: literal 'Searchlight Pictures' -> Other, 'Fox Searchlight' -> Specialty. Recommend Specialty",https://en.wikipedia.org/wiki/Searchlight_Pictures
+Lionsgate,Lionsgate Films|Lionsgate,distributor,same_name,313,248,literal:Mini-major / canonical:Mini-major,-> Mini-major; Starz split May 2025 doesn't change the label,https://au.variety.com/2025/tv/news/lionsgate-starz-officially-separate-public-companies-22380
+Angel Studios,Angel Studios,distributor,same_name,2,1,literal:Other / canonical:Other,-> Other (formerly VidAngel; only 2 films in data),https://en.wikipedia.org/wiki/Angel_Studios
+Bleecker Street,Bleecker Street Media|Bleecker Street,distributor,same_name,33,16,literal:Other / canonical:Other,-> Other,https://en.wikipedia.org/wiki/Bleecker_Street_(company)
+Metro-Goldwyn-Mayer,Metro-Goldwyn-Mayer,distributor,same_name,97,85,literal:Mini-major / canonical:Mini-major,-> Mini-major (pre-Amazon label),https://en.wikipedia.org/wiki/Metro-Goldwyn-Mayer
