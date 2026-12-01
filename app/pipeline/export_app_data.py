@@ -147,6 +147,8 @@ for _, r in lookup.iterrows():
         "uid": r["film_uid"], "id": r["id"] if r["in_tmdb"] else None, "title": r["title"], "year": int(r["year"]),
         "date": r["release_date"].strftime("%Y-%m-%d") if pd.notna(r["release_date"]) else None, "poster": r["poster"],
         "budget": r["fin_budget"], "gross": r["domestic_gross"], "mult": r["us_multiple"],
+        # Worldwide gross (post-release; shown on the movie page's balance sheet only, never a model input)
+        "world": r["fin_revenue"] if pd.notna(r["fin_revenue"]) and pd.notna(r["domestic_gross"]) and r["fin_revenue"] >= r["domestic_gross"] else None,
         "winner": bool(r["winner"]) if in_pop and pd.notna(r["winner"]) else None, "inPop": in_pop,
         "genre": r["primary_genre"], "genres": r["genres_all"], "rating": r["mpaa_rating"], "studio": r["distributor_studio"],
         "director": r["director"], "companies": r["production_companies"],
