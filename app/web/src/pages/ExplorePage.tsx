@@ -4,6 +4,7 @@ import {
   Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis,
 } from "recharts"
 import { ExploreTabs } from "@/components/ExploreTabs"
+import { ReturnHistogram } from "@/components/ReturnHistogram"
 import { Card, CardContent } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { money, pct, times } from "@/lib/format"
@@ -20,6 +21,7 @@ const AXIS = { stroke: "oklch(1 0 0 / 25%)", tick: { fill: "oklch(0.7 0.01 260)"
 
 const ERAS: Record<string, [number, number]> = { "All years": [2000, 2023], "2000–09": [2000, 2009], "2010–19": [2010, 2019], "2020–23": [2020, 2023] }
 const GROUPS = ["Major", "Mini-major", "Specialty", "Other"]
+
 const group = (f: Film) => (f.x.distributor_group === "Blank" || !f.x.distributor_group ? "Other" : f.x.distributor_group)
 
 type Scored = Film & { mult: number; gross: number; winner: boolean }
@@ -141,6 +143,8 @@ export function ExplorePage() {
           <Card key={l}><CardContent><div className="text-xs text-muted-foreground">{l}</div><div className="font-heading text-4xl leading-none tabular-nums">{v}</div></CardContent></Card>
         ))}
       </div>
+
+      <ReturnHistogram mults={shown.map((f) => f.mult)} />
 
       <Panel title="Budget vs. what it made" note="Each dot is a film. Both axes are log scale. Tap a dot to open the movie.">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">

@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react"
 import { Link, useNavigate, useParams } from "react-router-dom"
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
 import { Poster } from "@/components/PosterRow"
+import { ReturnHistogram } from "@/components/ReturnHistogram"
 import { Card, CardContent } from "@/components/ui/card"
 import { loadCollections, type ChartRow, type Collections, type Entry, type Franchise } from "@/lib/collections"
 import type { Film } from "@/lib/data"
@@ -117,6 +118,14 @@ function BudgetChart({ rows, note }: { rows: Row[]; note: string }) {
   )
 }
 
+/** Return histogram for every film in a list that has a US return. */
+function CollectionHistogram({ films }: { films: Entry[] }) {
+  const { films: all } = useData()
+  const byUid = new Map(all.map((f) => [f.uid, f]))
+  const mults = films.map(([uid]) => byUid.get(uid)?.mult).filter((m): m is number => m != null)
+  return mults.length > 1 ? <ReturnHistogram mults={mults} title="How the films did" /> : null
+}
+
 /** Numbers about the whole collection. */
 function StatStrip({ children }: { children: ReactNode }) {
   return <Card><CardContent className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-6">{children}</CardContent></Card>
@@ -146,6 +155,7 @@ function FranchiseView({ f }: { f: Franchise }) {
           <Stat label="Worst" value={times(worst.mult)} hint={title(worst.uid)} />
       </StatStrip>
 
+      {f.n >= 10 && <ReturnHistogram mults={rows.map((r) => r.mult)} title="How the films did" />}
       <BudgetChart rows={rows} note="In release order. Tap a film to open it." />
 
       {hasReviews && (
@@ -234,6 +244,7 @@ export function CollectionPage() {
         <Stat label="Winners" value={`${col.stats.wins} of ${col.stats.with_money}`} hint="hit 1.25×" />
         <Stat label="Reviews" value={col.stats.critics != null ? `${Math.round(col.stats.critics)}%` : "—"} hint={col.stats.audiences != null ? `critics avg · audiences ${Math.round(col.stats.audiences)}%` : "critics avg"} />
       </StatStrip>
+      <CollectionHistogram films={col.films} />
       {col.chart.length > 1 && <BudgetChart rows={toRows(col.chart)} note={`The first ${col.chart.length} in list order. Tap a film to open it.`} />}
       <Cards films={col.films} ranked />
     </div>

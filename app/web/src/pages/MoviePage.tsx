@@ -17,6 +17,24 @@ import { surprise } from "@/model/surprise"
 
 const TONE = { good: "bg-emerald-600 text-white", bad: "bg-rose-600 text-white", neutral: "bg-zinc-600 text-white" }
 
+/** A Rotten Tomatoes score: big number, a small bar, and a word so it's never color alone. */
+function Score({ label, value }: { label: string; value?: number | null }) {
+  if (value == null) return null
+  const good = value >= 60
+  return (
+    <div className="w-32">
+      <div className="text-xs text-muted-foreground">{label}</div>
+      <div className="flex items-baseline gap-2">
+        <span className="font-heading text-4xl leading-none tabular-nums">{Math.round(value)}%</span>
+        <span className={`text-xs font-medium ${good ? "text-[var(--signal-green)]" : "text-[var(--signal-red)]"}`}>{good ? "liked it" : "didn't"}</span>
+      </div>
+      <div className="mt-1 h-1.5 rounded-full bg-muted">
+        <div className="h-full rounded-full" style={{ width: `${value}%`, background: good ? "var(--signal-green)" : "var(--signal-red)" }} />
+      </div>
+    </div>
+  )
+}
+
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
     <div>
@@ -75,6 +93,12 @@ export function MoviePage() {
               {(tm?.genres.map((g) => g.name) ?? film?.genres?.split(", ") ?? []).map((g) => <Badge key={g} variant="outline">{g}</Badge>)}
               {film?.rating && <Badge variant="outline">{film.rating}</Badge>}
             </div>
+            {(film?.critics != null || film?.audiences != null) && (
+              <div className="flex flex-wrap gap-6">
+                <Score label="Critics" value={film?.critics} />
+                <Score label="Audiences" value={film?.audiences} />
+              </div>
+            )}
             {tm?.overview && <p className="max-w-2xl text-sm leading-relaxed">{tm.overview}</p>}
             <div className="flex flex-wrap gap-3 pt-1">
               <Link to={`/build?from=${id}`} className={buttonVariants()}>Open in Build a movie</Link>
