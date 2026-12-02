@@ -60,7 +60,7 @@ collections, groups = {}, []
 
 
 # Lists picked by return or profit would get a pointless "60 of 60 were winners" line, so they skip the summary.
-NO_SUMMARY = {"insane-returns", "biggest-profit", "biggest-returns", "low-budget-breakouts", "biggest-flops", "lowest-returns", "panned-but-paid",
+NO_SUMMARY = {"biggest-profit", "biggest-returns", "biggest-flops", "lowest-returns", "panned-but-paid",
               "loved-but-lost", "sure-things"}
 
 
@@ -93,15 +93,10 @@ def add(group, slug, title, blurb, df, hook, support):
 
 
 # Money ----------------------------------------------------------------------------------------------------------------
-add("The money", "insane-returns", "Insane returns", "Every film that made 20× its budget or more at the US box office.",
-    P[P["mult"] >= 20].sort_values("mult", ascending=False),
-    lambda r: f"{X(r['mult'])} return · {M(r['domestic_gross'])} US", lambda r: f"on a {M(r['fin_budget'])} budget")
 add("The money", "biggest-profit", "Biggest US profit", "US box office minus budget, biggest first.",
     P.nlargest(N, "profit"), lambda r: f"{M(r['profit'])} profit", lambda r: f"on a {M(r['fin_budget'])} budget ({X(r['mult'])})")
-add("The money", "biggest-returns", "Biggest returns", "US box office as a multiple of budget, for budgets of $10M or more.",
-    P[P["fin_budget"] >= 10e6].nlargest(N, "mult"), lambda r: f"{X(r['mult'])} return · {M(r['domestic_gross'])} US", lambda r: f"on a {M(r['fin_budget'])} budget")
-add("The money", "low-budget-breakouts", "Low-budget breakouts", "Films made for under $10M that returned the most.",
-    P[P["fin_budget"] < 10e6].nlargest(N, "mult"), lambda r: f"{X(r['mult'])} return · {M(r['domestic_gross'])} US", lambda r: f"on a {M(r['fin_budget'])} budget")
+add("The money", "biggest-returns", "Biggest returns", "US box office as a multiple of budget, any budget.",
+    P.nlargest(N, "mult"), lambda r: f"{X(r['mult'])} return · {M(r['domestic_gross'])} US", lambda r: f"on a {M(r['fin_budget'])} budget")
 add("The money", "biggest-flops", "Biggest flops", "Most money short of budget at the US box office, wide releases only.",
     P[P["wide"] & (P["profit"] < 0)].nsmallest(N, "profit"), lambda r: f"{M(-r['profit'])} lost", lambda r: f"on a {M(r['fin_budget'])} budget")
 add("The money", "lowest-returns", "Lowest returns", "Smallest US return on budget, for wide releases with budgets of $20M or more.",
