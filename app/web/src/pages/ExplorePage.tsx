@@ -1,5 +1,5 @@
-import { useMemo, useState, type ReactNode } from "react"
-import { Link, useNavigate } from "react-router-dom"
+import { useMemo, type ReactNode } from "react"
+import { Link, useNavigate, useSearchParams } from "react-router-dom"
 import {
   Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis,
 } from "recharts"
@@ -20,7 +20,6 @@ const GRID = "oklch(1 0 0 / 8%)"
 const AXIS = { stroke: "oklch(1 0 0 / 25%)", tick: { fill: "oklch(0.7 0.01 260)", fontSize: 11 } }
 
 const ERAS: Record<string, [number, number]> = { "All years": [2000, 2023], "2000–09": [2000, 2009], "2010–19": [2010, 2019], "2020–23": [2020, 2023] }
-const GROUPS = ["Major", "Mini-major", "Specialty", "Other"]
 
 const group = (f: Film) => (f.x.distributor_group === "Blank" || !f.x.distributor_group ? "Other" : f.x.distributor_group)
 
@@ -92,10 +91,21 @@ function Board({ title, note, films, value, more }: { title: string; note: strin
 export function ExplorePage() {
   const { films, model } = useData()
   const navigate = useNavigate()
-  const [genre, setGenre] = useState("All genres")
-  const [dist, setDist] = useState("All distributors")
-  const [era, setEra] = useState("All years")
-  const [yDollars, setYDollars] = useState(false)
+  // Filters live in the URL (?genre=Comedy&dist=Major&era=2010–19&y=gross) so Back, refresh and shared links keep them.
+  const [params, setParams] = useSearchParams()
+  const genre = params.get("genre") ?? "All genres"
+  const dist = params.get("dist") ?? "All distributors"
+  const era = params.get("era") ?? "All years"
+  const yDollars = params.get("y") === "gross"
+  const setParam = (k: string, v: string | null) => setParams((p) => {
+    const n = new URLSearchParams(p)
+    if (v == null) n.delete(k); else n.set(k, v)
+    return n
+  }, { replace: true, preventScrollReset: true })
+  const setGenre = (v: string) => setParam("genre", v === "All genres" ? null : v)
+  const setDist = (v: string) => setParam("dist", v === "All distributors" ? null : v)
+  const setEra = (v: string) => setParam("era", v === "All years" ? null : v)
+  const setYDollars = (v: boolean) => setParam("y", v ? "gross" : null)
 
   const scored = useMemo(() => films.filter((f): f is Scored => f.inPop && f.mult != null && f.gross != null && f.winner != null && f.budget > 0), [films])
   const genres = useMemo(() => [...model.keep_genres].sort(), [model])
@@ -103,11 +113,18 @@ export function ExplorePage() {
   // Each chart ignores its own filter so you can still compare across that dimension.
   const inEra = (f: Scored) => f.year >= ERAS[era][0] && f.year <= ERAS[era][1]
   const inGenre = (f: Scored) => genre === "All genres" || f.genre === genre
-  const inDist = (f: Scored) => dist === "All distributors" || group(f) === dist
+  // Distributors = real studios with 30+ scored films (smaller ones and films with no distributor listed are left out)
+  const studios = useMemo(() => {
+    const n = new Map<string, number>()
+    for (const f of scored) if (f.studio) n.set(f.studio, (n.get(f.studio) ?? 0) + 1)
+    return [...n].filter(([, c]) => c >= 30).map(([k]) => k).sort()
+  }, [scored])
+  const studioGroup = useMemo(() => new Map(scored.filter((f) => f.studio).map((f) => [f.studio!, group(f)])), [scored])
+  const inDist = (f: Scored) => dist === "All distributors" || !studios.includes(dist) || f.studio === dist
   const shown = scored.filter((f) => inEra(f) && inGenre(f) && inDist(f))
 
   const byGenre = rates(scored.filter((f) => inEra(f) && inDist(f)), (f) => f.genre).sort((a, b) => b.rate - a.rate)
-  const byDist = rates(scored.filter((f) => inEra(f) && inGenre(f)), group, 10).sort((a, b) => GROUPS.indexOf(String(a.key)) - GROUPS.indexOf(String(b.key)))
+  const byDist = rates(scored.filter((f) => inEra(f) && inGenre(f) && f.studio && studios.includes(f.studio)), (f) => f.studio, 10).sort((a, b) => b.rate - a.rate)
   const byYear = rates(scored.filter((f) => inGenre(f) && inDist(f)), (f) => f.year, 5).sort((a, b) => Number(a.key) - Number(b.key))
 
   const winRate = shown.length ? shown.filter((f) => f.winner).length / shown.length : 0
@@ -117,7 +134,7 @@ export function ExplorePage() {
   const winners = points.filter((p) => p.winner), others = points.filter((p) => !p.winner)
 
   const big = (min: number) => shown.filter((f) => f.budget >= min)
-  const topWinners = [...big(10e6)].sort((a, b) => b.mult - a.mult).slice(0, 8)
+  const topWinners = [...shown].sort((a, b) => b.mult - a.mult).slice(0, 8)
   // Wide releases only: films with a token US run (streaming, foreign) would crowd the list at 0.0×.
   const flops = [...big(50e6).filter((f) => f.gross >= 10e6)].sort((a, b) => a.mult - b.mult).slice(0, 8)
   const surprises = shown.filter((f) => f.chanceSrc === "oof" && f.budget >= 5e6).sort((a, b) => b.mult * (1 - b.chance) - a.mult * (1 - a.chance)).slice(0, 8)
@@ -134,7 +151,7 @@ export function ExplorePage() {
 
       <div className="flex flex-col gap-2 sm:flex-row">
         <Pick value={genre} options={["All genres", ...genres]} onChange={setGenre} />
-        <Pick value={dist} options={["All distributors", ...GROUPS]} onChange={setDist} />
+        <Pick value={dist} options={["All distributors", ...studios]} onChange={setDist} />
         <Pick value={era} options={Object.keys(ERAS)} onChange={setEra} />
       </div>
 
@@ -201,15 +218,15 @@ export function ExplorePage() {
         </Panel>
 
         <div className="space-y-6">
-          <Panel title="Winner rate by distributor" note="Major = the big studios. Tap a bar to filter.">
-            <div className="h-40">
+          <Panel title="Winner rate by distributor" note="Studios with 30+ films (10+ within your filters). Tap a bar to filter.">
+            <div style={{ height: byDist.length * 24 + 20 }}>
               <ResponsiveContainer>
                 <BarChart data={byDist} layout="vertical" margin={{ top: 0, right: 40, bottom: 0, left: 0 }} barCategoryGap={4}>
                   <XAxis type="number" domain={[0, 1]} hide />
-                  <YAxis type="category" dataKey="key" width={90} axisLine={false} tickLine={false} tick={AXIS.tick} />
+                  <YAxis type="category" dataKey="key" width={150} interval={0} axisLine={false} tickLine={false} tick={AXIS.tick} />
                   <Tooltip cursor={{ fill: "oklch(1 0 0 / 5%)" }} content={({ payload }) => {
                     const r = payload?.[0]?.payload as { key: string; n: number; rate: number } | undefined
-                    return r ? <Tip><b>{r.key}</b><br />{pct(r.rate)} winners of {r.n} films</Tip> : null
+                    return r ? <Tip><b>{r.key}</b> · {studioGroup.get(r.key)}<br />{pct(r.rate)} winners of {r.n} films</Tip> : null
                   }} />
                   <Bar dataKey="rate" radius={[0, 4, 4, 0]} isAnimationActive={false} onClick={(d) => setDist(dist === d.key ? "All distributors" : String(d.key))}
                     label={{ position: "right", fill: "oklch(0.8 0.01 260)", fontSize: 11, formatter: (v: number) => pct(v) }}>
@@ -240,7 +257,7 @@ export function ExplorePage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <Board title="Biggest winners" note="Highest return, budget $10M or more." more="biggest-returns" films={topWinners} value={(f) => <b>{times(f.mult)}</b>} />
+        <Board title="Biggest winners" note="Highest return on budget, any budget." more="biggest-returns" films={topWinners} value={(f) => <b>{times(f.mult)}</b>} />
         <Board title="Biggest flops" note="Lowest return, budget $50M+, wide US release ($10M+ gross)." more="lowest-returns" films={flops} value={(f) => <><b>{times(f.mult)}</b><div className="text-xs text-muted-foreground">US {money(f.gross)}</div></>} />
         <Board title="Model surprises" note="Big returns the model didn't see coming." more="fooled-the-model" films={surprises} value={(f) => <><b>{times(f.mult)}</b><div className="text-xs text-muted-foreground">model gave {pct(f.chance)}</div></>} />
       </div>

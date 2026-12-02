@@ -150,8 +150,11 @@
 
 /* Logo: "Green" in a green gradient, with a star-burst lens flare on the top of the G */
 .logo { display: inline-flex; align-items: baseline; }
-.logo-green { background: linear-gradient(180deg, oklch(0.93 0.14 150), var(--signal-green) 55%, oklch(0.62 0.19 150));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+/* The gradient is set on both spans: Safari/iOS doesn't paint a parent's text-clipped background into an
+   inline-block child, which left the G invisible on phones. */
+.logo-green, .logo-g { background: linear-gradient(180deg, oklch(0.93 0.14 150), var(--signal-green) 55%, oklch(0.62 0.19 150));
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.logo-green {
   filter: drop-shadow(0 0 8px color-mix(in oklch, var(--signal-green) 45%, transparent)); }
 .logo-g { position: relative; display: inline-block; }
 /* soft bloom: a bright center that melts into a wide green glow, no hard edges */
