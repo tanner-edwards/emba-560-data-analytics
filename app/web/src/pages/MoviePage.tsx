@@ -4,6 +4,7 @@ import { BackButton } from "@/components/BackButton"
 import { BalanceSheet } from "@/components/BalanceSheet"
 import { ChanceMeter } from "@/components/ChanceMeter"
 import { ReturnMeter } from "@/components/ReturnMeter"
+import { driverValues, ScoreDrivers } from "@/components/ScoreDrivers"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -12,7 +13,7 @@ import { money } from "@/lib/format"
 import { hasTmdbKey, img, movieDetails, type MovieDetails } from "@/lib/tmdb"
 import { useData } from "@/lib/useData"
 import { inputsFromTmdb, type Prepared } from "@/model/inputs"
-import { score } from "@/model/score"
+import { score, type ModelInputs } from "@/model/score"
 import { surprise } from "@/model/surprise"
 
 const TONE = { good: "bg-emerald-600 text-white", bad: "bg-rose-600 text-white", neutral: "bg-zinc-600 text-white" }
@@ -31,6 +32,26 @@ function Score({ label, value }: { label: string; value?: number | null }) {
       <div className="mt-1 h-1.5 rounded-full bg-muted">
         <div className="h-full rounded-full" style={{ width: `${value}%`, background: good ? "var(--signal-green)" : "var(--signal-red)" }} />
       </div>
+    </div>
+  )
+}
+
+/** "What drove the model's score": help/hurt bars vs. a typical film, with a note when the honest chance differs. */
+function Drivers({ x, director, honest }: { x: ModelInputs; director?: string; honest?: number }) {
+  const { model } = useData()
+  const main = score(model, x)
+  return (
+    <div className="space-y-3">
+      <div>
+        <h3 className="font-heading text-2xl leading-none">What drove the model's score</h3>
+        <p className="text-xs text-muted-foreground">Each factor compared with a typical film from 2000–2023. Longer bars move the chance more.</p>
+      </div>
+      <ScoreDrivers x={x} values={driverValues(model, x, { director })} />
+      {honest != null && Math.abs(main - honest) >= 0.03 && (
+        <p className="text-xs text-muted-foreground">
+          Breakdown from our main model, which scores this film at {Math.round(main * 100)}%. The {Math.round(honest * 100)}% above comes from a version that never saw it.
+        </p>
+      )}
     </div>
   )
 }
@@ -115,6 +136,7 @@ export function MoviePage() {
               <ChanceMeter chance={film.chance} label={film.chanceSrc === "oof" ? "What the model gave it" : "Model's chance"} />
               {film.mult != null ? <ReturnMeter mult={film.mult} /> : <p className="self-center text-sm text-muted-foreground">No US box office in our data, so we can't say how it actually did.</p>}
             </div>
+            <Drivers x={film.x} director={film.director ?? undefined} honest={film.chanceSrc === "oof" ? film.chance : undefined} />
             {s && (
               <div className="flex flex-wrap items-center gap-3">
                 <span className={`rounded-full px-3 py-1 text-sm font-medium ${TONE[s.tone]}`}>{s.label}</span>
@@ -149,6 +171,7 @@ export function MoviePage() {
                 </ul>
               )}
             </div>
+            {prep && <div className="sm:col-span-2"><Drivers x={prep.x} director={prep.director.join(", ") || undefined} /></div>}
           </CardContent>
         </Card>
       )}

@@ -32,6 +32,21 @@ function baseline(model: Model, films: Film[]) {
   return b
 }
 
+const track = (n?: number | null, r?: number | null) =>
+  n ? `${n} earlier film${n > 1 ? "s" : ""}${r != null ? `, ${Math.round(r * 100)}% winners` : ""}` : "no earlier films"
+const usd = (v?: number | null) => (v == null ? "?" : v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : v >= 1e6 ? `$${Math.round(v / 1e6)}M` : `$${Math.round(v / 1e3)}K`)
+
+/** The value text shown under each driver's name, from the model inputs (plus names when we have them). */
+export function driverValues(model: Model, x: ModelInputs, names: { director?: string } = {}): Partial<Record<string, string>> {
+  const genre = x.primary_genre && model.keep_genres.includes(x.primary_genre) ? x.primary_genre : `${x.primary_genre ?? "?"} (counts as Other)`
+  return {
+    budget: usd(x.fin_budget), sequel: x.sequel ? "Yes" : "No", genre, rating: x.mpaa_rating ?? "?", runtime: `${x.runtime_min ?? "?"} min`,
+    director: `${names.director ? `${names.director}: ` : ""}${track(x.director_prior_films, x.director_prior_hit_rate)}`,
+    studio: track(x.company_prior_films, x.company_prior_hit_rate),
+    major: x.major_producer ? "Yes" : "No", distributor: x.distributor_group ?? "?", origin: x.origin_group ?? "?", weekday: x.release_weekday ?? "?",
+  }
+}
+
 const size = (v: number) => (Math.abs(v) >= 0.5 ? "big" : Math.abs(v) >= 0.2 ? "medium" : "small")
 
 /** What pushes this film's chance up or down vs. a typical film, biggest first, as a diverging bar list. */
