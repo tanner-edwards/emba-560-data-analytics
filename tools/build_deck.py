@@ -112,7 +112,7 @@ title(s, "Our recommendation: three decisions, by use")
 cards = [
     ("PILOT", TEAL, "Broad slate", "Studio, specialty and foreign films together", "Top 20% caught 44.4% of winners vs 32.0% for the best simple rule (+12.4 pts, 95% CI +8.1 to +16.9)"),
     ("SATISFICE", GOLD, "Studio-only slate", "Major and mini-major releases", "Model adds only +1.4 pts over a rule relearned on studio films (CI −2.3 to +6.1): use the rule"),
-    ("STOP", RED, "Director track record", "The contract's focal factor", "Capture is 1.0 pt higher without it: report as a null finding, never rank directors"),
+    ("STOP", RED, "Director track record", "The contract's focal factor", "Capture is 0.7 pt higher without it: report as a null finding, never rank directors"),
 ]
 for i, (tag, col, head, sub, ev) in enumerate(cards):
     x = 0.6 + i * 4.1
@@ -172,7 +172,7 @@ bar_chart(s, 0.6, 1.45, 7.2, 5.3, ["2016–19 test", "2020–23 COVID years"],
 box(s, 8.2, 1.6, 4.5, 4.3, name="Policy card")
 text(s, 8.5, 1.85, 3.9, 4.5, [
     [("Calibrated on the test", {"bold": True, "size": 18, "font": HEAD})],
-    "Predicted 34.9% vs actual 35.7%; every fifth within 7.3 points.",
+    "Predicted 34.9% vs actual 35.7%; every fifth within 7.1 points.",
     [("17 points too high after COVID", {"bold": True, "size": 18, "font": HEAD})],
     "Predicted 43% vs actual 26.4%. The market shrank; the ranking still worked (+17.3 pts).",
     [("So the policy uses rank only", {"bold": True, "size": 18, "font": HEAD})],
@@ -200,7 +200,7 @@ notes(s, "[4:45-5:45] We looked hard for where it fails. First, among major-stud
 s = prs.slides.add_slide(BLANK); bg(s, WHITE)
 title(s, "How it would run: controls first")
 rows = [("Policy", "Top 20% by rank each year go first; every film still gets standard review"),
-        ("Review lane", "Top 20% of specialty/independent and of foreign films also get a look: ≈ 21 extra films a year, 43% of them won"),
+        ("Review lane", "Top 20% of specialty/independent and of foreign films also get a look: ≈ 21 extra films a year, 42% of them won"),
         ("People", "The owner monitors and can stop it; analysts see rank and drivers, make every call, log overrides"),
         ("Never", "An automatic reject, or any score or ranking of named people"),
         ("Stop rule", "Under +5 pts over the rule across two straight years, or calibration off by > 10 pts after refit"),
@@ -211,13 +211,13 @@ for i, (h, d) in enumerate(rows):
     text(s, 0.9, y + 0.1, 2.3, 0.56, h, size=17, font=HEAD, bold=True, color=TEAL, anchor=MSO_ANCHOR.MIDDLE)
     text(s, 3.3, y + 0.1, 9.2, 0.56, d, size=15, anchor=MSO_ANCHOR.MIDDLE)
 footer(s, "Launch Contract (textbook Table 13.2) and impact assessment (Table 15.2): report Appendix E; Sorensen-A10 §8d–8e.")
-notes(s, "[5:45-7:00] Here's how it would run. The top 20 percent by rank go first, and every film still gets its normal review. Because of the blind spot, the top 20 percent of specialty and of foreign films get their own look too; on past data that's about 21 extra films a year, and 43 percent of them were winners. People stay in charge: analysts see each film's rank and why, make every call, and log when they disagree. It never rejects a film and never scores named people. We stop or redirect if it fails to beat the rule by 5 points over two years, or if its calibration drifts more than 10 points after a refit. And the fallback is simple: the rule in a spreadsheet.")
+notes(s, "[5:45-7:00] Here's how it would run. The top 20 percent by rank go first, and every film still gets its normal review. Because of the blind spot, the top 20 percent of specialty and of foreign films get their own look too; on past data that's about 21 extra films a year, and 42 percent of them were winners. People stay in charge: analysts see each film's rank and why, make every call, and log when they disagree. It never rejects a film and never scores named people. We stop or redirect if it fails to beat the rule by 5 points over two years, or if its calibration drifts more than 10 points after a refit. And the fallback is simple: the rule in a spreadsheet.")
 
 # 8 ---------- Value ----------
 s = prs.slides.add_slide(BLANK); bg(s, WHITE)
 title(s, "Value: what one changed pick must be worth")
 text(s, 0.6, 1.55, 4.6, 1.2, "4.4", size=88, font=HEAD, bold=True, color=TEAL)
-text(s, 0.6, 3.0, 4.4, 1.6, ["more winners in the top 20% per 100 films scored, replacing losers", "95% CI 2.9 to 6.0 (2016–19); 4.6 in 2020–23"], size=16, color=INK)
+text(s, 0.6, 3.0, 4.4, 1.6, ["more winners in the top 20% per 100 films scored, replacing losers", "95% CI 2.9 to 6.1 (2016–19); 4.6 in 2020–23"], size=16, color=INK)
 cd = CategoryChartData(); cd.categories = ["Every pick acted on", "Half", "One in four", "One in ten"]
 cd.add_series("Base (d = 4.4)", (0.23, 0.45, 0.90, 2.25)); cd.add_series("Downside (d = 2.9)", (0.34, 0.68, 1.37, 3.42))
 gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(5.4), Inches(1.45), Inches(7.3), Inches(5.2), cd)
