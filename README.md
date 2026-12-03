@@ -122,6 +122,15 @@ Licenses, access dates and grain are recorded in the Data Receipt (`report/`, pl
 | `data/clean/edwards_tn_handcheck.csv` | 50 The Numbers ↔ TMDB matches (25 risky) for hand-checking. Written once, never overwritten | Tanner |
 | `tools/get_data.py` | Downloads all raw datasets (Kaggle + Box Office Mojo) into `data/raw/` | Tanner |
 | `tools/redact_emails.py` | Replaces gmail/cricut email addresses in exported transcripts with `[redacted email]` (keeps JSON valid); run after every export, since the repo is public | Matt |
+| `report/A10_Report_Sorensen_Edwards.docx` | **Final report** (Word): main body ≈ 6.5 pages in textbook Table 16.8 order; appendices A–I (Purpose Contract, Data Receipt and join check, Preparation Log, Appendix D trace, Launch Contract and impact assessment, AI correction, readiness gate, Iteration Ledger, traceability index). Numbers from the 4,941-film rerun, 2026-12-03. Drafted with Claude Code in Matt's session, incl. the data and modeling sections from Tanner's notebooks | Matt / Tanner |
+| `deck/A10_Briefing_Sorensen_Edwards.pptx` | **Briefing deck**: 10 slides, decision first, speaker notes timed to about 9 minutes; same numbers as the report. Submitted as a view-only link | Matt / Tanner |
+| `tools/build_report.py` | Regenerates the report from its text and `report/appendix_preparation_log.csv` (python-docx) | Matt |
+| `tools/build_deck.py` | Regenerates the deck with native charts and speaker notes (python-pptx) | Matt |
+| `A10_contract_amendments_PROPOSED.md` | Evidence record for contract amendments A1–A9 (A8 marked NOT ADOPTED); agreed amendments are copied into the frozen contract | Tanner / Matt |
+| `CLAUDE.md`, `AGENTS.md` | Standing instructions for AI assistants working in the repo (run order, notebook rules, feature-ideas rule) | Tanner |
+| `notebooks/Edwards-worth-seeing.ipynb` | Side study (extension, not part of the graded model): what reviews do, and a "worth seeing" model and slider (PR #16) | Tanner |
+| `data/raw/wikidata/wikidata_film_ratings_2026-11-29.csv`, `tools/get_wikidata_ratings.py`, `tools/wikidata_ratings.rq` | MPA ratings looked up on Wikidata for films missing one, used by the worth-seeing side study. Snapshot committed; CC0 | Tanner |
+| `app/` (`pipeline/`, `web/`), `.vercelignore` | **Greenlight** reporting web app (extension, PRs #17–#20): `app/pipeline/` exports model and film data to JSON, `app/web/` is the React site, deployed to Vercel. Not part of the graded analysis; its `export_app_data.py` still uses the pre-#21 `major_producer` pattern | Tanner |
 
 ## AI conversations
 
