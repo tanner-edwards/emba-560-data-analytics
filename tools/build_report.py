@@ -115,7 +115,7 @@ doc.add_heading("Picking Likely Winners Before Release: A Screen for US Theatric
 P("**EMBA 560, Assignment A10 (team project).** Submitted December 4, 2026.")
 P("**Team:** Matt Sorensen, Project Lead · Tanner Edwards, Data Scientist · Executive Sponsors: Tyler Allison, Collett Carter, Cameron Jefferies, Marcus Lucena.", 10)
 P("**Decision owner (stand-in role):** Head of Acquisitions at a film co-financier. No real stakeholder was interviewed; the report says so wherever it matters.", 10)
-P("**Evidence:** `A10-master.ipynb` (§1–5), `Sorensen-A10.ipynb` (§5–14), `Edwards-A10.ipynb`; every number below is traced to a notebook cell in Appendix I. All results use the final 4,941-film population (rerun December 3, 2026).", 10)
+P("**Evidence:** `A10-master.ipynb` (§1–5), `Sorensen-A10.ipynb` (§5–16), `Edwards-A10.ipynb`; every number below is traced to a notebook cell in Appendix K. All results use the final 4,941-film population (rerun December 3, 2026).", 10)
 
 # ================= 1 =================
 H1("1. Executive disposition and decision request")
@@ -127,10 +127,10 @@ B("**Director track record (the contract's focal factor): STOP the claim.** Remo
 T([
     ["CRISP-DM phase", "Where in this report", "Textbook tools used"],
     ["1. Business Understanding", "§2; Appendix A", "Problem scan; Project Purpose Contract with red-team, stop conditions and dated amendments (Ch 2, 5)"],
-    ["2. Data Understanding", "§3.1–3.2; Appendices B, G", "Data Receipt, univariate profile, join hand-check, readiness gate (Ch 6, §17.10)"],
-    ["3. Data Preparation", "§3.3; Appendix C", "Data Preparation Log with reconciliation and reversal paths; features with a time-order check (Ch 7, 9)"],
+    ["2. Data Understanding", "§3.1–3.2; Appendices B, G, H", "Data Receipt, univariate profile, join hand-check, readiness gate (Ch 6, §17.10)"],
+    ["3. Data Preparation", "§3.3; Appendices C, I", "Data Preparation Log with reconciliation and reversal paths; features with a time-order check (Ch 7, 9)"],
     ["4. Modeling", "§4.1, §4.3", "Baselines first; classification (winner yes/no: five model types, logistic regression with odds ratios) and regression (log US multiple) (Ch 11, 12)"],
-    ["5. Evaluation", "§4.2–4.5, §6; Appendices D, H", "Sealed test, stress test, sensitivity, failure slices, independent rebuild, break-even, stop logic (Ch 12, 14, 16)"],
+    ["5. Evaluation", "§4.2–4.5, §6; Appendices D, J", "Sealed test, stress test, sensitivity, failure slices, independent rebuild, break-even, stop logic (Ch 12, 14, 16)"],
     ["6. Deployment", "§5; Appendix E", "Launch Contract, impact assessment, monitoring, fallback (Ch 13, 15)"],
 ], [1.6, 1.6, 3.3], caption="**How the report covers the six CRISP-DM phases.**")
 P("**What the owner must accept:** the screen ranks, it does not forecast (its chances ran 17 points high in 2020–23); it rarely surfaces winners from specialty, independent and foreign films, so the policy adds a protected review lane for them; and its value depends on two numbers only a pilot can measure: how often a tag changes a deal, and what one changed pick is worth. The screen never approves, rejects or prices a film on its own.")
@@ -179,7 +179,7 @@ T([
     ["Missing coverage (by budget tier)", "MPAA blank for 46% of $1–5M films vs 7% of $60M+; creative type 63% vs 9%", "Blanks treated as a leak risk: flagged, kept out of the model (§4.4)"],
     ["Quality checks", "930 TMDB-only junk entries; 618 \"worldwide\" grosses that were US-only; 119 budget typos", "Exclusion rules; label on US box office (A7); budget repair"],
     ["Trend (all years, description)", "Median return 0.84× (2000–05) → ≈ 0.65× (2006–15) → 0.76× (2016–19) → 0.59× (COVID)", "Time-based splits; COVID years as a separate stress test (A5)"],
-], [1.5, 2.6, 2.4], size=8.5, caption="**Table 3. What exploration found and what it changed** (A10-master §2c–2g; Sorensen §3).")
+], [1.5, 2.6, 2.4], size=8.5, caption="**Table 3. What exploration found and what it changed** (A10-master §2c–2g; Sorensen §3, §16). All 12 predictors are profiled in Appendix H.")
 H2("3.3 Preparation and its consequences")
 P("All cleaning runs in the shared pipeline (`00_build` → `01_clean`); raw files are read-only and **no row is deleted**: excluded films keep an `exclude_reason`. The full Data Preparation Log (15 rules in the textbook's format, with subgroup effects and reversal paths) is Appendix C.")
 T([
@@ -192,7 +192,7 @@ T([
 B("**Information loss and variable roles:** 1,911 of 6,852 usable films (28%) are outside the model population: 986 by exclusion rules (mostly TMDB-only junk) and 925 with no US box office (mostly foreign and small releases, so the claim excludes them). Every column carries a recorded role in `films_clean_columns.csv` (key, population, label, model input, provenance, description only, source detail); only `input` columns and budget may enter a model.")
 B("**Budget repair:** where TMDB's budget differs from The Numbers or Wikidata by more than 2× (119 usable films; *Awake* $86M vs $8.6M), the outside value is used. Our own Appendix D check found that the repair ran *after* the $1M floor, leaving 18 films on the wrong side; the pipeline was fixed (population 4,933 → 4,941) and every number rerun. No conclusion changed.")
 B("**Fills:** director, writer and runtime from Wikidata (96–97% agreement where both exist); blank MPAA rating → NR; blank country → country of the language; blank franchise → none. Each fill keeps a `_missing` flag and a `_src` column, so it can be reversed.")
-B("**Feature engineering (12 inputs, all known before release):** budget on a log scale with a curve; primary genre; MPAA rating; distributor group (Major / Mini-major / Specialty / Other) and whether a major or a label it owned is among the producers; origin (US only / US co-production / non-US); sequel (an earlier franchise film already released, or an installment number in the title); runtime; release weekday; the production company's and the director's track records (number of earlier films and the share that were winners, **earlier films only**); and rating-overlap competition (films in the same or a neighboring rating opening within six weeks, from release dates and ratings, never their box office).")
+B("**Feature engineering (12 inputs, all known before release):** budget on a log scale with a curve; primary genre; MPAA rating; distributor group (Major / Mini-major / Specialty / Other) and whether a major or a label it owned is among the producers; origin (US only / US co-production / non-US); sequel (an earlier franchise film already released, or an installment number in the title); runtime; release weekday; the production company's and the director's track records (number of earlier films and the share that were winners, **earlier films only**); and rating-overlap competition (films in the same or a neighboring rating opening within six weeks, from release dates and ratings, never their box office). Full record, with evidence and the features dropped: Appendix I.")
 B("**Leakage controls:** box office, reviews, scores, votes and popularity are never inputs (A6); track records use earlier films only; blank categories are merged so the model cannot use \"undocumented\" as a signal.")
 
 # ================= 4 =================
@@ -345,7 +345,7 @@ T([
     ["D5", "Logistic regression, AUC 0.829 (§4)", "—", "Refit in statsmodels, unregularized, patsy spline", "AUC 0.827, recall 43.8%; 157 of 171 picks shared"],
     ["D6", "Budget and US box office are right (§3)", "10 random test films", "Box Office Mojo / The Numbers / Wikipedia lookups; Matt re-checked 3 values", "No label flips; 2 value errors that don't change a label; 1 budget unverifiable"],
 ], [0.3, 1.6, 1.25, 1.55, 1.8], size=8)
-P("**D6 detail:** *Along with the Gods* US gross is $224K in our data vs $1.91M on Box Office Mojo; *Live by Night* budget is $108M vs $65M (The Numbers). Both stay far below 1.25× either way. Ten films is a spot check (95% CI for the label error rate 0–34%), not a measured error rate. Report section and briefing time for each claim are listed in Appendix I.", 10)
+P("**D6 detail:** *Along with the Gods* US gross is $224K in our data vs $1.91M on Box Office Mojo; *Live by Night* budget is $108M vs $65M (The Numbers). Both stay far below 1.25× either way. Ten films is a spot check (95% CI for the label error rate 0–34%), not a measured error rate. Report section and briefing time for each claim are listed in Appendix K.", 10)
 
 H1("Appendix E. Launch Contract and impact assessment")
 T([
@@ -389,7 +389,53 @@ T([
 ], [1.6, 3.3, 1.6], size=8.5)
 P("**Disposition: GO, narrowed** to films released in US theaters. Written after modeling as a record of decisions in force since 2026-11-24. **Early-review test (plan step 11):** 25.4% of critic reviews for training films predate the US release, but the median is only 2 days early (embargo reviews); the pre-release % fresh ranks winners at AUC 0.59. Rejected as an input: A6 prohibits it (critics, not the studio, control it) and it arrives after the release plan is set.", 10)
 
-H1("Appendix H. Iteration Ledger (textbook §16.11)")
+H1("Appendix H. Predictor profile: all 12 model inputs (training years 2000–15 only)")
+P("Computed in `Sorensen-A10.ipynb` §16 on the 3,714 training films; the test and stress years were not used. Numbers and yes/no inputs are ranked by the **absolute** size of their correlation with the winner flag (point-biserial r), so negative relationships count; unordered categories use the winner-rate spread across levels with at least 30 films and a chi-squared test. These are one-at-a-time associations: inputs overlap, so the model's own drop-one ablation (§4.4) measures what each adds once the others are in.", 10)
+T([
+    ["Numeric / yes-no input", "Missing", "Range (median)", "Unusual values", "r with winner", "r with log multiple"],
+    ["Company: earlier hit rate", "12.6% (no record)", "0–1 (0.40)", "none", "+0.26", "+0.36"],
+    ["Major producer (0/1)", "0%", "0/1", "none", "+0.24", "+0.39"],
+    ["Director: earlier hit rate", "52.4% (no record)", "0–1 (0.50)", "none", "+0.19", "+0.25"],
+    ["Sequel (0/1)", "0%", "0/1", "none", "+0.16", "+0.18"],
+    ["Company: has a record (0/1)", "0%", "0/1", "none", "+0.13", "+0.23"],
+    ["Company: earlier films", "0%", "0–518 (34)", "none", "+0.10", "+0.21"],
+    ["Director: has a record (0/1)", "0%", "0/1", "none", "+0.08", "+0.17"],
+    ["Rating-overlap competition (× typical)", "0%", "0–2.7 (1.0)", "none", "−0.08", "−0.13"],
+    ["Director: earlier films", "0%", "0–26 (0)", "none", "+0.07", "+0.14"],
+    ["Runtime (min)", "0.7%", "61–339 (105)", "2 over 240 min, real films", "−0.06", "−0.01"],
+    ["Budget ($M)", "0%", "1–533 (20)", "1 over $500M (see below)", "+0.04", "+0.24 (log budget)"],
+], [2.0, 0.95, 1.0, 1.15, 0.7, 0.8], size=8)
+T([
+    ["Categorical input", "Levels", "Largest levels", "Winner rate: highest vs lowest", "Spread", "Chi-squared (p)"],
+    ["MPAA rating", "6", "R 43%, PG-13 34%, PG 12%", "G 52% vs NR 2%", "50 pts", "203 (< 0.00001)"],
+    ["Distributor group", "5", "Major 42%, Mini-major 19%, Specialty 16%", "Major 46% vs Blank 10%", "36 pts", "337 (< 0.00001)"],
+    ["Origin", "4", "US only 55%, co-production 28%, non-US 17%", "US only 42% vs non-US 9%", "33 pts", "252 (< 0.00001)"],
+    ["Primary genre", "19", "Drama 27%, Comedy 23%, Action 13%", "Horror 53% vs Drama 25%", "29 pts", "134 (< 0.00001)"],
+    ["Release weekday", "3", "Friday 78%, Wednesday 12%, other 10%", "Wednesday 43% vs Friday 31%", "12 pts", "26 (0.000003)"],
+], [1.2, 0.5, 1.8, 1.45, 0.55, 1.1], size=8)
+FIG("report/figures/fig2_predictor_profile.png", "**Figure 2. Winner rate across each predictor**, training films 2000–15 (n = 3,714; dashed line = overall 33%). Numbers in bands, categories by level (genre: 8 largest). Source: Sorensen-A10 §16.", width=6.5)
+B("**Quality:** no duplicate film ids; the one repeated title and year (*Underdogs*, 2013) is two different films and both stay. The only real gaps are the track-record hit rates, where a blank means \"no earlier scored film\", so the model gets a *has a record* flag instead of a guess. Two runtimes over 240 minutes are real theatrical releases (*Carlos*, *River of Fundament*). *Star Wars: The Force Awakens* carries a $533M budget after the repair rule, above other published figures ($245–447M); it is a winner under any of them, so the label holds, but it shows a limit of the rule.")
+B("**Interpretation:** company record, major producer, the director's record and sequel status have the strongest straight-line relationships; competition from same-rating films is the strongest negative one. Rating (50 points), distributor (36) and origin (33) separate winners most among the categories. **Budget's near-zero straight-line r is misleading:** films under $10M win about 25% of the time against 33–38% above, a step a straight line misses, which is why budget enters the model as a curve and is its strongest input in the ablation. The director's record is a real signal alone (r 0.19) but adds almost nothing once company record and distributor are known (S2): they carry the same information.")
+
+H1("Appendix I. Feature-engineering record")
+P("Every input is known before release and built from earlier films only where it uses outcomes (A6). Evidence is from the training years (screens in `Edwards-A10.ipynb` §10–17 and `01_clean` §12b; tests in master §4d; ablation in Sorensen §6d).", 10)
+T([
+    ["Feature", "How it was built", "Why, and training evidence"],
+    ["Budget", "Transformed: log10, then a 5-knot spline; median fill", "Curved effect (small films lose); strongest input in the ablation (0.026 AUC)"],
+    ["Primary genre", "Created: first listed genre; genres with < 40 training films → Other; one-hot", "+0.077 AUC over budget alone"],
+    ["MPAA rating", "Cleaned to G / PG / PG-13 / R / NR; NC-17 → R; blank → NR; one-hot", "50-point winner-rate spread; strong LR test"],
+    ["Distributor group", "Created: 100+ distributor names grouped into Major / Mini-major / Specialty / Other; blank → Other", "+0.169 AUC, the strongest screen; second in the ablation"],
+    ["Major producer", "Created: a major, or a label it owned that year (Touchstone, New Line, Marvel…), among producers", "+0.107 AUC after the label fix (+0.040 before); odds 1.36× per SD"],
+    ["Origin", "Created: US only / US co-production / non-US from production countries", "Median return 1.02× / 0.70× / 0.11×"],
+    ["Sequel", "Created: earlier franchise film already released, or an installment number in the title", "3.25× the odds of winning after period and budget"],
+    ["Runtime", "Kept as is; median fill; standardized", "Weak alone, passes the LR test with the others"],
+    ["Release weekday", "Created: Wednesday / Friday / other day", "+0.020 AUC"],
+    ["Director and company track records", "Created: number of earlier films, share that were winners (earlier films only), has-a-record flag", "Company record strong (r 0.26); director record adds little (S2)"],
+    ["Rating-overlap competition", "Created: films in the same or neighboring rating within ±6 weeks ÷ typical for that rating", "+0.012 AUC; lower winner rate in every rating"],
+], [1.35, 2.75, 2.4], size=8)
+P("**Selected out on training data** (likelihood-ratio test and AIC, master §4d): release month, writer track record, original language, and source group once blanks were merged. **Deliberately not built or kept out:** cast (5% coverage in 2020–23), TMDB keywords, reviews, votes, scores and popularity (post-release, A6), the `_missing` flags (a leak worth +0.037 AUC, §4.4), and competitor budgets, release season and tentpole flags (no gain in the screens). **Left unchanged on purpose:** runtime (no transformation helped) and the raw track-record counts (a has-a-record flag handles films with no history instead of an invented rate).", 10)
+
+H1("Appendix J. Iteration Ledger (textbook §16.11)")
 T([
     ["#", "Meaningful change", "Evidence (training CV unless noted)", "Disposition"],
     ["1", "Genre × budget-tier rule (b)", "AUC 0.609; 29.2% of winners", "Baseline to beat"],
@@ -404,7 +450,7 @@ T([
 ], [0.3, 2.1, 2.3, 1.8], size=8.5)
 P("Human and AI time per iteration was not logged separately; it is in the AI transcripts (`ai_logs/`).", 10)
 
-H1("Appendix I. Traceability: report numbers → notebook cells")
+H1("Appendix K. Traceability: report numbers → notebook cells")
 T([
     ["Report number", "Section", "Notebook locator"],
     ["44.4% vs 32.0%; +12.4 (CI +8.1 to +16.9); 79.5%; AUC 0.829", "1, 4.2, 6", "A10-master §5a (test results and bootstrap cells)"],
@@ -412,6 +458,8 @@ T([
     ["CV model comparison (Table 5); odds ratios", "4.1", "A10-master §4c, §4f"],
     ["Regression: R² 0.38; MAE 1.21 vs 1.48 (CI +0.20 to +0.35); 40.5% of winners", "4.3", "Sorensen §15, §15a"],
     ["Exploration findings (Table 3); Figure 1", "3.2, 4.2", "A10-master §2c–2g, §5a–5b; Sorensen §3"],
+    ["Predictor profile: types, missing, ranges, |r|, winner-rate spreads, Figure 2", "App. H", "Sorensen §16, §16a"],
+    ["Feature-engineering evidence (screens, LR tests, ablation)", "App. I", "Edwards-A10 §10–17; 01_clean §12b; A10-master §4d; Sorensen §6d"],
     ["Population funnel 6,852 → 4,941; split sizes", "3.3", "A10-master §3d–3e; Sorensen §13"],
     ["Label sensitivity, leak +0.037, ablation, $100K floor", "4.4", "Sorensen §6a–6d"],
     ["Studio-only +1.4; budget tiers; group blind spot", "4.5", "Sorensen §7a–7c, §8b"],
