@@ -99,13 +99,21 @@ def T(rows, widths, size=9, header=True, caption=None):
     return t
 
 
+def FIG(path, caption, width=5.0):
+    doc.add_picture(path, width=Inches(width))
+    doc.paragraphs[-1].alignment = 1
+    cp = runs(doc.add_paragraph(), caption, 9.5)
+    cp.paragraph_format.space_after = Pt(6)
+
+
 def page_break():
     doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 
 
 # ================= TITLE =================
 doc.add_heading("Picking Likely Winners Before Release: A Screen for US Theatrical Films", level=0)
-P("**EMBA 560, Assignment A10 (team project).** Matt Sorensen and Tanner Edwards. Submitted December 4, 2026.")
+P("**EMBA 560, Assignment A10 (team project).** Submitted December 4, 2026.")
+P("**Team:** Matt Sorensen, Project Lead · Tanner Edwards, Data Scientist · Executive Sponsors: Tyler Allison, Collett Carter, Cameron Jefferies, Marcus Lucena.", 10)
 P("**Decision owner (stand-in role):** Head of Acquisitions at a film co-financier. No real stakeholder was interviewed; the report says so wherever it matters.", 10)
 P("**Evidence:** `A10-master.ipynb` (§1–5), `Sorensen-A10.ipynb` (§5–14), `Edwards-A10.ipynb`; every number below is traced to a notebook cell in Appendix I. All results use the final 4,941-film population (rerun December 3, 2026).", 10)
 
@@ -142,7 +150,7 @@ T([
 ], [1.4, 5.1], caption="**Table 1. Purpose Contract in brief** (full text: Appendix A).")
 P("**Objectives and success criteria.** *Business objective:* put more of each year's eventual winners at the front of the review queue without adding review capacity. *Analytics objective:* rank films by their chance of being a winner using only information the studio controls before release. *Success criteria, fixed before the test was opened:* (1) beat the genre × budget rule by at least 5 points of winners caught in the top 20%, with a 95% CI above zero (S1); (2) calibration acceptable on the test films; (3) on the 2020–23 stress years, capture not below the rule. Meeting all three moves the screen to a pilot (contract); a pilot then has to show the screen pays back its running cost (§6).")
 P("**Baseline and value logic.** The number of picks is fixed (20% of each year's films), so every extra winner the screen picks replaces a loser the rule would have picked: one **corrected pick**. Value per year = films scored (N) × corrected picks per film (d, measured) × share of corrected picks that change a deal (r) × net value of one changed pick (U), minus running cost. Only *d* can be measured from public data; *N*, *r*, *U* and cost are blanks the owner fills in, and we report break-even values instead of invented dollars (§6).")
-P("**How the question changed, on the record.** The contract was frozen on November 17 as a money-loser screen at the financing stage (worldwide revenue under 2.5× budget). Dated amendments moved the decision time to *before release* (A6), the label to US box office because 618 \"worldwide\" figures were really US-only (A7), and the framing to picking winners because the loser framing left almost no room to beat the rule (A9; chosen on training data only, before the test was opened). Matt's draft A8 was not adopted. The rival framing (a director-premium decision) was kept as the fallback and is answered by S2.")
+P("**How the question changed, on the record.** Frozen on November 17 as a money-loser screen at the financing stage, the contract was amended with dates and reasons: decision time *before release* (A6), label on US box office because 618 \"worldwide\" figures were US-only (A7), and a winner framing chosen on training data only (A9). Draft A8 was not adopted; the rival director-premium framing is answered by S2 (Appendix A).")
 
 # ================= 3 =================
 H1("3. Data fitness and preparation (CRISP-DM 2–3: Data Understanding, Data Preparation)")
@@ -155,12 +163,23 @@ T([
     ["Rotten Tomatoes (two Kaggle sets)", "143,258 films; 1.44M reviews", "Director, writer, distributor, rating; critic reviews (description only)", "CC0 (andrezaza); not recorded (second set)"],
     ["Wikidata snapshots (committed)", "2,570 and 6,486 films", "Budgets; director, writer, runtime, \"based on\"", "CC0"],
 ], [1.75, 1.1, 2.65, 1.0], caption="**Table 2. Sources** (details, links and fingerprints: Appendix B).")
-P("**Grain:** one row per film (`film_uid`), assembled by `00_build_dataset.ipynb`. **Sensitive fields:** none about private individuals; director and writer names are personal names, so results are reported only at the feature level, never as rankings of people. **Limitation:** licenses for three scraped sources were not recorded; the data is used for coursework only.")
+P("**Collection:** TMDB values are entered by volunteer editors, not audited financials; The Numbers and Box Office Mojo figures come from web scrapes of those sites; Wikidata is crowd-edited, so its query results were saved as dated snapshots; no data was collected from people. **Grain:** one row per film (`film_uid`), assembled by `00_build_dataset.ipynb`. **Sensitive fields:** none about private individuals; director and writer names are personal names, so results are reported only at the feature level, never as rankings of people. **Limitation:** licenses for three scraped sources were not recorded; the data is used for coursework only.")
 P("**Fitness disposition: GO, narrowed** (readiness gate, Appendix G). The title + year + runtime join between TMDB and Rotten Tomatoes was hand-checked: **0 of 50 random pairs wrong** (95% CI 0–7%), so stop condition S3 did not trigger. The narrowing comes from S4: the 925 usable films with no US box office are mostly foreign and small releases (54% non-English; median worldwide return **0.49×** vs **1.67×** for the population). They skew toward losers, so the claim is restricted to films released in US theaters, which is what A7 does.")
 H2("3.2 What the data showed (training years only)")
 B("**The label:** 33.0% of population films are winners at 1.25× (40.1% at 1×, 27.4% at 1.5×). Return is very skewed; the median training film earns back 0.71× its budget in US theaters.")
 B("**Strongest single signals:** distributor group (majors ≈ 1.2× median return vs specialty labels 0.02–0.3×), MPAA rating (G 1.31× → R 0.56× → NR 0.05×), origin (US-only 1.02× vs non-US 0.11×), sequel status, and company track record. **Budget is curved:** films under $10M usually lose in US theaters; above $10M the median is flat near 0.8–1.0×.")
 B("**Blanks are not random:** coverage depends on budget (MPAA rating is blank for 46% of $1–5M films vs 7% of $60M+). A blank marks a film nobody documented, usually because it flopped, so blanks would leak the outcome (§4.4).")
+T([
+    ["Evidence (type)", "What it showed (training years unless noted)", "Consequence for the next phase"],
+    ["Label (univariate)", "33.0% winners at 1.25× (40.1% at 1×, 27.4% at 1.5×); US multiple very skewed, median 0.71×", "Predict the yes/no label; model the return on a log scale (§4.3); rerun at 1× and 1.5×"],
+    ["Budget (univariate, bivariate)", "Median about $15M, tail past $400M; under $10M median return ≈ 0.25×, flat 0.8–1.0× above", "Log budget with a curve; budget tiers in the baseline"],
+    ["Distributor, rating, origin vs return (bivariate)", "Majors ≈ 1.2× vs specialty 0.02–0.3×; G 1.31× → R 0.56× → NR 0.05×; US-only 1.02× vs non-US 0.11×", "Kept as inputs; later checked as groups (blind spot, §4.5)"],
+    ["Sequel (bivariate, after period and budget)", "3.25× the odds of winning", "Sequel feature with a time-order rule (earlier installment already released)"],
+    ["People and companies (counts)", "Most directors, writers and companies appear in one film", "Track records from earlier films, not names; no rankings of people"],
+    ["Missing coverage (by budget tier)", "MPAA blank for 46% of $1–5M films vs 7% of $60M+; creative type 63% vs 9%", "Blanks treated as a leak risk: flagged, kept out of the model (§4.4)"],
+    ["Quality checks", "930 TMDB-only junk entries; 618 \"worldwide\" grosses that were US-only; 119 budget typos", "Exclusion rules; label on US box office (A7); budget repair"],
+    ["Trend (all years, description)", "Median return 0.84× (2000–05) → ≈ 0.65× (2006–15) → 0.76× (2016–19) → 0.59× (COVID)", "Time-based splits; COVID years as a separate stress test (A5)"],
+], [1.5, 2.6, 2.4], size=8.5, caption="**Table 3. What exploration found and what it changed** (A10-master §2c–2g; Sorensen §3).")
 H2("3.3 Preparation and its consequences")
 P("All cleaning runs in the shared pipeline (`00_build` → `01_clean`); raw files are read-only and **no row is deleted**: excluded films keep an `exclude_reason`. The full Data Preparation Log (15 rules in the textbook's format, with subgroup effects and reversal paths) is Appendix C.")
 T([
@@ -169,7 +188,8 @@ T([
     ["Exclusion rules", "− 986", "Junk TMDB-only entries (930), TV series and shorts, re-release editions, budget typos, copied values"],
     ["No US box office (A7)", "− 925", "Can't be labeled; the claim excludes them (S4)"],
     ["**Population**", "**4,941**", "**3,714 train / 856 test / 371 stress; 33.0% winners**"],
-], [1.7, 0.8, 4.0], caption="**Table 3. Row reconciliation** (master §3d; Sorensen §13a).")
+], [1.7, 0.8, 4.0], caption="**Table 4. Row reconciliation** (master §3d; Sorensen §13a).")
+B("**Information loss and variable roles:** 1,911 of 6,852 usable films (28%) are outside the model population: 986 by exclusion rules (mostly TMDB-only junk) and 925 with no US box office (mostly foreign and small releases, so the claim excludes them). Every column carries a recorded role in `films_clean_columns.csv` (key, population, label, model input, provenance, description only, source detail); only `input` columns and budget may enter a model.")
 B("**Budget repair:** where TMDB's budget differs from The Numbers or Wikidata by more than 2× (119 usable films; *Awake* $86M vs $8.6M), the outside value is used. Our own Appendix D check found that the repair ran *after* the $1M floor, leaving 18 films on the wrong side; the pipeline was fixed (population 4,933 → 4,941) and every number rerun. No conclusion changed.")
 B("**Fills:** director, writer and runtime from Wikidata (96–97% agreement where both exist); blank MPAA rating → NR; blank country → country of the language; blank franchise → none. Each fill keeps a `_missing` flag and a `_src` column, so it can be reversed.")
 B("**Feature engineering (12 inputs, all known before release):** budget on a log scale with a curve; primary genre; MPAA rating; distributor group (Major / Mini-major / Specialty / Other) and whether a major or a label it owned is among the producers; origin (US only / US co-production / non-US); sequel (an earlier franchise film already released, or an installment number in the title); runtime; release weekday; the production company's and the director's track records (number of earlier films and the share that were winners, **earlier films only**); and rating-overlap competition (films in the same or a neighboring rating opening within six weeks, from release dates and ratings, never their box office).")
@@ -186,7 +206,7 @@ T([
     ["Five model types, candidate features", "0.708–0.775", "32.3–39.1%", "53.3–64.5%"],
     ["**Final logistic regression, 12 features**", "**0.774 (0.759–0.789)**", "**39.3%**", "**64.9%**"],
     ["XGBoost challenger, same features", "0.763 (0.748–0.779)", "37.5%", "61.9%"],
-], [2.6, 1.5, 1.3, 1.1], caption="**Table 4. Model comparison in the training years** (master §4c, §4f).")
+], [2.6, 1.5, 1.3, 1.1], caption="**Table 5. Model comparison in the training years** (master §4c, §4f).")
 P("Logistic regression, XGBoost, gradient boosting and random forest are statistically tied; **logistic regression was chosen** because it is as accurate, its probabilities are best calibrated (lowest log loss) and every effect can be stated as odds. Features were chosen by likelihood-ratio tests and AIC on training data: release month, writer track record, original language and source group were dropped; **12 features remain**, all with p ≤ 0.002 (McFadden pseudo-R² 0.197).")
 P("**Explanatory layer (association, not cause):** holding the rest fixed, the odds of a winner are higher for horror (2.7×), G rating (2.2×), sequels (1.34× per standard deviation), a strong production-company record (1.29×) and a major or major-owned producer (1.36×), and lower for R rating (0.58×), non-US origin (0.45×), specialty (0.35×) and other distributors (0.30×), and unrated films (0.06×). Once distributor and rating are known, a **bigger budget lowers the odds** (0.43× per SD): big budgets look good alone only because they come with majors and sequels.")
 H2("4.2 The sealed test and the COVID stress test")
@@ -197,11 +217,11 @@ T([
     ["2020–21 (closures)", "167", "17%", "31.0% → **55.2%**", "27.3% → **48.5%**", "0.584 → **0.782**"],
     ["2022–23 (recovery)", "204", "34%", "26.1% → **40.6%**", "43.9% → **68.3%**", "0.567 → **0.770**"],
     ["2020–23 (all stress)", "371", "26%", "27.6% → **44.9%**", "36.5% → **59.5%**", "0.588 → **0.770**"],
-], [1.45, 0.5, 0.7, 1.3, 1.3, 1.05], caption="**Table 5. Results on unseen years, frozen model** (master §5a–5b; Sorensen §5).")
+], [1.45, 0.5, 0.7, 1.3, 1.3, 1.05], caption="**Table 6. Results on unseen years, frozen model** (master §5a–5b; Sorensen §5).")
+FIG("report/figures/fig1_winners_caught.png", "**Figure 1. Share of all winners caught in the top 20% each year**, 2016–19 test (856 films) and 2020–23 stress years (371 films); frozen model trained on 2000–15. Source: A10-master §5a–5b.")
 B("**Both models clear the bar:** the XGBoost challenger, built on the same features, ties the logistic regression on the test (44.4% of winners, AUC 0.824 vs 0.829; gain +12.4, CI +7.8 to +16.4). Logistic regression stays the main model because it is simpler and explainable at no cost in accuracy.")
 B("**Evidence standard met:** +12.4 points of winners caught (95% CI +8.1 to +16.9; bootstrap, 2,000 resamples), and the model beat the rule in every test year (recall 38–51% vs 29–35%). The best possible recall at 20% capacity is 56%.")
 B("**Calibration on the test is good** (mean predicted chance 34.9% vs actual 35.7%; each fifth within 7.3 points). **In 2020–23 it is not:** the model predicted 43% against an actual 26%. The ranking survived (+17.3 points, CI +9.1 to +27.7) but the probabilities did not, so the policy uses rank only and recalibrates yearly.")
-B("**Test beats cross-validation** (AUC 0.829 vs 0.774) because the test years hold more easy cases; the cross-validated figures are the conservative estimate.")
 H2("4.3 Regression model: predicting the return itself (Sorensen §15)")
 P("The winner label is a cut of a number, the **US multiple** (US box office ÷ budget). A second model predicts that number directly: a linear regression (light ridge regularization) for the **log of the US multiple**, with the same 12 pre-release features and preparation as the classifier, trained on 2000–15 and scored once on 2016–19. Its specification was written and committed before it was run; because the test years had already been opened for the classifier, it is reported as a second model for the same problem, not a replacement.")
 T([
@@ -211,7 +231,7 @@ T([
     ["Overall average (r-a)", "1.57", "−0.01", "3.6×"],
     ["Regression model, 5-fold CV 2000–15", "1.18", "0.38", "2.3×"],
     ["Regression model, 2020–23 stress (r-b: 1.33, 0.03)", "1.30", "0.24", "3.0×"],
-], [2.9, 1.4, 0.8, 1.4], caption="**Table 6. Regression for the return** (Sorensen §15a).")
+], [2.9, 1.4, 0.8, 1.4], caption="**Table 7. Regression for the return** (Sorensen §15a).")
 B("**It beats both baselines:** it explains 38% of the variation in (log) return against 4% for the genre × budget rule, and cuts the average error by 0.28 log units (95% CI +0.20 to +0.35); cross-validation agrees. Its top fifth was predicted at a median 2.24× budget and earned 2.11×.")
 B("**Single-film predictions stay rough:** a typical film lands about 2.5 times above or below its prediction, because reviews, word of mouth and opening-weekend competition are not known before release. In 2020–23 its predictions, like the classifier's chances, ran high.")
 B("**For the review-queue decision, the classifier is better:** taking the top 20% each year by predicted multiple catches **40.5%** of 2016–19 winners (72.5% of picks won), against **44.4%** for the classifier and 32.0% for the rule; the two agree on 139 of 171 picks. The classifier sets the queue; the regression adds a plain-units estimate (\"about 2× budget, give or take a factor of 2.5\") for reviewers to read beside the rank.")
@@ -219,7 +239,6 @@ H2("4.4 Sensitivity checks (Sorensen §6)")
 B("**Label line:** the gain holds at 1× (+9.0, CI +5.4 to +13.2) and 1.5× (+11.9, CI +8.1 to +18.7) on the test. It is weakest at 1× in 2020–23 (+5.6, CI −1.7 to +14.4): disclosed.")
 B("**Blank-data leak:** adding the `_missing` flags would raise cross-validated AUC by +0.037 and recall by 3.6 points, for the wrong reason (undocumented films are flops). The final model excludes them.")
 B("**What carries the model** (drop-one ablation, training years): budget, distributor group, MPAA rating, sequel and company track record. Director track record adds 0.001 AUC.")
-B("**A $100K budget floor (A2)** would add only 30 test films and the pipeline builds no features for them; sized, not run, and disclosed.")
 H2("4.5 Failure slices: where the screen does not help")
 T([
     ["Slice (2016–19 unless noted)", "Result", "Reading"],
@@ -229,9 +248,10 @@ T([
     ["Within budget tiers", "+7.7 to +15.5 pts in every tier", "Not just sorting by size"],
     ["2023 tentpoles", "*Fast X* 0.43×, *Indiana Jones 5* 0.59×, *The Marvels* 0.31×", "\"Sequel + major\" failed for $200M+ films"],
     ["Missed breakouts", "*Get Out*, *Sound of Freedom*, *Talk to Me*, *Pearl*", "Cheap originals and small distributors"],
-], [2.4, 2.1, 2.0], caption="**Table 7. Failure slices** (Sorensen §7, §8b; master §5).")
+], [2.4, 2.1, 2.0], caption="**Table 8. Failure slices** (Sorensen §7, §8b; master §5).")
 H2("4.6 Verification, limitations and claim boundary")
 P("**Independent rebuild (Appendix D):** five decision-driving numbers were recalculated with new code written from the definitions: the population and label (D1, 0 differences after the pipeline fix it found), the rule's 32.0% (D2), the model's 44.4% and +12.4 points (D3), the CI (D4: +7.8 to +17.3 with a new seed), and a refit in a different library (D5: AUC 0.827, 157 of 171 picks shared). **D6 checked 10 random test films against outside sources:** no label flips, two value errors that don't change a label (Matt confirmed three values by hand).")
+P("**Alternative explanations checked:** *easy calls* (small and foreign films rarely win): the edge shrinks among studio releases, disclosed as satisfice (§4.5); *sorting by budget*: the model wins inside every budget tier; *the choice of 1.25×*: the gain holds at 1× and 1.5×; *a data leak*: blank-data flags and post-release fields kept out, leak sized at +0.037 AUC; *a lucky test or one library*: cross-validation, the stress years, a new-seed bootstrap and a refit in a second library all agree (Appendix D).")
 P("**Limitations the owner should weigh:**")
 B("**Selection bias:** the data holds only films that were finished, released in US theaters and had their box office recorded; abandoned projects and streaming-only releases are absent, so results apply only to films that will reach theaters.")
 B("**Box office is not profit:** the label uses US theatrical gross; it ignores the theater's share, marketing costs and worldwide, home-video and streaming revenue. 1.25× is a convention, and §4.4 shows the edge holds from 1× to 1.5×.")
@@ -258,25 +278,24 @@ T([
     ["2016–19 test, model vs rule (b)", "856", "38", "**4.4** (2.9 to 6.0)"],
     ["2020–23 stress, model vs rule (b)", "371", "17", "4.6 (2.2 to 7.0)"],
     ["2016–19 studio releases, model vs studio rule (b-sub)", "442", "3", "0.7 (−1.1 to +2.9)"],
-], [2.9, 0.6, 1.2, 1.8], caption="**Table 8. Corrected-decision rate d** (Sorensen §9).")
+], [2.9, 0.6, 1.2, 1.8], caption="**Table 9. Corrected-decision rate d** (Sorensen §9).")
 T([
     ["Break-even: one corrected pick must be worth at least this multiple of the yearly running cost per 100 films scored", "r = 100%", "r = 50%", "r = 25%", "r = 10%"],
     ["Base (d = 4.4)", "0.23×", "0.45×", "0.90×", "2.25×"],
     ["Downside (d = 2.9, CI low end)", "0.34×", "0.68×", "1.37×", "3.42×"],
-], [3.3, 0.8, 0.8, 0.8, 0.8], caption="**Table 9. Break-even, no invented dollars.** r = share of corrected picks that actually change a deal.")
-P("**Reading:** the median population film cost about $20M, so swapping one loser for one winner is plausibly worth a large share of a budget, while running the screen costs an analyst's time and a yearly refit. The notebook has a fill-in cell where the owner enters N, r, U and costs and gets CONTINUE or STOP. **On a studio-only slate the screen corrects almost nothing**, which is why that use is *satisfice*.")
+], [3.3, 0.8, 0.8, 0.8, 0.8], caption="**Table 10. Break-even, no invented dollars.** r = share of corrected picks that actually change a deal.")
+P("**Reading:** the median population film cost about $20M, so swapping one loser for one winner is plausibly worth a large share of a budget, while running the screen costs an analyst's time and a yearly refit. **On a studio-only slate the screen corrects almost nothing**, which is why that use is *satisfice*.")
 P("**Aspiration level:** beat the genre × budget rule by ≥ 5 points at the same 20% capacity (met); pay back its running cost at the owner's own swap value and act-on rate (to be measured); no automatic rejection and a protected lane for overlooked groups; ready for the next annual slate. The contract's pilot-entry rule is met: S1 passes, test calibration is within the 10-point limit, and 2020–23 capture (44.9%) is above the rule (27.6%).")
 P("**The strongest case against acting:** real financiers may mostly see studio films, where the screen adds little; the value rests on *r* and *U*, which public data cannot measure; insiders know scripts, cast, test screenings and marketing plans that we cannot see; and some of the edge comes from obvious calls (small foreign releases rarely win), while the costliest misses are expensive late sequels. These are why the recommendation is a *shadow* pilot that changes no decisions, not a launch.")
+P("**Marginal value and cost of the next step.** Another round of public-data features would cost days of team time and reopen a locked model for a small expected gain: once the other inputs are in, even the strongest single feature (budget) is worth 0.026 AUC, and the remaining ideas touch few films. The shadow pilot costs one slate of scoring and record-keeping beside normal review, with no decision risk, and it measures *r* and *U*, the two numbers that decide whether the screen pays at all, so it has the highest marginal value. **Binding constraints, recorded apart from value:** the 20% review capacity; responsible-use rules (the protected review lane, no automatic rejection, no scoring of named people); data rights (three licenses unrecorded, coursework use only); and the calendar (a year's results arrive about a year after scoring).")
 P("**What stops now:** further feature search on public data (the next ideas touch few films; the pilot is the cheapest evidence that can change the decision) and the director-premium claim. **What would reopen the decision:** pilot measurements of r and U; marketing spend, script coverage or cast data (new studio-controlled inputs under A6); profit rather than gross; two straight years under the 5-point bar or calibration drift beyond 10 points; or evidence that streaming-first releases have become the norm.")
-P("**One lesson for the next project:** test the hardest version of the decision early. The studio-only check changed the verdict for a whole use; had it been in the evaluation plan from the start, the contract would have named the two uses separately.")
 
 # ================= 7 =================
-H1("7. AI use and the required correction")
-P("Both team members worked with Claude Code (and Matt also with Claude.ai) under the course AIEM modes; every conversation is in `ai_logs/`, unedited except for email redaction. **The material AI correction** (Appendix F): on November 17 Claude defined \"usable\" films as having at least 50 TMDB votes. Vote counts are recorded after release and track success (correlation 0.50 with the US return), so the filter quietly removed the obscure flops the screen exists to see; it would have dropped 378 of today's 4,941 films, of which only 10.6% are winners. It was caught by the scheduled red-team step before the contract froze, and the population was redefined without it. Individual AI Disclosures are submitted separately.")
+H1("7. Team, AI use and the required correction")
+P("**Team and roles:** Matt Sorensen, Project Lead (business problem, evaluation, report and deck); Tanner Edwards, Data Scientist (data, pipeline, features); Executive Sponsors Tyler Allison, Collett Carter, Cameron Jefferies and Marcus Lucena. **All team AI conversations are in the project folder:** Matt and Tanner worked with Claude Code (Matt also with Claude.ai) under the course AIEM modes, and every conversation is in `ai_logs/`, unedited except for email redaction and listed in the README; the Executive Sponsors did not use AI for A10. **The material AI correction** (Appendix F): a vote-count filter Claude proposed on November 17 selected films on their outcome; it was caught by the scheduled red-team step before the contract froze and removed. Individual AI Disclosures are submitted separately.")
 
 # ================= APPENDICES =================
-page_break()
-doc.add_heading("Appendices", level=0)
+doc.add_heading("Appendices", level=0).paragraph_format.page_break_before = True
 
 H1("Appendix A. Project Purpose Contract (frozen 2026-11-17) and amendments")
 P("Full text: `A10_purpose_contract_FROZEN_2026-11-17.md`; proposals and evidence: `A10_contract_amendments_PROPOSED.md`.", 10)
@@ -390,8 +409,9 @@ T([
     ["Report number", "Section", "Notebook locator"],
     ["44.4% vs 32.0%; +12.4 (CI +8.1 to +16.9); 79.5%; AUC 0.829", "1, 4.2, 6", "A10-master §5a (test results and bootstrap cells)"],
     ["Stress 2020–23 table; +17.3 (CI +9.1 to +27.7); 43% vs 26%", "1, 4.2", "A10-master §5b; Sorensen §5a–5d"],
-    ["CV model comparison (Table 4); odds ratios", "4.1", "A10-master §4c, §4f"],
+    ["CV model comparison (Table 5); odds ratios", "4.1", "A10-master §4c, §4f"],
     ["Regression: R² 0.38; MAE 1.21 vs 1.48 (CI +0.20 to +0.35); 40.5% of winners", "4.3", "Sorensen §15, §15a"],
+    ["Exploration findings (Table 3); Figure 1", "3.2, 4.2", "A10-master §2c–2g, §5a–5b; Sorensen §3"],
     ["Population funnel 6,852 → 4,941; split sizes", "3.3", "A10-master §3d–3e; Sorensen §13"],
     ["Label sensitivity, leak +0.037, ablation, $100K floor", "4.4", "Sorensen §6a–6d"],
     ["Studio-only +1.4; budget tiers; group blind spot", "4.5", "Sorensen §7a–7c, §8b"],

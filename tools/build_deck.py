@@ -103,7 +103,7 @@ def bar_chart(slide, x, y, w, h, cats, series, colors, ttl, maxv=60, fmt='0.0"%"
 s = prs.slides.add_slide(BLANK); bg(s, DARK)
 text(s, 0.8, 1.55, 11.7, 0.5, "EMBA 560 · A10 · Decision briefing", size=16, color=GOLD, bold=True)
 text(s, 0.8, 2.15, 11.7, 2.0, "Approve a one-year shadow pilot of a pre-release screen that picks likely winners", size=40, font=HEAD, bold=True, color=WHITE)
-text(s, 0.8, 4.45, 11.7, 0.9, ["For: Head of Acquisitions, film co-financier (stand-in role)", "Matt Sorensen · Tanner Edwards · December 4, 2026"], size=18, color="C9CCD3")
+text(s, 0.8, 4.35, 11.7, 1.6, ["For: Head of Acquisitions, film co-financier (stand-in role) · December 4, 2026", "Matt Sorensen, Project Lead · Tanner Edwards, Data Scientist", "Executive Sponsors: Tyler Allison, Collett Carter, Cameron Jefferies, Marcus Lucena"], size=18, color="C9CCD3")
 notes(s, "[0:00-0:30] Good afternoon. We're asking for one decision today: approve a one-year shadow pilot of a screen that ranks each year's incoming US theatrical films by their chance of being a winner, before release. Shadow means it changes no decisions in the pilot year; it only shows us what it would have changed. The owner we're briefing is a stand-in role, the head of acquisitions at a film co-financier; we didn't interview a real one, and we'll say so where it matters.")
 
 # 2 ---------- The ask: three dispositions ----------
