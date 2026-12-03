@@ -92,6 +92,30 @@ def add(group, slug, title, blurb, df, hook, support):
     groups[-1]["slugs"].append(slug)
 
 
+# The season (listed first in December's spirit; move it down after the holidays) ------------------------------------
+# Hand-picked (2026-12-03): titles with Christmas/holiday words, minus false hits (Me, Myself & Irene; Self/less;
+# Mr. Bean's Holiday; Life Itself; Last Holiday; I Can Do Bad All By Myself), plus holiday films without the words
+# in the title (Love Actually, The Family Stone, Daddy's Home 2, ...). Hanukkah's Eight Crazy Nights counts too.
+HOLIDAY = [
+    ("How the Grinch Stole Christmas", 2000), ("The Grinch", 2018), ("The Polar Express", 2004), ("Elf", 2003),
+    ("The Holiday", 2006), ("A Christmas Carol", 2009), ("Last Christmas", 2019), ("The Nutcracker and the Four Realms", 2018),
+    ("A Bad Moms Christmas", 2017), ("Bad Santa", 2003), ("Bad Santa 2", 2016), ("Office Christmas Party", 2016),
+    ("Krampus", 2015), ("Arthur Christmas", 2011), ("The Santa Clause 2", 2002), ("The Santa Clause 3: The Escape Clause", 2006),
+    ("Four Christmases", 2008), ("Christmas with the Kranks", 2004), ("A Very Harold & Kumar Christmas", 2011),
+    ("Joyeux Noel", 2005), ("Black Christmas", 2006), ("Black Christmas", 2019), ("Surviving Christmas", 2004),
+    ("Almost Christmas", 2016), ("The Best Man Holiday", 2013), ("The Nutcracker: The Untold Story", 2010),
+    ("A Madea Christmas", 2013), ("This Christmas", 2007), ("The Christmas Candle", 2013),
+    ("George Balanchine's The Nutcracker", 2011), ("Love Actually", 2003), ("The Family Stone", 2005), ("Fred Claus", 2007),
+    ("Deck the Halls", 2006), ("The Nativity Story", 2006), ("Unaccompanied Minors", 2006), ("The Night Before", 2015),
+    ("Daddy's Home 2", 2017), ("Violent Night", 2022), ("Love the Coopers", 2015), ("The Star", 2017), ("Carol", 2015),
+    ("Eight Crazy Nights", 2002),
+]
+hol = P[[(t, int(y)) in set(HOLIDAY) for t, y in zip(P["title"], P["year"])]]
+assert len(hol) == len(HOLIDAY), f"holiday list: matched {len(hol)} of {len(HOLIDAY)}"
+add("The season", "holiday-movies", "Holiday movies", "Christmas and holiday films in our data, biggest return first. Exactly the kind of bet studios make every December.",
+    hol.sort_values("mult", ascending=False), lambda r: f"{X(r['mult'])} return · {M(r['domestic_gross'])} US", lambda r: f"on a {M(r['fin_budget'])} budget")
+
+
 # Money ----------------------------------------------------------------------------------------------------------------
 add("The money", "biggest-profit", "Biggest US profit", "US box office minus budget, biggest first.",
     P.nlargest(N, "profit"), lambda r: f"{M(r['profit'])} profit", lambda r: f"on a {M(r['fin_budget'])} budget ({X(r['mult'])})")
