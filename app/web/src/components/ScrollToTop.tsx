@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
 import { useLocation, useNavigationType } from "react-router-dom"
 
 // Scroll handling for page changes:
@@ -13,13 +13,21 @@ const write = (k: string, y: number) => { try { sessionStorage.setItem(KEY, JSON
 export function ScrollToTop() {
   const { key, pathname, search } = useLocation()
   const type = useNavigationType()
+  // Updated during render, so it already points at the new page while the old page's scroll listener is still
+  // attached. The old listener then ignores the scroll jump caused by swapping in a shorter page, instead of
+  // saving that clamped spot over the real one.
+  const current = useRef(key)
+  current.current = key
 
   useEffect(() => { if ("scrollRestoration" in history) history.scrollRestoration = "manual" }, [])
 
   // Remember this entry's position as you scroll.
   useEffect(() => {
     let raf = 0
-    const save = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => write(key, window.scrollY)) }
+    const save = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => { if (current.current === key) write(key, window.scrollY) })
+    }
     window.addEventListener("scroll", save, { passive: true })
     return () => { window.removeEventListener("scroll", save); cancelAnimationFrame(raf) }
   }, [key])
