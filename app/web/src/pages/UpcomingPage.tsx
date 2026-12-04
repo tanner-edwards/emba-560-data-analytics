@@ -8,6 +8,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { money, pct } from "@/lib/format"
 import { hasTmdbKey, img, movieDetails, type MovieDetails } from "@/lib/tmdb"
 import { useData } from "@/lib/useData"
+import { notWide, outlook, WORTH_CUTS, WORTH_WORDS } from "@/model/outlook"
 import { score } from "@/model/score"
 
 const when = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })
@@ -45,6 +46,9 @@ export function UpcomingPage() {
   const x = u.x
   const ex = u.expected
   const chance = score(model, x)
+  const w = u.worth
+  const look = w ? outlook(chance, w.p_worth) : null
+  const critic = w ? (w.director_scored ? `${Math.round(w.director_critic ?? 0)}% avg. with critics over ${w.director_scored} earlier film${w.director_scored > 1 ? "s" : ""}` : "no reviewed films in our data") : null
   const trailer = tm?.videos?.results.find((v) => v.site === "YouTube" && v.type === "Trailer")
   const budget = u.budgetLow && u.budgetHigh && u.budgetLow !== u.budgetHigh ? `${money(x.fin_budget)} (range ${money(u.budgetLow)}–${money(u.budgetHigh)})` : money(x.fin_budget)
   const genre = x.primary_genre && model.keep_genres.includes(x.primary_genre) ? x.primary_genre : `${x.primary_genre ?? "?"} (counts as Other)`
@@ -75,12 +79,27 @@ export function UpcomingPage() {
       </section>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
-        <Card className="lg:self-start">
-          <CardContent className="space-y-4">
-            <ChanceMeter chance={chance} />
-            <Link to={`/build?upcoming=${u.id}`} className={buttonVariants({ className: "w-full" })}>What if? Change it in Build a movie</Link>
-          </CardContent>
-        </Card>
+        <div className="space-y-6 lg:self-start">
+          <Card>
+            <CardContent className="space-y-4">
+              <ChanceMeter chance={chance} label="Will it make money?" />
+              <Link to={`/build?upcoming=${u.id}`} className={buttonVariants({ className: "w-full" })}>What if? Change it in Build a movie</Link>
+            </CardContent>
+          </Card>
+          {w && (
+            <Card>
+              <CardContent className="space-y-3">
+                <ChanceMeter chance={w.p_worth} label="Will people like it?" cuts={WORTH_CUTS} words={WORTH_WORDS} />
+                {look && <p className="text-sm font-medium">{look.label}</p>}
+                <p className="text-xs text-muted-foreground">
+                  "Liked" means critics and audiences both score it 60% or higher on Rotten Tomatoes. This comes from our side study, a separate model trained on
+                  wide releases from 2000–2019. It's less accurate than the money model (test AUC 0.755 vs. 0.828). Reviews land on opening weekend, so you'll know soon.
+                </p>
+                {notWide(w.expected_wide) && <p className="text-xs text-amber-400">Not expected to open wide{w.release_pattern ? ` (${w.release_pattern})` : ""}. The model only learned from wide releases, so treat this one loosely.</p>}
+              </CardContent>
+            </Card>
+          )}
+        </div>
 
         <Card>
           <CardContent className="space-y-4">
@@ -109,6 +128,9 @@ export function UpcomingPage() {
             <Fact label="Sequel" value={x.sequel ? "Yes" : "No"} />
             <Fact label="Major studio producing" value={x.major_producer ? "Yes" : "No"} />
             <Fact label="Origin" value={x.origin_group ?? "?"} />
+            {w && <Fact label="Kind of story" value={w.creative_type} expected />}
+            {w && <Fact label="Source" value={w.source_group} expected />}
+            {w && critic && <Fact label="Director with critics" value={critic} />}
           </div>
           <p className="text-xs text-muted-foreground">"Expected" means our best guess before release, from trade reports and similar films.</p>
         </CardContent>
