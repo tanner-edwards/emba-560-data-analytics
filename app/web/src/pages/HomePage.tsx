@@ -1,4 +1,4 @@
-import type { ReactNode } from "react"
+import { lazy, Suspense, type ReactNode } from "react"
 import { Link } from "react-router-dom"
 import { ArrowLeftRight, CalendarClock, ChartScatter, Clapperboard, Search } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
@@ -6,8 +6,12 @@ import { Card, CardContent } from "@/components/ui/card"
 import { times } from "@/lib/format"
 import { img } from "@/lib/tmdb"
 import { useData } from "@/lib/useData"
+import { DropChart, OddsChart, YearsChart } from "@/components/ModelCharts"
 
-// Home = how the model works and where it falls short, from the A10 briefing deck (deck/A10_Briefing_Sorensen_Edwards.pptx),
+// Recharts is heavy; load the histogram only when the homepage renders it.
+const ReturnHistogram = lazy(() => import("@/components/ReturnHistogram").then((m) => ({ default: m.ReturnHistogram })))
+
+// Home = how the model works and where it falls short, from the A10 briefing decks (v7, and v8: deck/A10_Briefing_v8.pptx),
 // told for classmates: no business framing. Results are the sealed 2016-19 test unless noted.
 
 /** Ask the layout to open the nav search (Layout listens for this event). */
@@ -45,8 +49,8 @@ const INPUTS: [string, string[]][] = [
 ]
 
 const BLIND: { title: string; body: string; films: [string, number][] }[] = [
-  { title: "Expensive late sequels", body: "It leans on \"big budget + sequel + major studio.\" In 2023 that stopped working: it liked these, and they lost money.",
-    films: [["The Marvels", 2023], ["Fast X", 2023], ["Indiana Jones and the Dial of Destiny", 2023]] },
+  { title: "Expensive late sequels", body: "It leans on \"big budget + sequel + major studio.\" In 2023 that stopped working: it liked these, and they lost money in US theaters. Some earn it back abroad, which a US-only winner line can't see.",
+    films: [["Cars 3", 2017], ["The Marvels", 2023], ["Fast X", 2023], ["Indiana Jones and the Dial of Destiny", 2023]] },
   { title: "Cheap breakouts", body: "Small originals from small distributors look like long shots on paper. A few become huge hits.",
     films: [["Sound of Freedom", 2023], ["Talk to Me", 2023], ["Pearl", 2022]] },
   { title: "Indie and foreign films", body: "It found 2 of 39 winners from specialty labels and 0 of 7 from foreign films. Treat its picks there with care.", films: [] },
@@ -64,6 +68,9 @@ const PLAY = [
 export function HomePage() {
   const { films } = useData()
   const find = (t: string, y: number) => films.find((f) => f.title === t && f.year === y)
+  const mults = films.filter((f) => f.inPop && f.mult != null).map((f) => f.mult!)
+  const endgame = find("Avengers: Endgame", 2019)
+  const getOut = find("Get Out", 2017)
 
   return (
     <div className="space-y-16 pb-8">
@@ -84,6 +91,13 @@ export function HomePage() {
           A film is a <b className="text-foreground">winner</b> when its US box office reaches at least 1.25 times its production budget, roughly the industry's
           rule of thumb for breaking even once worldwide sales are counted. About 1 in 3 films qualify. The model gives every film a chance of clearing that bar.
         </p>
+        <Suspense fallback={<div className="h-72 rounded-xl bg-muted/30" />}>
+          <ReturnHistogram mults={mults} title={`How ${mults.length.toLocaleString()} films actually did`} />
+        </Suspense>
+        <p className="max-w-3xl text-sm text-muted-foreground">
+          Most films don't earn their budget back in US theaters: the typical one returns about 0.7×. And the most dollars isn't the best return.
+          {endgame && <> <Link to={`/movie/${endgame.id}`} className="text-foreground underline-offset-4 hover:underline">Avengers: Endgame</Link> took in $858M in the US, but on a $356M budget that's {times(endgame.mult)}.</>}
+        </p>
       </Section>
 
       <Section kicker="What it looks at" title="Twelve things a studio knows before opening day">
@@ -98,9 +112,22 @@ export function HomePage() {
           ))}
         </div>
         <p className="max-w-3xl text-sm text-muted-foreground">
-          Budget, distributor, rating and sequel status move the chance the most. What it <i>can't</i> see: cast, script, trailers, marketing spend and reviews.
-          One surprise: the director's track record didn't help. The model ranked films slightly better without it.
+          What it <i>can't</i> see: cast, script, trailers, marketing spend and reviews. Those only exist (or only leak out) after a studio commits.
         </p>
+        <div className="grid gap-3 lg:grid-cols-2">
+          <Card><CardContent className="space-y-3">
+            <div className="font-heading text-2xl leading-none">What moves the odds</div>
+            <OddsChart />
+          </CardContent></Card>
+          <Card><CardContent className="space-y-3">
+            <div className="font-heading text-2xl leading-none">What carries the model</div>
+            <DropChart />
+            <p className="text-sm text-muted-foreground">
+              One surprise: the director's track record barely registers. Once the studio's record, budget and rating are known, the model picked
+              slightly better without it.
+            </p>
+          </CardContent></Card>
+        </div>
       </Section>
 
       <Section kicker="How well it does" title="On films it never saw, it catches more winners">
@@ -109,6 +136,14 @@ export function HomePage() {
           <Big value="80%" label="of its top picks turned out to be winners" note="Picking at random: 36%." />
           <Big value="+17" label="points ahead of the simple rule through 2020–23" note="It kept its edge through COVID and the recovery." />
         </div>
+        <p className="max-w-3xl text-sm text-muted-foreground">
+          In real terms: across the four test years its 171 top picks held 136 winners, against 98 for the simple rule. That's about 10 more winners a year,
+          {getOut && <> and it even picked <Link to={`/movie/${getOut.id}`} className="text-foreground underline-offset-4 hover:underline">Get Out</Link> ({times(getOut.mult)}), Jordan Peele's first film</>}.
+        </p>
+        <Card><CardContent className="space-y-3">
+          <div className="font-heading text-2xl leading-none">It beat the rule every single year</div>
+          <YearsChart />
+        </CardContent></Card>
         <p className="text-xs text-muted-foreground">Trained on 2000–2015, tested once on 856 films from 2016–2019. Its top 20% are the films it ranked highest each year.</p>
       </Section>
 
