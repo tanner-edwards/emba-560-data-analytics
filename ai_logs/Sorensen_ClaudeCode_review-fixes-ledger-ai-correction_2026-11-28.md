@@ -1,4 +1,4 @@
-# Matt Sorensen - Claude Code - Review fixes, AI correction, Preparation Log, readiness gate (Nov 28); budget-floor and major_producer reruns, regression model, predictor profile, final report and deck, individual documents (Dec 3) (2026-11-28 to 2026-12-03)
+# Matt Sorensen - Claude Code - Review fixes, AI correction, Preparation Log, readiness gate (Nov 28); budget-floor and major_producer reruns, regression model, predictor profile, final report and deck, individual documents, submission instructions (Dec 3) (2026-11-28 to 2026-12-03)
 
 Source: Claude Code session `8f6bfb06-f2fe-4b0b-b391-5720684e6420`; raw original at `ai_logs/raw/Sorensen_ClaudeCode_review-fixes-ledger-ai-correction_2026-11-28.jsonl`.
 Rendered verbatim: user messages, attached documents, Claude replies and reasoning, tool calls and tool results, in order. Internal harness records (request metadata, file snapshots) are omitted here but present in the raw file.
@@ -15977,5 +15977,303 @@ The README now lists every tracked file, and the plan's handoff, checkboxes and 
 {
   "command": "cd \"c:/Users/matts/Documents/Repos/emba-560-data-analytics\"; stem=Sorensen_ClaudeCode_review-fixes-ledger-ai-correction_2026-11-28; python -I tools/export_session.py 8f6bfb06-f2fe-4b0b-b391-5720684e6420 $stem \"Matt Sorensen - Claude Code - Review fixes, AI correction, Preparation Log, readiness gate (Nov 28); budget-floor and major_producer reruns, regression model, predictor profile, final report and deck, individual documents (Dec 3) (2026-11-28 to 2026-12-03)\" 2>&1 | tail -2; python -I tools/redact_emails.py ai_logs/$stem.md ai_logs/raw/$stem.jsonl; for f in ai_logs/$stem.md ai_logs/raw/$stem.jsonl; do echo \"$f full addresses: $(grep -oiE '[A-Za-z0-9._+*-]+@(gmail|cricut)\\.com' $f | grep -v '^\\*' | wc -l)\"; done",
   "description": "Export and redact this session's transcript"
+}
+````
+
+**Tool result** (2026-12-03T23:29:12.025Z)
+
+````
+wrote   ai_logs/Sorensen_ClaudeCode_review-fixes-ledger-ai-correction_2026-11-28.md  and  ai_logs/raw/Sorensen_ClaudeCode_review-fixes-ledger-ai-correction_2026-11-28.jsonl
+covers  2026-11-28T21:30:41.897Z  to  2026-12-03T23:28:58.294Z  (UTC)   user turns: 74
+ai_logs/Sorensen_ClaudeCode_review-fixes-ledger-ai-correction_2026-11-28.md redacted: 16 left: 17
+ai_logs/raw/Sorensen_ClaudeCode_review-fixes-ledger-ai-correction_2026-11-28.jsonl redacted: 43 left: 34
+  jsonl still valid
+ai_logs/Sorensen_ClaudeCode_review-fixes-ledger-ai-correction_2026-11-28.md full addresses: 0
+ai_logs/raw/Sorensen_ClaudeCode_review-fixes-ledger-ai-correction_2026-11-28.jsonl full addresses: 0
+````
+
+## Claude  (2026-12-03T23:29:14.213Z)
+
+No real email addresses remain. The "left" counts are the domain text inside my own search commands, as last time. Committing, pushing and opening the PR:
+
+**Tool call: Bash** (2026-12-03T23:29:19.818Z)
+
+````json
+{
+  "command": "cd \"c:/Users/matts/Documents/Repos/emba-560-data-analytics\"; git add README.md PLAN.md ai_logs/ && git commit -q -m \"End Matt's 2026-12-03 session: README figures, handoff, plan status, AI log\n\n- README: report figures 1 and 2 added (every tracked file listed); AI\n  conversations row 10 covers Nov 28 - Dec 3 (PARTIAL until the final export)\n- PLAN: handoff rewritten (only Phase 7 left: deck link, Tanner's transcripts\n  and reruns, zip, submit by Dec 4 3:30 PM); steps 26-31 updated; Direction\n  numbers corrected; status log line\n- ai_logs: this session re-exported through Dec 3 (redacted)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" 2>&1 | grep -v -e nbformat -e _validate -e CRLF; git push -q -u origin matt/session-end-2026-12-03 2>&1 | grep -v -i -e \"event subscriptions\" -e \"^remote: *$\" -e \"pull/new\" -e \"Create a pull\" | tail -1; \"/c/Program Files/GitHub CLI/gh.exe\" pr create --base main --head matt/session-end-2026-12-03 --title \"End of Matt's Dec 3 session: README figures, handoff, plan status, transcript\" --body \"$(printf -- '- README: the two report figures added; row 10 covers Nov 28 - Dec 3\\n- PLAN: handoff rewritten (only Phase 7 left), steps 26-31 updated, Direction numbers corrected, status log\\n- ai_logs: this session re-exported through Dec 3, redacted (no addresses)\\n\\n🤖 Generated with [Claude Code](https://claude.com/claude-code)')\" 2>&1 | grep -o 'https://github.com[^ ]*' | head -1; git status --porcelain 2>/dev/null | grep -v -e nbformat -e _validate",
+  "description": "Commit session end, push and open PR"
+}
+````
+
+**Tool result** (2026-12-03T23:29:36.488Z)
+
+````
+warning: in the working copy of 'PLAN.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'ai_logs/raw/Sorensen_ClaudeCode_review-fixes-ledger-ai-correction_2026-11-28.jsonl', LF will be replaced by CRLF the next time Git touches it
+https://github.com/tanner-edwards/emba-560-data-analytics/pull/31
+ M notebooks/00_build_dataset.ipynb
+ M notebooks/01_clean_dataset.ipynb
+ M notebooks/A10-master.ipynb
+?? report/A10_AI_Disclosure_Sorensen.docx
+?? report/A10_Role_and_Contribution_Sorensen.docx
+?? report/A10_Workload_Response_Sorensen.docx
+````
+
+## Claude  (2026-12-03T23:29:45.253Z)
+
+The session is closed out. The last item, the README figures, is in **PR #31** along with the plan and transcript updates. Say "merge #31" to put it on `main`.
+
+**End-of-session checklist**
+1. **Plan:** steps 26 (report) and 28 (traceability) are ticked; 27, 29 and 31 are partly done; there's a dated status log line.
+2. **Handoff:** rewritten. Only Phase 7 is left: the deck link, Tanner's transcripts and notebook reruns, the zip, and submitting by 3:30 PM tomorrow. It includes the command to export this transcript.
+3. **README:** both figures added, so every tracked file is listed. Row 10 covers Nov 28 – Dec 3.
+4. **Transcript:** exported through tonight (74 of your prompts), with no email addresses left. **It's still PARTIAL.** Run the final export just before you zip, so this last stretch is included. Then mark row 10 FINAL. The command is in the handoff, or just say "start session" tomorrow and I'll do it.
+5. **Your turn:** did you use claude.ai in a browser for A10 today? If so, paste that whole chat, unchanged, into a new file in `ai_logs/` before zipping.
+6. **Files written today:**
+
+| Where | Files |
+|---|---|
+| `main` (PRs #21–#30) | `report/A10_Report_Sorensen_Edwards.docx`, `report/figures/` (2 figures), `deck/A10_Briefing_Sorensen_Edwards.pptx`, `notebooks/Sorensen-A10.ipynb` (§5–16), `tools/build_report.py`, `tools/build_deck.py` |
+| PR #31 (open) | `README.md`, `PLAN.md`, `ai_logs/` (this session) |
+| Your computer only | `report/A10_AI_Disclosure_Sorensen.docx`, `report/A10_Role_and_Contribution_Sorensen.docx`, `report/A10_Workload_Response_Sorensen.docx` |
+
+The three notebooks git shows as modified (`00_build`, `01_clean` and the master) differ only in a Python version stamp and their saved outputs from tonight's runs. **Keep them as they are.** They're the fresh Run All outputs the zip needs.
+
+## User  (2026-12-03T23:31:03.255Z)
+
+merge #31
+
+**Tool call: Bash** (2026-12-03T23:31:06.667Z)
+
+````json
+{
+  "command": "cd \"c:/Users/matts/Documents/Repos/emba-560-data-analytics\"; \"/c/Program Files/GitHub CLI/gh.exe\" pr merge 31 --merge 2>&1 | grep -v -i -e \"gh event\" -e \"hint:\" -e \"^  -\" | tail -1; \"/c/Program Files/GitHub CLI/gh.exe\" pr view 31 --json state,mergedAt --jq '.state+\" \"+.mergedAt' 2>&1 | grep -v -i event | tail -1; \"/c/Program Files/GitHub CLI/gh.exe\" pr list --state open 2>&1 | grep -v -i event; echo \"(open PRs above; none = empty)\"",
+  "description": "Merge PR 31 and confirm no open PRs"
+}
+````
+
+**Tool result** (2026-12-03T23:31:11.842Z)
+
+````
+MERGED 2026-12-03T23:31:08Z
+(open PRs above; none = empty)
+````
+
+## Claude  (2026-12-03T23:31:14.983Z)
+
+I merged PR #31, so `main` now has the README with both figures listed, the updated plan and handoff, and this session's transcript as of tonight. No PRs are open.
+
+Before the 3:30 PM deadline tomorrow:
+1. **Deck link:** upload `deck/A10_Briefing_Sorensen_Edwards.pptx` and make it view-only.
+2. **Tanner:** he still has to finalize and export his transcripts, rerun his three notebooks, and check how big a zip MyEducator accepts.
+3. **Final transcript:** say "start session" before you zip. I'll re-export this conversation and mark it FINAL.
+4. **Zip and upload:** both of you submit the same zip, report and deck link. You also submit your three individual documents from `report/`.
+
+## User  (2026-12-03T23:31:46.508Z)
+
+give me a new set of instructions for tanner. Everything for submission we are doing tonight at 8:30 pm
+
+## Claude  (2026-12-03T23:31:55.693Z)
+
+Written for: Tanner, as a Slack message or file. It includes a short block he can hand to his AI.
+
+Before the text, one thing for **you**: you said all six of you are team members, and the assignment says "**every** team member submits" the same zip, report and deck link, plus their own AI Disclosure, role statement and workload response. That includes Tyler, Collett, Cameron and Marcus. I've added a line for them, but you or Tanner need to make sure they know about the 8:30 timing.
+
+**Tool call: Write** (2026-12-03T23:32:11.468Z)
+
+````json
+{
+  "file_path": "C:\\Users\\matts\\Documents\\A10_Tanner_tonight_2026-12-03.md",
+  "content": "# A10: what we need from you before we submit tonight at 8:30 PM\n\nHi Tanner. The report, deck and notebooks are done and merged to `main`. Here's what's left, in order. **Please have steps 1–4 pushed by 7:30 PM** so I can build the zip at 8:00 and we all submit at 8:30.\n\n## What changed since your last pull (FYI)\n- Merged: your `major_producer` fix (#21) and franchise-name fix (#27), my notebook number updates (#22, #30), §15 regression model and §16 predictor profile (#24, #26), the final report and deck (#23, #25, #26, #29, #30), README and plan (#31).\n- Final headline (after your fixes): **44.4% of winners caught vs 32.0% for the rule, +12.4 pts (CI +8.1 to +16.9), AUC 0.828**; verdict pilot / satisfice (studio-only) / stop the director claim.\n- **Team and roles** now in the report and deck: Matt Sorensen, Project Lead; **Tanner Edwards, Data Scientist**; Executive Sponsors Tyler Allison, Collett Carter, Cameron Jefferies, Marcus Lucena.\n- One thing to know: **XGBoost gives slightly different numbers on your machine and mine** (43.5% vs 44.8% of winners). The report discloses it; logistic regression is identical on both.\n\n## Your steps\n1. **Pull `main`** and skim the report (`report/A10_Report_Sorensen_Edwards.docx`), especially §3 (data, pipeline, features), §4.1 (modeling) and Appendices H–I (predictor profile, feature-engineering record), which describe your work. If anything is wrong, tell me by 7:00 PM (or fix it in `tools/build_report.py` by PR).\n2. **Transcripts (required for the zip):**\n   - Finalize `cae33d13` (README AI-conversations row 7 still says PARTIAL).\n   - Export every Claude session you ran from **Nov 29 to Dec 3** (budget-floor fix, worth-seeing, Greenlight app, `major_producer`, franchise names, and the session that followed my earlier instructions).\n   - For each: `python -I tools/export_session.py <session-id> Edwards_ClaudeCode_<topic>_<date> \"<title>\"`, then `python -I tools/redact_emails.py ai_logs/<stem>.md ai_logs/raw/<stem>.jsonl` (must show no full email addresses), and add a FINAL row to the README table.\n3. **Fresh Run All** on `Edwards-A10.ipynb`, `Edwards-A10-reviews.ipynb` and `Edwards-worth-seeing.ipynb` with the **`.venv` kernel (Python 3.12)**; confirm 0 errors. (The system Python 3.14 kernel is missing `jinja2` and stops partway.)\n4. **Push** steps 2–3 to a branch and open a PR; tell me and I'll merge it.\n5. **Zip size:** check MyEducator's upload limit and text me the number. `data/raw` is 1.3 GB and `data/clean` is 239 MB; if the limit is small, the zip will include `data/clean/` plus the small committed files and point to `tools/get_data.py` for the raw data.\n6. **Your individual items** (each of us submits our own): AI Disclosure (tools and tasks, how you checked material outputs, what you changed or rejected), role statement (**Data Scientist**: data, the shared pipeline and feature engineering; plus the modeling and fixes you did), and the workload response (hours, in a few sentences).\n7. **8:30 PM: submit in MyEducator:** the same zip (I'll send it), the report, the deck link (I'll send it), plus your three individual items.\n\n## Executive Sponsors\nTyler, Collett, Cameron and Marcus are team members too, so each of them also submits the same zip, report and deck link at 8:30, plus their own AI Disclosure (they did not use AI for A10), role statement (Executive Sponsor) and workload response. Can you confirm they know?\n\n## For your AI assistant (paste this in)\n> Repo `tanner-edwards/emba-560-data-analytics`, branch from `main`. Do not edit `Sorensen-A10.ipynb`, `report/`, `deck/` or `tools/build_report.py`/`build_deck.py` unless Tanner asks. Tasks: (1) export Tanner's Claude Code sessions from 2026-11-29 to 2026-12-03 and finalize session cae33d13 with `tools/export_session.py`; run `tools/redact_emails.py` on each .md and .jsonl and confirm no full email addresses remain; add or update rows in README \"AI conversations\" (mark FINAL). (2) Run All `Edwards-A10.ipynb`, `Edwards-A10-reviews.ipynb`, `Edwards-worth-seeing.ipynb` with the `.venv` kernel and report any errors. (3) Commit, push, open a PR to `main`; ask Tanner before merging. Deadline: pushed by 7:30 PM Mountain, Dec 3.\n\nThanks!\n"
+}
+````
+
+**Tool result** (2026-12-03T23:32:11.546Z)
+
+````
+File created successfully at: C:\Users\matts\Documents\A10_Tanner_tonight_2026-12-03.md (file state is current in your context — no need to Read it back)
+````
+
+## Claude  (2026-12-03T23:32:20.073Z)
+
+The instructions are saved at **`C:\Users\matts\Documents\A10_Tanner_tonight_2026-12-03.md`**. Attach it in Slack.
+
+**What it asks of Tanner, by when:**
+- **By 7:00 PM:** look over the report sections that describe his work (§3, §4.1, Appendices H–I) and flag anything wrong.
+- **By 7:30 PM, pushed as a PR:**
+  - finalize transcript `cae33d13`
+  - export his Nov 29 – Dec 3 sessions, redact emails and add README rows
+  - rerun his three notebooks on the `.venv` kernel
+- **Zip size:** check MyEducator's upload limit and text you the number.
+- **His individual items:** AI Disclosure, role statement (Data Scientist), workload response.
+- **8:30 PM:** submit the same zip, report and deck link, plus his individual items.
+- **The four Executive Sponsors:** they also submit at 8:30. Tanner is asked to confirm they know.
+- **Appendix for his AI:** a pasteable block for the transcript export and notebook reruns, with clear limits on what it may touch.
+
+**Your timeline for tonight:**
+
+| Time | You | Me (if you start a session) |
+|---|---|---|
+| Now – 7:30 | Upload the deck, make a view-only link; send Tanner the file | — |
+| ~7:30 | Merge Tanner's PR | Check his transcripts are complete and redacted |
+| ~7:45 | Say "start session" | Final export of this transcript, mark it FINAL, fresh Run All on all notebooks |
+| ~8:00 | Decide raw vs clean data based on the size limit | Build the zip and check it against the README |
+| 8:30 | Everyone submits | — |
+
+Should I also prepare a short message for the four Executive Sponsors, saying what each of them submits tonight?
+
+## User  (2026-12-03T23:32:25.422Z)
+
+yes
+
+**Tool call: Write** (2026-12-03T23:32:35.996Z)
+
+````json
+{
+  "file_path": "C:\\Users\\matts\\Documents\\A10_Executive_Sponsors_tonight_2026-12-03.md",
+  "content": "# A10: what each of us submits tonight at 8:30 PM\n\nHi Tyler, Collett, Cameron and Marcus,\n\nOur A10 project is finished, and we're all submitting **tonight at 8:30 PM**. Every team member uploads the **same** team files plus three short items of your own.\n\n## Team files (the same for everyone; I'll send them by 8:15 PM)\n1. **The project zip** (data, notebooks, AI conversations, report, deck, README).\n2. **The report:** `A10_Report_Sorensen_Edwards.docx`.\n3. **The deck link** (view-only).\n\nPlease don't change or rename these; the course checks that every member submitted the identical files.\n\n## Your own three items (write these yourself)\n1. **AI Disclosure.** If you did not use any AI tool for A10, say so plainly, for example:\n   > \"I did not use AI tools for A10. The team's AI work was done by Matt Sorensen and Tanner Edwards; their conversations are in the project folder (`ai_logs/`).\"\n   If you did use AI for anything on A10, tell me tonight: those conversations have to go in the zip before 8:15.\n2. **Role statement.** Our report lists you as an **Executive Sponsor**. Describe in your own words what you did, for example reviewing the question, the recommendation or the deck, giving feedback, or anything else. Only include what you actually did.\n3. **Workload response.** A few sentences on roughly how much time A10 took you. It's required but not graded; it's used for course improvement.\n\n## The project in one paragraph (for your role statement or questions)\nWe built a pre-release screen that ranks each year's US theatrical films by their chance of being a \"winner\" (US box office at least 1.25× budget). On films from 2016–19 that were never used to train it, its top 20% caught **44.4% of all winners vs 32.0%** for a simple genre-and-budget rule. We recommend a one-year shadow pilot for a broad slate of films, a simple rule for studio-only slates, and dropping the claim that a director's track record predicts success.\n\nQuestions before 8:00 PM: text or Slack me.\n\nThanks,\nMatt\n"
+}
+````
+
+**Tool result** (2026-12-03T23:32:36.055Z)
+
+````
+File created successfully at: C:\Users\matts\Documents\A10_Executive_Sponsors_tonight_2026-12-03.md (file state is current in your context — no need to Read it back)
+````
+
+## Claude  (2026-12-03T23:32:41.474Z)
+
+Written for: the four Executive Sponsors (Tyler, Collett, Cameron and Marcus), as a group message from you.
+
+It's saved at **`C:\Users\matts\Documents\A10_Executive_Sponsors_tonight_2026-12-03.md`**.
+
+What it tells them:
+- **Team files:** each of them uploads the **same** zip, report and deck link. You'll send them by 8:15 PM, and they shouldn't change or rename anything.
+- **Their own three items:**
+  - **AI Disclosure:** sample wording for "I did not use AI." If any of them *did* use AI, they must tell you tonight so their conversations go in the zip.
+  - **Role statement:** they're listed as Executive Sponsor and should describe **only what they actually did**. I didn't invent contributions for them.
+  - **Workload response:** a few sentences on their time.
+- **A one-paragraph summary** of the project and its result, so they can write their role statement and answer questions.
+
+**One thing to check:** the report says the Executive Sponsors did not use AI for A10. If any of them replies that they did, tell me before the zip is built. Their transcripts would have to be added and the report's §7 corrected.
+
+**Your sends tonight:** the Tanner file now, and the sponsors' file now. By 8:15 PM, send everyone the zip, the report and the deck link.
+
+## User  (2026-12-03T23:34:42.330Z)
+
+These rewrite Tanner's instructions. Be very specific and separate what he has to do alone so that the result of his single actions committed by himself create the necessary artifacts that we each as team members individually, all 5 of us, upload individually into our assignment submission. Don't conflate submission, actions, with Tanner's final preparations that are pre-submission actions. Please ask me questions if this doesn't make sense.
+
+## Claude  (2026-12-03T23:34:46.956Z)
+
+Your request makes sense. Before I rewrite, two points would change the instructions in substance, so I'll ask rather than guess:
+
+**Tool call: AskUserQuestion** (2026-12-03T23:34:51.010Z)
+
+````json
+{
+  "questions": [
+    {
+      "question": "You wrote \"all 5 of us\", but the team list you gave earlier has 6 people (Matt, Tanner, and four Executive Sponsors: Tyler Allison, Collett Carter, Cameron Jefferies, Marcus Lucena). How many members submit?",
+      "header": "Team size",
+      "multiSelect": false,
+      "options": [
+        {
+          "label": "6 members",
+          "description": "All six submit; 'five' was a slip. Report and deck stay as they are."
+        },
+        {
+          "label": "5 members",
+          "description": "One of the six listed is not a submitting team member. Tell me who in the note box, and I'll correct the report, deck and README too."
+        }
+      ]
+    },
+    {
+      "question": "Who builds the final team artifacts that everyone uploads (the zip, and the deck's view-only link)?",
+      "header": "Who builds",
+      "multiSelect": false,
+      "options": [
+        {
+          "label": "Tanner builds them",
+          "description": "Tanner's solo actions end with the final zip and deck link, which he sends to all members before 8:30."
+        },
+        {
+          "label": "Matt builds them",
+          "description": "Tanner's solo actions only make his pieces ready (transcripts, notebook reruns, review) and push them; Matt builds the zip and deck link."
+        },
+        {
+          "label": "Split",
+          "description": "Say who does which in the note box (for example, Tanner the zip, Matt the deck link)."
+        }
+      ]
+    }
+  ]
+}
+````
+
+**Tool result** (2026-12-03T23:35:06.643Z)
+
+````
+Your questions have been answered: "You wrote "all 5 of us", but the team list you gave earlier has 6 people (Matt, Tanner, and four Executive Sponsors: Tyler Allison, Collett Carter, Cameron Jefferies, Marcus Lucena). How many members submit?"="6 members", "Who builds the final team artifacts that everyone uploads (the zip, and the deck's view-only link)?"="Matt builds them". You can now continue with these answers in mind.
+````
+
+*Claude reasoning (2026-12-03T23:35:14.586Z):*
+
+> Notebook outputs get stripped on every commit, so Tanner's Run All can't produce the saved notebooks for the zip; he only needs to make sure they run cleanly, and you'll rerun them before zipping.
+> 
+> 
+
+**Tool call: Write** (2026-12-03T23:35:34.550Z)
+
+````json
+{
+  "file_path": "C:\\Users\\matts\\Documents\\A10_Tanner_tonight_2026-12-03.md",
+  "content": "# A10 tonight: Tanner's instructions\n\nHi Tanner. The report, deck and notebooks are finished and merged to `main`. This note has three parts, kept separate on purpose:\n\n- **Part 1 — Your solo preparation (you alone, before 7:30 PM).** Each action below produces a specific piece the team's submission needs. You commit and push them yourself.\n- **Part 2 — What I do with them (Matt, 7:30–8:15 PM).** FYI only, so you know how your pieces are used.\n- **Part 3 — Submission (8:30 PM, each of the six team members individually).** What you upload, the same as everyone else, plus your own three items.\n\n---\n\n## Part 1 — Your solo preparation (done and pushed by 7:30 PM)\n\nStart with `git pull` on `main`.\n\n### 1.1 Finalize your AI conversation transcripts → artifact: your files in `ai_logs/` and your rows in the README\nThe course requires every team AI conversation, complete, in the zip. Two pieces are missing, and only your computer has them.\n1. **Finalize session `cae33d13`** (README \"AI conversations\" row 7 still says PARTIAL): re-export it with the command in PR #10's `PLAN.md`, so it covers the whole session.\n2. **Export every Claude session you ran from Nov 29 to Dec 3** (budget-floor fix, worth-seeing study, Greenlight app, `major_producer` fix, franchise-name fix, and the session that followed my earlier instructions). For each one:\n   - `python -I tools/export_session.py <session-id> Edwards_ClaudeCode_<topic>_<date> \"<title>\"`\n   - `python -I tools/redact_emails.py ai_logs/<stem>.md ai_logs/raw/<stem>.jsonl`: it must leave **no full email address** (a bare `@domain` in text is fine).\n3. **Update the README \"AI conversations\" table:** row 7 → FINAL; one new **FINAL** row per new session (date, you / Claude Code, session id, topic, file names).\n\n### 1.2 Make sure your three notebooks run cleanly → artifact: notebook code on `main` that runs with 0 errors\nGitHub strips notebook outputs on every commit, so your saved outputs can't reach the zip through git. I will rerun all notebooks on my machine right before zipping. Your job is to make sure they run.\n1. Open `Edwards-A10.ipynb`, `Edwards-A10-reviews.ipynb` and `Edwards-worth-seeing.ipynb` with the **`.venv` kernel (Python 3.12)**, and Run All. (The system Python 3.14 kernel is missing `jinja2` and stops partway.)\n2. If any cell errors, fix the code and rerun until all three finish with **0 errors**.\n3. If you made code fixes, commit them. If nothing needed fixing, there is nothing to commit for this step; just tell me \"all three run clean\".\n\n### 1.3 Check the report sections about your work → artifact: corrections (if any) in `tools/build_report.py`\nRead `report/A10_Report_Sorensen_Edwards.docx`: §3 (data, pipeline, features), §4.1 (modeling) and Appendices H–I (predictor profile, feature-engineering record). Your role is listed as **Data Scientist**. If something is wrong, either fix the text in `tools/build_report.py` and rebuild (`python -I tools/build_report.py report/A10_Report_Sorensen_Edwards.docx report/appendix_preparation_log.csv`), or send me the correction by 7:00 PM and I'll make it.\n\n### 1.4 Commit and push → artifact: one PR to `main`\nPut 1.1 to 1.3 on one branch, open one PR to `main`, and **message me the PR number by 7:30 PM**. I'll merge it. Please don't merge to `main` directly.\n\n### 1.5 Two things that aren't commits\n- **Zip size limit:** look at MyEducator's A10 upload page and text me the maximum file size by 7:30 PM. (`data/raw` is 1.3 GB and `data/clean` is 239 MB; the limit decides what data goes in the zip.)\n- **Your own three items for Part 3:** write them now so you're ready at 8:30:\n  1. **AI Disclosure:** the tools you used, the tasks you used them for, how you checked the important outputs, and what you changed, rejected or decided.\n  2. **Role statement:** Data Scientist: data, the shared pipeline and feature engineering, plus the modeling, fixes and side studies you did.\n  3. **Workload response:** a few sentences on roughly how many hours A10 took you.\n\n---\n\n## Part 2 — What I do with your pieces (Matt, 7:30–8:15 PM; FYI)\n1. Merge your PR and check your transcripts are complete and redacted.\n2. Rerun every notebook top to bottom on my machine, so the saved notebooks in the zip have fresh outputs.\n3. Do the final export of my own transcript and mark every README row FINAL.\n4. Build the **team zip** (data per the size limit, notebooks, all of `ai_logs/`, report, deck, README) and make the **deck's view-only link**.\n5. **By 8:15 PM**, send all six team members the zip, the report file and the deck link.\n\n---\n\n## Part 3 — Submission at 8:30 PM (each of the six team members individually)\nEvery team member (Matt, Tanner, Tyler Allison, Collett Carter, Cameron Jefferies and Marcus Lucena) uploads, in their own MyEducator A10 submission:\n1. **The team zip**: the identical file I send. Don't rename or change it.\n2. **The report**: `A10_Report_Sorensen_Edwards.docx`, the identical file.\n3. **The deck link**: the identical view-only link.\n4. **Their own three items**: AI Disclosure, role statement and workload response (yours from 1.5).\n\n---\n\n## For your AI assistant (Part 1 only; paste this in)\n> Repo `tanner-edwards/emba-560-data-analytics`. Work on a new branch from `main`; open one PR and ask Tanner before merging. Do not edit `notebooks/Sorensen-A10.ipynb`, `deck/` or `tools/build_deck.py`; edit `tools/build_report.py` only if Tanner asks. Tasks: (1) finalize Claude Code session cae33d13 and export every Tanner session from 2026-11-29 to 2026-12-03 with `tools/export_session.py`; run `tools/redact_emails.py` on each `.md` and `.jsonl` and confirm no full email addresses remain; update the README \"AI conversations\" table (row 7 FINAL, one FINAL row per new session). (2) Run All `Edwards-A10.ipynb`, `Edwards-A10-reviews.ipynb` and `Edwards-worth-seeing.ipynb` with the `.venv` kernel; fix and commit any errors; report the result. Deadline: PR open by 7:30 PM Mountain, Dec 3.\n\nThanks!\n"
+}
+````
+
+**Tool result** (2026-12-03T23:35:34.654Z)
+
+````
+The file C:\Users\matts\Documents\A10_Tanner_tonight_2026-12-03.md has been updated successfully. (file state is current in your context — no need to Read it back)
+````
+
+## Claude  (2026-12-03T23:35:41.964Z)
+
+Written for: Tanner, as a Slack file.
+
+I rewrote Tanner's instructions in the same file: **`C:\Users\matts\Documents\A10_Tanner_tonight_2026-12-03.md`**. The three stages are now clearly separate:
+
+**Part 1: Tanner alone, done and pushed by 7:30 PM.** Each action names the piece it produces:
+| Step | His action | What it produces |
+|---|---|---|
+| 1.1 | Finalize `cae33d13`; export his Nov 29 – Dec 3 sessions; redact emails; README rows marked FINAL | His transcripts in `ai_logs/` and README rows. These go into the team zip |
+| 1.2 | Run All on his three notebooks on the `.venv` kernel; fix any errors | Notebook code that runs with 0 errors. It explains why his saved outputs can't travel through git |
+| 1.3 | Check the report sections about his work | Corrections, if any |
+| 1.4 | One PR, number sent to you by 7:30 | Everything above, ready for you to merge |
+| 1.5 | Not commits: the zip size limit, and his own three items prepared in advance | Information for you, and his personal submission items |
+
+**Part 2: what you do (FYI for him), 7:30–8:15 PM.** Merge his PR, rerun all notebooks, do the final transcript export, build the zip and the deck link, and send them to all six members by 8:15.
+
+**Part 3: submission at 8:30 PM, each of the six individually.** The same zip, report and deck link, plus each person's own AI Disclosure, role statement and workload response.
+
+The block for his AI covers only Part 1, and says what it must not touch (your notebook and the deck).
+
+The sponsors' message (`A10_Executive_Sponsors_tonight_2026-12-03.md`) already matches this: you send the files by 8:15, and they submit at 8:30.
+
+## User  (2026-12-03T23:39:02.427Z)
+
+end session
+
+## Claude  (2026-12-03T23:39:05.440Z)
+
+Running the end-of-session checklist again. Since the last close-out, the new work is the two message files in your Documents folder and tonight's 8:30 PM plan. The handoff needs to reflect that timeline.
+
+**Tool call: Bash** (2026-12-03T23:39:16.714Z)
+
+````json
+{
+  "command": "cd \"c:/Users/matts/Documents/Repos/emba-560-data-analytics\"; git fetch -q origin; git -c filter.nbstripout.clean=cat checkout -q -b matt/session-end-2026-12-03b origin/main 2>&1 | grep -v -e nbformat -e _validate; git branch --show-current; python -I - <<'EOF'\np='PLAN.md'; s=open(p,encoding='utf-8').read()\na=s.index('**Next steps (start here)**'); b=s.index('**Transcripts to finalize**')\nnew='''**Next steps (start here): submission is TONIGHT, Dec 3, 8:30 PM** (all six members submit individually)\n- **Messages sent (Matt's Documents folder, not in git):** `A10_Tanner_tonight_2026-12-03.md` (Tanner's solo prep by 7:30 PM, what Matt does, what everyone submits) and `A10_Executive_Sponsors_tonight_2026-12-03.md` (the four sponsors' three individual items).\n- **By 7:30 PM, Tanner (solo, one PR):** finalize `cae33d13` and export his Nov 29 – Dec 3 sessions (redacted, README rows FINAL); his three notebooks run with 0 errors on the `.venv` kernel; report §3/§4.1/App. H–I checked; MyEducator size limit sent to Matt.\n- **7:30–8:15 PM, Matt (with Claude: say \"start session\"):** merge Tanner's PR; check his transcripts; rerun every notebook top to bottom (outputs aren't in git, so the zip's saved notebooks come from this run); final export of this transcript and every README row FINAL; build the zip (data per the size limit; notebooks; all of `ai_logs/`; report; deck; README); upload the deck and make the view-only link; send zip, report and link to all six members by 8:15.\n- **8:30 PM, each of the six (Matt, Tanner, Tyler Allison, Collett Carter, Cameron Jefferies, Marcus Lucena):** upload the identical zip, report (`A10_Report_Sorensen_Edwards.docx`) and deck link, plus their own AI Disclosure, role statement and workload response. Matt's three are in `report/` (local only).\n- If any Executive Sponsor used AI for A10, their conversations must go into `ai_logs/` and report §7 must be corrected before the zip.\n- Optional after submission: Greenlight's `export_app_data.py` `major_producer` pattern; old local `matt/…` branches.\n\n'''\ns=s[:a]+new+s[b:]\ns=s.rstrip('\\n')+\"\\n- 2026-12-03 (late): Matt's session 8f6bfb06: submission moved to tonight 8:30 PM; wrote Tanner's instructions (solo prep / Matt's build / each member's submission, separated) and the Executive Sponsors' message; confirmed six submitting members and that Matt builds the zip and deck link.\\n\"\nopen(p,'w',encoding='utf-8',newline='').write(s); print('PLAN updated')\nEOF\nstem=Sorensen_ClaudeCode_review-fixes-ledger-ai-correction_2026-11-28; python -I tools/export_session.py 8f6bfb06-f2fe-4b0b-b391-5720684e6420 $stem \"Matt Sorensen - Claude Code - Review fixes, AI correction, Preparation Log, readiness gate (Nov 28); budget-floor and major_producer reruns, regression model, predictor profile, final report and deck, individual documents, submission instructions (Dec 3) (2026-11-28 to 2026-12-03)\" 2>&1 | tail -1; python -I tools/redact_emails.py ai_logs/$stem.md ai_logs/raw/$stem.jsonl | grep -v valid; for f in ai_logs/$stem.md ai_logs/raw/$stem.jsonl; do echo \"full addresses in $(basename $f): $(grep -oiE '[A-Za-z0-9._+*-]+@(gmail|cricut)\\.com' $f | wc -l)\"; done",
+  "description": "Update handoff for tonight and re-export transcript"
 }
 ````
