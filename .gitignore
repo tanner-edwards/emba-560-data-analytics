@@ -19,3 +19,7 @@ Thumbs.db
 .idea/
 .vercel
 .env*
+
+# Deck build backups and PowerPoint lock files
+deck/backups/
+~$*
