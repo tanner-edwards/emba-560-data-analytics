@@ -41,6 +41,19 @@ export type Upcoming = {
   expected: Record<string, boolean>
   notes?: string
   x: ModelInputs
+  /** "Will people like it?" from the worth-seeing side study (upcoming_worth.json); missing if that file isn't there */
+  worth?: UpcomingWorth
+}
+
+export type UpcomingWorth = {
+  p_worth: number
+  creative_type: string
+  source_group: string
+  director_critic: number | null
+  director_scored: number
+  expected_wide: string
+  release_pattern: string | null
+  confidence: string
 }
 
 export type History = Record<"director" | "company", Record<string, [string, 0 | 1 | null][]>>
@@ -78,8 +91,10 @@ export function loadData(): Promise<AppData> {
   cache ??= Promise.all([
     get<Model>("model"), get<Film[]>("films"), get<History>("history"), get<Studios>("studios"),
     get<BudgetMedians>("budget_medians"), get<RatingNorms>("rating_norms"), get<Upcoming[]>("upcoming"), get<Phrases>("phrases"),
-  ]).then(([model, films, history, studios, budgetMedians, ratingNorms, upcoming, phrases]) => ({
-    model, films, history, studios, budgetMedians, ratingNorms, upcoming, phrases,
+    get<Record<string, UpcomingWorth>>("upcoming_worth").catch(() => ({} as Record<string, UpcomingWorth>)),
+  ]).then(([model, films, history, studios, budgetMedians, ratingNorms, upcoming, phrases, worth]) => ({
+    model, films, history, studios, budgetMedians, ratingNorms, phrases,
+    upcoming: upcoming.map((u) => ({ ...u, worth: worth[String(u.id)] })),
     filmsById: new Map(films.filter((f) => f.id != null).map((f) => [f.id!, f])),
   }))
   return cache

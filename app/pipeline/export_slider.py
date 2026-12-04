@@ -154,3 +154,64 @@ out = {
 }
 OUT.write_text(json.dumps(out, separators=(",", ":"), allow_nan=False, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
 print(f"Wrote {OUT.relative_to(ROOT)}: {len(recipes)} recipes, {len(out['real_keys'])} real films, {OUT.stat().st_size / 1e3:.0f} KB")
+
+
+# 4. Coming soon: "will people like it?" for the 20 upcoming films ------------------------------------------------------
+# Same worth model, same prep mappings as the notebook. Kind of story, source and expected-wide come from research
+# (inputs/upcoming_worth_inputs.csv); the director's critic record is computed like the notebook's critic_record,
+# from films in our data released before the upcoming film's date.
+import pandas as pd
+
+UP_IN = ROOT / "app" / "pipeline" / "inputs" / "upcoming_worth_inputs.csv"
+UP_OUT = ROOT / "app" / "web" / "public" / "data" / "upcoming_worth.json"
+H, people = ns["H"], ns["people"]
+upcoming = json.loads((ROOT / "app" / "web" / "public" / "data" / "upcoming.json").read_text())
+research = pd.read_csv(UP_IN).set_index("tmdb_id")
+cat_levels = {f: set(wm["categorical"][f]["levels"]) for f in W_CAT}
+for f in ["creative_type", "source_group"]:
+    bad = set(research[f]) - cat_levels[f]
+    assert not bad, f"{f}: values the model doesn't know: {bad}"
+assert set(research.index) == {u["id"] for u in upcoming}, "research rows don't match the upcoming films"
+
+
+def director_critic(names, before):
+    nm = people(names)
+    prev = H[(pd.to_datetime(H["release_date"]) < before) & H["director"].map(lambda d: bool(set(people(d)) & set(nm)))]["critic"].dropna()
+    return (float(prev.mean()) if len(prev) else np.nan), int(len(prev))
+
+
+rows = []
+for u in upcoming:
+    x, r = u["x"], research.loc[u["id"]]
+    crit, n = director_critic(u.get("director"), pd.Timestamp(u["date"]))
+    genre = x.get("primary_genre")
+    rows.append({
+        "id": u["id"], "log_budget": np.log10(x["fin_budget"]), "runtime_min": x.get("runtime_min"),
+        "release_month": pd.Timestamp(u["date"]).month, "director_prior_critic": crit, "director_prior_scored": n,
+        "director_has_critic_history": int(n > 0),
+        "primary_genre": genre if genre in cat_levels["primary_genre"] else "Other",
+        "mpaa_rating": {"NC-17": "R"}.get(x.get("mpaa_rating"), x.get("mpaa_rating")),
+        "creative_type": r["creative_type"], "source_group": r["source_group"],
+        "distributor_group": "Other" if x.get("distributor_group") in (None, "Blank") else x["distributor_group"],
+    })
+UX = pd.DataFrame(rows)
+p_sk = worth_model.predict_proba(UX)[:, 1]
+p_flat = flat_prob(wm, UX)
+assert np.abs(p_sk - p_flat).max() < 1e-9, "flattened worth model disagrees with sklearn on upcoming films"
+
+up_out = {}
+for row, p in zip(rows, p_sk):
+    r = research.loc[row["id"]]
+    up_out[str(row["id"])] = {
+        "p_worth": round(float(p), 4), "creative_type": r["creative_type"], "source_group": r["source_group"],
+        "director_critic": None if np.isnan(row["director_prior_critic"]) else round(row["director_prior_critic"], 1),
+        "director_scored": row["director_prior_scored"], "expected_wide": str(r["expected_wide"]),
+        "release_pattern": None if pd.isna(r.get("release_pattern")) else str(r["release_pattern"]),
+        "confidence": str(r["confidence"]),
+    }
+UP_OUT.write_text(json.dumps(up_out, separators=(",", ":"), allow_nan=False))
+print(f"Wrote {UP_OUT.relative_to(ROOT)}: {len(up_out)} films")
+for u in sorted(upcoming, key=lambda u: -up_out[str(u["id"])]["p_worth"]):
+    o = up_out[str(u["id"])]
+    print(f"  {o['p_worth']:.0%}  {u['title']:<32} {o['creative_type']:<22} {o['source_group']:<17} "
+          f"dir critic {o['director_critic']} ({o['director_scored']}) wide={o['expected_wide']}")

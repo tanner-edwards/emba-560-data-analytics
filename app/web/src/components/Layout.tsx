@@ -48,9 +48,11 @@ export function Layout() {
       const t = e.target as Node
       if (!topNav.current?.contains(t) && !bottom.current?.contains(t)) setSearching(false)
     }
+    const open = () => setSearching(true) // e.g. the homepage's "Find a movie" buttons
     document.addEventListener("keydown", key)
     document.addEventListener("pointerdown", down)
-    return () => { document.removeEventListener("keydown", key); document.removeEventListener("pointerdown", down) }
+    window.addEventListener("greenlight:search", open)
+    return () => { document.removeEventListener("keydown", key); document.removeEventListener("pointerdown", down); window.removeEventListener("greenlight:search", open) }
   }, [])
 
   const close = () => setSearching(false)
